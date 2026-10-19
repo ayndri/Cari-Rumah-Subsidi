@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Header from "@/components/Header";
 import PilihKepentingan from "@/components/PilihKepentingan";
 import PilihUrutan from "@/components/PilihUrutan";
-import CariTempatKerja from "@/components/CariTempatKerja";
+import DialogLokasi from "@/components/DialogLokasi";
 import dynamic from "next/dynamic";
 import HasilRekomendasi, { TabelUrutan } from "@/components/HasilRekomendasi";
 import { AGAMA, KECAMATAN, KRITERIA, MODA, semuaBaris } from "@/lib/data";
@@ -101,7 +101,7 @@ export default function CariRumah() {
   // responden sebelumnya. Pengunjung biasa memakai nomor urut.
   const [modeUji, setModeUji] = useState(false);
   const [riwayat, setRiwayat] = useState<TempatTersimpan[]>([]);
-  const [memilihTitik, setMemilihTitik] = useState(false);
+  const [dialogKerja, setDialogKerja] = useState(false);
   const [moda, setModa] = useState<Moda>("motor");
   const [kecamatan, setKecamatan] = useState(SEMUA_KECAMATAN);
   const [idTerpilih, setIdTerpilih] = useState<string | null>(null);
@@ -314,18 +314,6 @@ export default function CariRumah() {
     setUrut((lama) => tambahKriteria(lama, kunci, siap));
   }
 
-  async function pilihDiPeta(lat: number, lon: number) {
-    setMemilihTitik(false);
-    let t: TempatKerja = { nama: "Titik pilihanmu di peta", alamat: `${lat.toFixed(5)}, ${lon.toFixed(5)}`, lat, lon };
-    try {
-      const res = await fetch(`/api/tempat/alamat?lat=${lat}&lon=${lon}`);
-      if (res.ok) t = { ...t, ...((await res.json()) as { nama: string; alamat: string }) };
-    } catch {
-      // Tanpa nama jalan, titiknya tetap dipakai dengan koordinatnya.
-    }
-    pilihTempatKerja(t, "peta");
-  }
-
   async function pilihTempatKerja(t: TempatKerja, dari: TempatTersimpan["dari"] = "cari") {
     simpanTempat(t, dari);
     const nomor = ++nomorPermintaan.current;
@@ -455,15 +443,51 @@ export default function CariRumah() {
               Tempat kerjamu <span className="font-normal text-teks-redup">(tidak wajib)</span>
             </p>
             <div className="mt-1">
-              <CariTempatKerja
-                terpilih={tempatKerja}
-                sedangMenghitung={menghitungKerja}
-                onPilih={(t) => pilihTempatKerja(t, "cari")}
-                onHapus={hapusTempatKerja}
+              {tempatKerja ? (
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-[var(--radius-kecil)] border border-garis bg-permukaan-2 px-3 py-2">
+                  <span className="min-w-0">
+                    <span className="block text-sm font-medium">{tempatKerja.nama}</span>
+                    <span className="block truncate text-xs text-teks-redup">
+                      {menghitungKerja ? "Menghitung waktu tempuh dari 84 perumahan…" : tempatKerja.alamat}
+                    </span>
+                  </span>
+                  <span className="flex gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setDialogKerja(true)}
+                      className="inline-flex min-h-11 items-center text-sm text-daun underline underline-offset-2 sm:min-h-9"
+                    >
+                      Ganti tempat kerja
+                    </button>
+                    <button
+                      type="button"
+                      onClick={hapusTempatKerja}
+                      className="inline-flex min-h-11 items-center text-sm text-teks-redup underline underline-offset-2 sm:min-h-9"
+                    >
+                      Hapus
+                    </button>
+                  </span>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setDialogKerja(true)}
+                  className="flex min-h-11 w-full items-center justify-between gap-3 rounded-[var(--radius-kecil)] border border-garis bg-permukaan px-3 text-left text-sm text-teks-redup hover:border-garis-kuat sm:min-h-10"
+                >
+                  <span>Pilih lokasi tempat kerjamu</span>
+                  <span aria-hidden className="text-daun">Cari atau tunjuk di peta →</span>
+                </button>
+              )}
+              <DialogLokasi
+                terbuka={dialogKerja}
+                judul="Lokasi tempat kerjamu"
+                petunjuk="Waktu tempuh dari ke-84 perumahan dihitung ke titik ini."
+                awal={tempatKerja}
                 riwayat={riwayat}
-                onPilihDiPeta={() => {
-                  setMemilihTitik(true);
-                  document.getElementById("peta-sebaran")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                onTutup={() => setDialogKerja(false)}
+                onPakai={(t, dari) => {
+                  setDialogKerja(false);
+                  pilihTempatKerja(t, dari);
                 }}
               />
             </div>
@@ -589,7 +613,6 @@ export default function CariRumah() {
           </section>
 
           <section
-            id="peta-sebaran"
             aria-label="Peta sebaran perumahan"
             className="h-[55vh] min-h-[320px] lg:col-start-2 lg:row-start-1 lg:h-[380px] xl:sticky xl:top-4 xl:col-start-3 xl:h-[calc(100vh-2rem)]"
           >
@@ -598,9 +621,6 @@ export default function CariRumah() {
               idTerpilih={idTerpilih}
               onPilih={setIdTerpilih}
               tempatKerja={tempatKerja}
-              memilihTitik={memilihTitik}
-              onKlikPeta={pilihDiPeta}
-              onBatalPilihTitik={() => setMemilihTitik(false)}
             />
           </section>
         </div>

@@ -13,7 +13,7 @@ type HasilCari = TempatKerja;
  * bisa dipakai dengan tetikus maupun papan ketik (panah, Enter, Esc).
  *
  * Selama kotaknya masih kosong, saran berisi tempat yang pernah dicari di peramban ini.
- * Lokasi yang tidak ada di hasil pencarian bisa dipilih dengan mengetuk peta.
+ * Dipakai di dalam `DialogLokasi`, yang menampilkan hasilnya di peta sebelum dipakai.
  */
 export default function CariTempatKerja({
   terpilih,
@@ -21,7 +21,6 @@ export default function CariTempatKerja({
   onPilih,
   onHapus,
   riwayat = [],
-  onPilihDiPeta,
   placeholder = "Nama kantor, pabrik, atau alamat tempat kerjamu",
   labelGanti = "Ganti tempat kerja",
 }: {
@@ -31,8 +30,6 @@ export default function CariTempatKerja({
   onHapus: () => void;
   /** Tempat yang pernah dicari, ditawarkan selama kotak masih kosong. */
   riwayat?: TempatTersimpan[];
-  /** Kalau diisi, tampil tombol untuk memilih lokasi dengan mengetuk peta. */
-  onPilihDiPeta?: () => void;
   placeholder?: string;
   labelGanti?: string;
 }) {
@@ -188,23 +185,12 @@ export default function CariTempatKerja({
         </ul>
       )}
 
-      <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-3">
-        <p aria-live="polite" className="text-xs text-teks-redup">
-          {status === "mencari" && "Mencari…"}
-          {status === "kosong" && "Tidak ketemu. Coba nama lain, atau pilih di peta."}
-          {status === "galat" && <span className="text-amber">{pesan}</span>}
-          {status === "diam" && teks.trim().length < 3 && "Ketik minimal tiga huruf."}
-        </p>
-        {onPilihDiPeta && (
-          <button
-            type="button"
-            onClick={onPilihDiPeta}
-            className="inline-flex min-h-11 items-center text-xs font-medium text-daun underline underline-offset-2 sm:min-h-0"
-          >
-            Atau pilih titiknya di peta
-          </button>
-        )}
-      </div>
+      <p aria-live="polite" className="mt-1.5 text-xs text-teks-redup">
+        {status === "mencari" && "Mencari…"}
+        {status === "kosong" && "Tidak ketemu. Coba nama lain, atau ketuk lokasinya di peta."}
+        {status === "galat" && <span className="text-amber">{pesan}</span>}
+        {status === "diam" && teks.trim().length < 3 && "Ketik minimal tiga huruf."}
+      </p>
     </div>
   );
 }

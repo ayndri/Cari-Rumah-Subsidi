@@ -17,10 +17,25 @@ const RADIUS_M = 60_000;
 
 type HasilTomTom = {
   type: string;
-  poi?: { name?: string };
+  entityType?: string;
+  poi?: { name?: string; categories?: string[] };
   address?: { freeformAddress?: string; municipality?: string };
   position: { lat: number; lon: number };
 };
+
+/**
+ * Jenis hasil untuk ditampilkan di depan alamat. Tanpa ini pengguna melihat enam baris
+ * "Mojokerto" yang tidak bisa dibedakan: kota, nama jalan, dan beberapa toko.
+ */
+function jenisHasil(r: HasilTomTom): string {
+  if (r.type === "POI") {
+    const k = r.poi?.categories?.[0];
+    return k ? k.charAt(0).toUpperCase() + k.slice(1) : "Tempat";
+  }
+  if (r.type === "Geography") return r.entityType === "Municipality" ? "Kota atau kabupaten" : "Wilayah";
+  if (r.type === "Street" || r.type === "Cross Street") return "Jalan";
+  return "Alamat";
+}
 
 export async function GET(request: NextRequest) {
   const q = (request.nextUrl.searchParams.get("q") ?? "").trim();
@@ -56,7 +71,7 @@ export async function GET(request: NextRequest) {
       const alamat = r.address?.freeformAddress ?? "";
       return {
         nama: r.poi?.name ?? alamat.split(",")[0] ?? q,
-        alamat,
+        alamat: `${jenisHasil(r)} · ${alamat}`,
         lat: r.position.lat,
         lon: r.position.lon,
       };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import CariTempatKerja from "@/components/CariTempatKerja";
+import DialogLokasi from "@/components/DialogLokasi";
 import { keMenit } from "@/lib/data";
 import { jarakDibaca } from "@/lib/alasan";
 import { bacaTempat, hapusTempat, PERISTIWA_TEMPAT, simpanTempat } from "@/lib/tempat";
@@ -22,6 +22,7 @@ export default function TempatkuDariSini({ asal, nama }: { asal: { lat: number; 
   const [waktu, setWaktu] = useState<Record<string, Waktu>>({});
   const [status, setStatus] = useState<"diam" | "menghitung" | "galat">("diam");
   const [pesan, setPesan] = useState("");
+  const [dialog, setDialog] = useState(false);
 
   useEffect(() => {
     const segarkan = () => setTempat(bacaTempat());
@@ -113,16 +114,24 @@ export default function TempatkuDariSini({ asal, nama }: { asal: { lat: number; 
         </p>
       )}
 
-      <div className="mt-4">
-        <p className="mb-1 text-sm font-medium">Tambah tempat</p>
-        <CariTempatKerja
-          terpilih={null}
-          sedangMenghitung={false}
-          onPilih={(t) => simpanTempat(t, "cari")}
-          onHapus={() => {}}
-          placeholder="Nama tempat atau alamat, misalnya hotel atau kantor"
-        />
-      </div>
+      <button
+        type="button"
+        onClick={() => setDialog(true)}
+        className="mt-4 inline-flex min-h-11 items-center rounded-[var(--radius-kecil)] border border-hutan px-4 text-sm font-semibold text-hutan hover:bg-permukaan-2"
+      >
+        + Tambah tempat
+      </button>
+      <DialogLokasi
+        terbuka={dialog}
+        judul="Tambah tempat"
+        petunjuk="Misalnya tempat kerja, hotel, kampus, atau rumah keluarga."
+        riwayat={tempat}
+        onTutup={() => setDialog(false)}
+        onPakai={(t, dari) => {
+          setDialog(false);
+          simpanTempat(t, dari);
+        }}
+      />
 
       <p aria-live="polite" className="mt-2 text-xs leading-relaxed text-teks-redup">
         {status === "galat" ? (
