@@ -86,13 +86,9 @@ export function bobotDariKepentingan(
 /**
  * Bobot dari nomor urut kepentingan (1 paling penting). Kriteria tanpa nomor tidak ikut.
  *
- * Sama dengan `bobotDariKepentingan`, hanya tingkatnya tidak dibatasi dua: kriteria diurutkan
- * menurut nomornya, posisi ROC dibagikan berurutan, dan kriteria bernomor sama berbagi rata
- * jatah posisinya. Nomor yang melompat (1 lalu 3) dibaca sebagai urutan saja.
- *
- * Contoh lima kriteria bernomor 1, 2, 2, 3, 3:
- *   ROC = 0,457  0,257  0,157  0,090  0,040
- *   nomor 1 -> 0,457; nomor 2 berbagi 0,414 -> 0,207; nomor 3 berbagi 0,130 -> 0,065
+ * Halaman cari memberi tiap kriteria nomor yang berbeda, jadi hasilnya ROC murni: untuk
+ * lima kriteria 0,457 - 0,257 - 0,157 - 0,090 - 0,040. Kalau nomor yang sama tetap muncul
+ * (misalnya dari simpanan versi lama), kriteria bernomor sama berbagi rata jatah posisinya.
  */
 export function bobotDariNomor(kriteriaAktif: Kriteria[], nomor: NomorUrut): number[] {
   const n = kriteriaAktif.length;

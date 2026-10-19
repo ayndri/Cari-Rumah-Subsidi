@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Header from "@/components/Header";
 import PilihKepentingan from "@/components/PilihKepentingan";
-import PilihUrutan from "@/components/PilihUrutan";
+import PilihUrutan, { BATAS_NOMOR } from "@/components/PilihUrutan";
 import CariTempatKerja from "@/components/CariTempatKerja";
 import dynamic from "next/dynamic";
 import HasilRekomendasi, { TabelUrutan } from "@/components/HasilRekomendasi";
@@ -57,11 +57,13 @@ function bacaAlamat(): Partial<Simpanan> | null {
   const utama = KRITERIA.find((k) => k.inti && k.kunci === q.get("utama"));
   if (utama) {
     hasil.tingkat = { ...TINGKAT_AWAL, [utama.kunci]: "paling" };
-    // Pilihan utama dari halaman depan jadi nomor 1, kelima hal dasar lainnya nomor 2.
+    // Pilihan utama dari halaman depan jadi nomor 1; empat hal dasar lainnya menyusul
+    // menurut bobot kuesioner AHP, supaya tiap nomor tetap dipakai sekali.
+    const sisa = KRITERIA.filter((k) => k.inti && k.kunci !== utama.kunci).sort((a, b) => b.bobotDasar - a.bobotDasar);
     hasil.nomor = {
       ...NOMOR_AWAL,
-      ...Object.fromEntries(KRITERIA.filter((k) => k.inti).map((k) => [k.kunci, 2])),
       [utama.kunci]: 1,
+      ...Object.fromEntries(sisa.map((k, i) => [k.kunci, i + 2])),
     };
   }
   return hasil;
@@ -292,8 +294,24 @@ export default function CariRumah() {
     });
   }
 
-  function ubahNomor(kunci: KunciKriteria, nilai: number | null) {
-    setNomor((lama) => ({ ...lama, [kunci]: nilai }));
+  /** Kriteria yang dipilih mendapat nomor berikutnya; tiap nomor hanya dipakai sekali. */
+  function pilihNomor(kunci: KunciKriteria) {
+    setNomor((lama) => {
+      const dipakai = Object.values(lama).filter((v): v is number => v != null);
+      if (lama[kunci] != null || dipakai.length >= BATAS_NOMOR) return lama;
+      return { ...lama, [kunci]: dipakai.length + 1 };
+    });
+  }
+
+  /** Membatalkan satu nomor; nomor sesudahnya naik satu supaya urutannya tetap rapat. */
+  function batalNomor(kunci: KunciKriteria) {
+    setNomor((lama) => {
+      const n = lama[kunci];
+      if (n == null) return lama;
+      return Object.fromEntries(
+        Object.entries(lama).map(([k, v]) => [k, k === kunci ? null : v != null && v > n ? v - 1 : v]),
+      );
+    });
   }
 
   async function pilihDiPeta(lat: number, lon: number) {
@@ -343,7 +361,7 @@ export default function CariRumah() {
     setMenghitungKerja(false);
     setGalatKerja("");
     setTingkat((lama) => ({ ...lama, tempatKerja: "abaikan" }));
-    setNomor((lama) => ({ ...lama, tempatKerja: null }));
+    batalNomor("tempatKerja");
   }
 
   const jumlahTakTerutekan = waktuKerjaModa
@@ -490,17 +508,18 @@ export default function CariRumah() {
               <PilihUrutan
                 semuaKriteria={kriteria}
                 nomor={nomor}
-                onUbah={ubahNomor}
+                onPilih={pilihNomor}
+                onBatal={batalNomor}
                 onSetelUlang={() => setNomor(NOMOR_AWAL)}
                 titikAcuanSiap={kerjaSiap}
                 agama={agama}
                 onUbahAgama={(a) => {
                   setAgama(a);
-                  if (!a) setNomor((lama) => ({ ...lama, ibadah: null }));
+                  if (!a) batalNomor("ibadah");
                 }}
                 catatanTitikAcuan={
                   kerjaSiap && tempatKerja
-                    ? `Dari ${tempatKerja.nama}. Beri nomor kalau penting.`
+                    ? `Dari ${tempatKerja.nama}. Pilih kalau penting.`
                     : "Isi tempat kerjamu di bilah atas dulu."
                 }
               />
