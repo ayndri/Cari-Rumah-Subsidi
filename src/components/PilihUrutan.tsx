@@ -1,92 +1,92 @@
 "use client";
 
 import { AGAMA } from "@/lib/data";
-import type { Agama, Kriteria, KunciKriteria, NomorUrut } from "@/lib/tipe";
+import { BATAS_DIPAKAI } from "@/lib/pilihan";
+import type { Agama, Kriteria, KunciKriteria, TingkatPenting } from "@/lib/tipe";
 
 /**
- * Pengguna mengetuk hal yang penting baginya sesuai urutan: yang pertama diketuk menjadi
- * nomor 1 (paling penting), berikutnya nomor 2, dan seterusnya. Tiap nomor hanya dipakai
- * sekali, jadi selalu jelas mana yang paling penting. Versi tiga tingkat tidak bisa
- * menjawab itu ketika beberapa hal sama-sama ditandai paling penting.
+ * Tiap baris punya dua jawaban: seberapa penting (tidak penting, penting, paling penting) dan,
+ * kalau dipakai, urutan keberapa. Urutan inilah yang menjadi bobot lewat Rank Order Centroid,
+ * jadi walaupun tiga hal sama-sama paling penting, tetap jelas mana yang nomor 1.
  *
- * Nomornya diterjemahkan ke bobot dengan Rank Order Centroid. Selama belum ada yang dipilih,
- * peringkat memakai bobot kuesioner AHP atas kelima kriteria inti, jadi daftar tetap muncul.
+ * Yang paling penting selalu berada di atas yang penting: pilihan nomor tiap baris dibatasi pada
+ * kelompoknya sendiri. Selama belum ada yang dipilih penting, peringkat memakai bobot kuesioner
+ * AHP atas kelima kriteria inti.
  *
- * Versi tiga tingkat tetap dipakai pada mode uji penerimaan (`PilihKepentingan`), supaya
- * seluruh responden memakai tampilan yang sama.
+ * Kriteria tambahan tidak langsung ditampilkan. Pengguna memilihnya lebih dulu dari daftar, lalu
+ * barisnya muncul dengan pilihan yang sama dan boleh langsung dijadikan nomor 1.
+ *
+ * Versi tiga tingkat tanpa nomor tetap dipakai pada mode uji penerimaan (`PilihKepentingan`).
  */
 
-export const BATAS_NOMOR = 7;
+
+const TINGKAT: { nilai: TingkatPenting; label: string }[] = [
+  { nilai: "abaikan", label: "Tidak penting" },
+  { nilai: "penting", label: "Penting" },
+  { nilai: "paling", label: "Paling penting" },
+];
 
 function Baris({
   k,
-  nilai,
-  berikutnya,
+  tingkat,
+  nomor,
+  rentang,
   penuh,
   terkunci,
   catatan,
-  onPilih,
-  onBatal,
+  onTingkat,
+  onNomor,
+  onHapus,
   agama,
   onUbahAgama,
 }: {
   k: Kriteria;
-  nilai: number | null;
-  berikutnya: number;
+  tingkat: TingkatPenting | undefined;
+  nomor: number | null;
+  rentang: [number, number];
   penuh: boolean;
   terkunci: boolean;
   catatan?: string;
-  onPilih: (kunci: KunciKriteria) => void;
-  onBatal: (kunci: KunciKriteria) => void;
+  onTingkat: (kunci: KunciKriteria, t: TingkatPenting) => void;
+  onNomor: (kunci: KunciKriteria, n: number) => void;
+  onHapus?: (kunci: KunciKriteria) => void;
   agama?: Agama | null;
   onUbahAgama?: (agama: Agama | null) => void;
 }) {
-  const dipilih = nilai !== null;
   return (
     <li className="py-3">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
         <span
           aria-hidden
           className={[
-            "grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold tabular-nums",
-            !dipilih
+            "grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold tabular-nums",
+            nomor === null
               ? "border border-dashed border-garis-kuat text-teks-redup"
-              : nilai === 1
+              : tingkat === "paling"
                 ? "bg-amber text-di-atas-amber"
                 : "bg-pilih text-di-atas-pilih",
           ].join(" ")}
         >
-          {nilai ?? ""}
+          {nomor ?? ""}
         </span>
-        <span className="min-w-0 flex-1">
-          <span className={["block text-sm font-medium", dipilih ? "" : "text-teks-redup"].join(" ")}>
-            {k.nama}
-          </span>
-          {dipilih && (
-            <span className="block text-xs text-teks-redup">
-              {nilai === 1 ? "Paling penting" : `Penting nomor ${nilai}`}
-            </span>
-          )}
-        </span>
-        <button
-          type="button"
-          disabled={terkunci || (!dipilih && penuh)}
-          onClick={() => (dipilih ? onBatal(k.kunci) : onPilih(k.kunci))}
-          aria-label={dipilih ? `${k.nama}: batalkan nomor ${nilai}` : `${k.nama}: pilih sebagai nomor ${berikutnya}`}
-          className={[
-            "inline-flex min-h-11 shrink-0 items-center rounded-[var(--radius-kecil)] px-3 text-sm transition disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-9",
-            dipilih
-              ? "text-daun underline underline-offset-2"
-              : "border border-garis-kuat bg-permukaan font-medium hover:bg-permukaan-2",
-          ].join(" ")}
-        >
-          {dipilih ? "Batal" : `Jadikan ${berikutnya}`}
-        </button>
+        <p className={["min-w-0 flex-1 text-sm font-medium", tingkat === "abaikan" ? "text-teks-redup line-through" : ""].join(" ")}>
+          {k.nama}
+        </p>
+        {onHapus && (
+          <button
+            type="button"
+            onClick={() => onHapus(k.kunci)}
+            aria-label={`Hapus kriteria ${k.nama}`}
+            className="inline-flex min-h-11 items-center text-xs text-daun underline underline-offset-2 sm:min-h-8"
+          >
+            Hapus
+          </button>
+        )}
       </div>
-      {catatan && <p className="mt-1 pl-11 text-xs text-teks-redup">{catatan}</p>}
-      {!k.inti && !catatan && <p className="mt-1 pl-11 text-xs text-teks-redup">{k.keterangan}</p>}
+      {catatan && <p className="mt-0.5 pl-9 text-xs text-teks-redup">{catatan}</p>}
+      {!k.inti && !catatan && <p className="mt-0.5 pl-9 text-xs text-teks-redup">{k.keterangan}</p>}
       {k.butuhAgama && onUbahAgama && (
-        <label className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 pl-11 text-xs text-teks-redup">
+        <label className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 pl-9 text-xs text-teks-redup">
           Agamamu
           <select
             value={agama ?? ""}
@@ -102,15 +102,65 @@ function Baris({
           </select>
         </label>
       )}
+      <fieldset className="mt-1.5 grid grid-cols-3 gap-1 rounded-[var(--radius-kecil)] bg-permukaan-2 p-1">
+        <legend className="sr-only">Seberapa penting {k.nama}</legend>
+        {TINGKAT.map((p) => {
+          const dipilih = tingkat === p.nilai;
+          const baru = p.nilai !== "abaikan" && nomor === null && penuh;
+          return (
+            <button
+              key={p.nilai}
+              type="button"
+              onClick={() => onTingkat(k.kunci, p.nilai)}
+              aria-pressed={dipilih}
+              disabled={terkunci || baru}
+              className={[
+                "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-kecil)] px-1 text-[13px] leading-tight whitespace-nowrap transition disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-9",
+                dipilih
+                  ? p.nilai === "paling"
+                    ? "bg-amber font-semibold text-di-atas-amber"
+                    : p.nilai === "penting"
+                      ? "bg-pilih font-semibold text-di-atas-pilih"
+                      : "bg-garis font-semibold text-teks"
+                  : "text-teks-redup hover:bg-garis hover:text-teks",
+              ].join(" ")}
+            >
+              {p.label}
+            </button>
+          );
+        })}
+      </fieldset>
+      {nomor !== null && (
+        <label className="mt-1.5 flex items-center justify-end gap-2 text-xs text-teks-redup">
+          Urutan ke
+          <select
+            value={nomor}
+            onChange={(e) => onNomor(k.kunci, Number(e.target.value))}
+            disabled={rentang[0] === rentang[1]}
+            aria-label={`Urutan ${k.nama}`}
+            className="min-h-11 rounded-[var(--radius-kecil)] border border-garis bg-permukaan px-2 text-sm font-semibold text-teks tabular-nums disabled:opacity-70 sm:min-h-8"
+          >
+            {Array.from({ length: rentang[1] - rentang[0] + 1 }, (_, i) => rentang[0] + i).map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
     </li>
   );
 }
 
 export default function PilihUrutan({
   semuaKriteria,
-  nomor,
-  onPilih,
-  onBatal,
+  tingkat,
+  urutan,
+  ditambah,
+  onTingkat,
+  onNomor,
+  onTambah,
+  onHapusTambahan,
   onSetelUlang,
   titikAcuanSiap,
   catatanTitikAcuan,
@@ -118,9 +168,16 @@ export default function PilihUrutan({
   onUbahAgama,
 }: {
   semuaKriteria: Kriteria[];
-  nomor: NomorUrut;
-  onPilih: (kunci: KunciKriteria) => void;
-  onBatal: (kunci: KunciKriteria) => void;
+  /** Jawaban tingkat per kriteria; kosong berarti belum dijawab. */
+  tingkat: Partial<Record<string, TingkatPenting>>;
+  /** Kriteria yang dipakai, berurutan dari nomor 1. Yang paling penting selalu di depan. */
+  urutan: string[];
+  /** Kriteria tambahan yang sudah dipilih dari daftar. */
+  ditambah: string[];
+  onTingkat: (kunci: KunciKriteria, t: TingkatPenting) => void;
+  onNomor: (kunci: KunciKriteria, n: number) => void;
+  onTambah: (kunci: KunciKriteria) => void;
+  onHapusTambahan: (kunci: KunciKriteria) => void;
   onSetelUlang: () => void;
   titikAcuanSiap?: boolean;
   catatanTitikAcuan?: string;
@@ -129,26 +186,36 @@ export default function PilihUrutan({
 }) {
   const dasar = semuaKriteria.filter((k) => k.inti);
   const tambahan = semuaKriteria.filter((k) => !k.inti && !k.butuhData);
-  const terpakai = semuaKriteria.filter((k) => nomor[k.kunci] != null).length;
-  const berikutnya = terpakai + 1;
-  const penuh = terpakai >= BATAS_NOMOR;
-  const tambahanDipakai = tambahan.filter((k) => nomor[k.kunci] != null);
+  const tampilTambahan = ditambah
+    .map((kunci) => tambahan.find((k) => k.kunci === kunci))
+    .filter((k): k is Kriteria => Boolean(k));
+  const belumDitambah = tambahan.filter((k) => !ditambah.includes(k.kunci));
+  const jumlahPaling = urutan.filter((k) => tingkat[k] === "paling").length;
+  const penuh = urutan.length >= BATAS_DIPAKAI;
+  const adaJawaban = Object.values(tingkat).some(Boolean);
 
-  const baris = (k: Kriteria) => (
-    <Baris
-      key={k.kunci}
-      k={k}
-      nilai={nomor[k.kunci] ?? null}
-      berikutnya={berikutnya}
-      penuh={penuh}
-      terkunci={(Boolean(k.butuhTitikAcuan) && !titikAcuanSiap) || (Boolean(k.butuhAgama) && !agama)}
-      catatan={k.butuhTitikAcuan ? catatanTitikAcuan : k.butuhAgama && !agama ? "Pilih agamamu dulu." : undefined}
-      onPilih={onPilih}
-      onBatal={onBatal}
-      agama={agama}
-      onUbahAgama={onUbahAgama}
-    />
-  );
+  const baris = (k: Kriteria, bisaDihapus: boolean) => {
+    const posisi = urutan.indexOf(k.kunci);
+    const t = tingkat[k.kunci];
+    const rentang: [number, number] = t === "paling" ? [1, jumlahPaling] : [jumlahPaling + 1, urutan.length];
+    return (
+      <Baris
+        key={k.kunci}
+        k={k}
+        tingkat={t}
+        nomor={posisi >= 0 ? posisi + 1 : null}
+        rentang={rentang}
+        penuh={penuh}
+        terkunci={(Boolean(k.butuhTitikAcuan) && !titikAcuanSiap) || (Boolean(k.butuhAgama) && !agama)}
+        catatan={k.butuhTitikAcuan ? catatanTitikAcuan : k.butuhAgama && !agama ? "Pilih agamamu dulu." : undefined}
+        onTingkat={onTingkat}
+        onNomor={onNomor}
+        onHapus={bisaDihapus ? onHapusTambahan : undefined}
+        agama={agama}
+        onUbahAgama={onUbahAgama}
+      />
+    );
+  };
 
   return (
     <section
@@ -159,12 +226,12 @@ export default function PilihUrutan({
         Apa yang penting buat kamu?
       </h2>
       <p className="mt-1 text-sm text-teks-redup">
-        Pilih satu per satu, mulai dari yang <b className="text-teks">paling penting</b>. Yang pertama kamu
-        pilih jadi nomor 1, berikutnya nomor 2, dan seterusnya. Yang tidak dipilih tidak dinilai.
+        Pilih seberapa penting tiap hal. Yang penting dan paling penting diberi urutan; nomor 1 yang paling
+        menentukan. Urutannya bisa kamu ganti.
       </p>
-      {terpakai > 0 ? (
+      {urutan.length > 0 ? (
         <p className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 text-xs text-teks-redup">
-          <span>{penuh ? `Sudah ${BATAS_NOMOR} hal, batasnya.` : `${terpakai} hal dipilih.`}</span>
+          <span>{penuh ? `Sudah ${BATAS_DIPAKAI} hal, batasnya.` : `${urutan.length} hal dinilai.`}</span>
           <button
             type="button"
             onClick={onSetelUlang}
@@ -175,28 +242,33 @@ export default function PilihUrutan({
         </p>
       ) : (
         <p className="mt-2 rounded-[var(--radius-kecil)] bg-permukaan-2 px-3 py-2 text-xs leading-relaxed text-teks-redup">
-          Belum ada yang kamu pilih, jadi daftarnya memakai penilaian calon pembeli yang mengisi kuesioner,
-          atas lima hal di bawah ini.
+          {adaJawaban
+            ? "Semua kamu tandai tidak penting, jadi daftarnya memakai penilaian calon pembeli yang mengisi kuesioner, atas lima hal di bawah ini."
+            : "Belum ada yang kamu pilih, jadi daftarnya memakai penilaian calon pembeli yang mengisi kuesioner, atas lima hal di bawah ini."}
         </p>
       )}
 
-      <ul className="mt-2 divide-y divide-garis border-t border-garis">{dasar.map(baris)}</ul>
+      <ul className="mt-2 divide-y divide-garis border-t border-garis">
+        {dasar.map((k) => baris(k, false))}
+        {tampilTambahan.map((k) => baris(k, true))}
+      </ul>
 
-      {tambahan.length > 0 && (
-        <details open={tambahanDipakai.length > 0} className="group border-t border-garis">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 py-2 text-sm font-medium text-daun">
-            <span>
-              Tambah hal lain
-              {tambahanDipakai.length > 0 && (
-                <span className="font-normal text-teks-redup"> ({tambahanDipakai.length} dipakai)</span>
-              )}
-            </span>
-            <span aria-hidden className="text-teks-redup transition group-open:rotate-180">
-              ▾
-            </span>
-          </summary>
-          <ul className="divide-y divide-garis border-t border-garis">{tambahan.map(baris)}</ul>
-        </details>
+      {belumDitambah.length > 0 && (
+        <label className="mt-1 block border-t border-garis pt-3 text-sm font-medium text-daun">
+          Tambah kriteria lain
+          <select
+            value=""
+            onChange={(e) => e.target.value && onTambah(e.target.value as KunciKriteria)}
+            className="mt-1 min-h-11 w-full rounded-[var(--radius-kecil)] border border-garis-kuat bg-permukaan px-3 text-sm font-normal text-teks sm:min-h-10"
+          >
+            <option value="">Pilih kriteria…</option>
+            {belumDitambah.map((k) => (
+              <option key={k.kunci} value={k.kunci}>
+                {k.nama}
+              </option>
+            ))}
+          </select>
+        </label>
       )}
     </section>
   );

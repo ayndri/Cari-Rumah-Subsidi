@@ -3,21 +3,33 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Header from "@/components/Header";
 import PilihKepentingan from "@/components/PilihKepentingan";
-import PilihUrutan, { BATAS_NOMOR } from "@/components/PilihUrutan";
+import PilihUrutan from "@/components/PilihUrutan";
 import CariTempatKerja from "@/components/CariTempatKerja";
 import dynamic from "next/dynamic";
 import HasilRekomendasi, { TabelUrutan } from "@/components/HasilRekomendasi";
 import { AGAMA, KECAMATAN, KRITERIA, MODA, semuaBaris } from "@/lib/data";
 import { bobotDariAHP, bobotDariKepentingan, bobotDariNomor, hitungPeringkat } from "@/lib/perangkingan";
 import { barisKePerumahan, gabungBaris, kriteriaBerlaku, PERUBAHAN_KOSONG, type Perubahan } from "@/lib/perubahan";
-import { KUNCI_SIMPAN, KUNCI_UJI, NOMOR_AWAL, SEMUA_KECAMATAN, TINGKAT_AWAL, type Simpanan } from "@/lib/pilihan";
+import {
+  aturNomor,
+  aturTingkat,
+  KUNCI_SIMPAN,
+  KUNCI_UJI,
+  lepasKriteria,
+  nomorDari,
+  PILIHAN_AWAL,
+  SEMUA_KECAMATAN,
+  tambahKriteria,
+  TINGKAT_AWAL,
+  type PilihanUrut,
+  type Simpanan,
+} from "@/lib/pilihan";
 import { bacaTempat, PERISTIWA_TEMPAT, simpanTempat } from "@/lib/tempat";
 import BilahUji from "@/components/BilahUji";
 import type {
   Agama,
   KunciKriteria,
   Moda,
-  NomorUrut,
   StatusData,
   TempatKerja,
   TempatTersimpan,
@@ -49,7 +61,7 @@ function bacaAlamat(): Partial<Simpanan> | null {
   const q = new URLSearchParams(window.location.search);
   if (![...q.keys()].some((k) => ["kec", "utama", "moda"].includes(k))) return null;
 
-  const hasil: Partial<Simpanan> = { tingkat: { ...TINGKAT_AWAL }, nomor: { ...NOMOR_AWAL } };
+  const hasil: Partial<Simpanan> = { tingkat: { ...TINGKAT_AWAL }, urut: PILIHAN_AWAL };
   const kec = q.get("kec");
   if (kec && KECAMATAN.includes(kec)) hasil.kecamatan = kec;
   const moda = q.get("moda");
@@ -57,13 +69,13 @@ function bacaAlamat(): Partial<Simpanan> | null {
   const utama = KRITERIA.find((k) => k.inti && k.kunci === q.get("utama"));
   if (utama) {
     hasil.tingkat = { ...TINGKAT_AWAL, [utama.kunci]: "paling" };
-    // Pilihan utama dari halaman depan jadi nomor 1; empat hal dasar lainnya menyusul
-    // menurut bobot kuesioner AHP, supaya tiap nomor tetap dipakai sekali.
+    // Pilihan utama dari halaman depan jadi paling penting nomor 1; empat hal dasar lainnya
+    // penting, berurutan menurut bobot kuesioner AHP.
     const sisa = KRITERIA.filter((k) => k.inti && k.kunci !== utama.kunci).sort((a, b) => b.bobotDasar - a.bobotDasar);
-    hasil.nomor = {
-      ...NOMOR_AWAL,
-      [utama.kunci]: 1,
-      ...Object.fromEntries(sisa.map((k, i) => [k.kunci, i + 2])),
+    hasil.urut = {
+      tingkat: { [utama.kunci]: "paling", ...Object.fromEntries(sisa.map((k) => [k.kunci, "penting"])) },
+      urutan: [utama.kunci, ...sisa.map((k) => k.kunci)],
+      ditambah: [],
     };
   }
   return hasil;
@@ -84,7 +96,7 @@ function bacaSimpanan(): Simpanan | null {
 
 export default function CariRumah() {
   const [tingkat, setTingkat] = useState<Record<string, TingkatPenting>>(TINGKAT_AWAL);
-  const [nomor, setNomor] = useState<NomorUrut>(NOMOR_AWAL);
+  const [urut, setUrut] = useState<PilihanUrut>(PILIHAN_AWAL);
   // Responden uji penerimaan (Bagian B) memakai tampilan tiga tingkat yang sama dengan
   // responden sebelumnya. Pengunjung biasa memakai nomor urut.
   const [modeUji, setModeUji] = useState(false);
@@ -158,7 +170,7 @@ export default function CariRumah() {
         tempatKerja: null,
         waktuKerja: null,
         agama: null,
-        nomor: dariAlamat.nomor ?? NOMOR_AWAL,
+        urut: dariAlamat.urut ?? PILIHAN_AWAL,
       };
       try {
         sessionStorage.setItem(KUNCI_SIMPAN, JSON.stringify(pilihanBaru));
@@ -178,7 +190,7 @@ export default function CariRumah() {
       setTempatKerja(s.waktuKerja ? s.tempatKerja : null);
       setWaktuKerja(s.tempatKerja ? s.waktuKerja : null);
       setAgama(AGAMA.some((a) => a.nilai === s.agama) ? (s.agama as Agama) : null);
-      setNomor({ ...NOMOR_AWAL, ...(s.nomor ?? {}) });
+      if (s.urut && Array.isArray(s.urut.urutan)) setUrut({ ...PILIHAN_AWAL, ...s.urut });
     }
     try {
       const uji = JSON.parse(sessionStorage.getItem(KUNCI_UJI) ?? "null") as { tahap?: string } | null;
@@ -197,13 +209,13 @@ export default function CariRumah() {
 
   useEffect(() => {
     if (!siapSimpan) return;
-    const isi: Simpanan = { tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, nomor };
+    const isi: Simpanan = { tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, urut };
     try {
       sessionStorage.setItem(KUNCI_SIMPAN, JSON.stringify(isi));
     } catch {
       // Mode privat atau penyimpanan penuh: fitur ini dilewati tanpa mengganggu halaman.
     }
-  }, [siapSimpan, tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, nomor]);
+  }, [siapSimpan, tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, urut]);
 
   /** Waktu tempuh ke tempat kerja untuk moda yang sedang dipilih, kalau sudah ada. */
   const waktuKerjaModa = waktuKerja?.[moda] ?? null;
@@ -214,22 +226,24 @@ export default function CariRumah() {
     [tingkat],
   );
 
-  /** Kriteria bernomor yang datanya siap. Kosong berarti pengguna belum mengurutkan apa pun. */
+  /** Kriteria dalam urutan pengguna yang datanya siap. Kosong berarti belum ada yang dipilih. */
   const kriteriaBernomor = useMemo(
     () =>
-      kriteria.filter(
-        (k) => nomor[k.kunci] != null && (!k.butuhTitikAcuan || kerjaSiap) && (!k.butuhAgama || agama !== null),
-      ),
-    [kriteria, nomor, kerjaSiap, agama],
+      urut.urutan
+        .map((kunci) => kriteria.find((k) => k.kunci === kunci))
+        .filter(
+          (k): k is (typeof kriteria)[number] =>
+            Boolean(k) && (!k!.butuhTitikAcuan || kerjaSiap) && (!k!.butuhAgama || agama !== null),
+        ),
+    [kriteria, urut, kerjaSiap, agama],
   );
+  const nomor = useMemo(() => nomorDari({ ...urut, urutan: kriteriaBernomor.map((k) => k.kunci) }), [urut, kriteriaBernomor]);
   const pakaiNomor = !modeUji && kriteriaBernomor.length > 0;
 
   const kriteriaAktif = useMemo(() => {
     if (!modeUji) {
       // Belum ada yang bernomor: kelima kriteria inti dengan bobot kuesioner AHP.
-      return pakaiNomor
-        ? [...kriteriaBernomor].sort((a, b) => (nomor[a.kunci] ?? 0) - (nomor[b.kunci] ?? 0))
-        : kriteria.filter((k) => k.inti);
+      return pakaiNomor ? kriteriaBernomor : kriteria.filter((k) => k.inti);
     }
     return kriteria.filter(
       (k) =>
@@ -237,7 +251,7 @@ export default function CariRumah() {
         (!k.butuhTitikAcuan || kerjaSiap) &&
         (!k.butuhAgama || agama !== null),
     );
-  }, [modeUji, pakaiNomor, kriteriaBernomor, nomor, kriteria, tingkat, kerjaSiap, agama]);
+  }, [modeUji, pakaiNomor, kriteriaBernomor, kriteria, tingkat, kerjaSiap, agama]);
 
   /**
    * Selama pengguna belum menandai apa pun sebagai paling penting, sistem
@@ -294,24 +308,10 @@ export default function CariRumah() {
     });
   }
 
-  /** Kriteria yang dipilih mendapat nomor berikutnya; tiap nomor hanya dipakai sekali. */
-  function pilihNomor(kunci: KunciKriteria) {
-    setNomor((lama) => {
-      const dipakai = Object.values(lama).filter((v): v is number => v != null);
-      if (lama[kunci] != null || dipakai.length >= BATAS_NOMOR) return lama;
-      return { ...lama, [kunci]: dipakai.length + 1 };
-    });
-  }
-
-  /** Membatalkan satu nomor; nomor sesudahnya naik satu supaya urutannya tetap rapat. */
-  function batalNomor(kunci: KunciKriteria) {
-    setNomor((lama) => {
-      const n = lama[kunci];
-      if (n == null) return lama;
-      return Object.fromEntries(
-        Object.entries(lama).map(([k, v]) => [k, k === kunci ? null : v != null && v > n ? v - 1 : v]),
-      );
-    });
+  function tambahDariDaftar(kunci: KunciKriteria) {
+    const k = kriteria.find((x) => x.kunci === kunci);
+    const siap = Boolean(k) && (!k!.butuhTitikAcuan || kerjaSiap) && (!k!.butuhAgama || agama !== null);
+    setUrut((lama) => tambahKriteria(lama, kunci, siap));
   }
 
   async function pilihDiPeta(lat: number, lon: number) {
@@ -345,6 +345,10 @@ export default function CariRumah() {
       setWaktuKerja(data);
       // Orang yang repot mencari lokasi kerjanya jelas menganggapnya penting.
       ubahTingkat("tempatKerja", "penting");
+      setUrut((lama) => {
+        const p = tambahKriteria(lama, "tempatKerja", true);
+        return p.tingkat.tempatKerja ? p : aturTingkat(p, "tempatKerja", "penting");
+      });
     } catch (e) {
       if (nomor !== nomorPermintaan.current) return;
       setTempatKerja(null);
@@ -361,7 +365,7 @@ export default function CariRumah() {
     setMenghitungKerja(false);
     setGalatKerja("");
     setTingkat((lama) => ({ ...lama, tempatKerja: "abaikan" }));
-    batalNomor("tempatKerja");
+    setUrut((lama) => lepasKriteria(lama, "tempatKerja"));
   }
 
   const jumlahTakTerutekan = waktuKerjaModa
@@ -507,15 +511,19 @@ export default function CariRumah() {
             ) : (
               <PilihUrutan
                 semuaKriteria={kriteria}
-                nomor={nomor}
-                onPilih={pilihNomor}
-                onBatal={batalNomor}
-                onSetelUlang={() => setNomor(NOMOR_AWAL)}
+                tingkat={urut.tingkat}
+                urutan={urut.urutan}
+                ditambah={urut.ditambah}
+                onTingkat={(kunci, t) => setUrut((lama) => aturTingkat(lama, kunci, t))}
+                onNomor={(kunci, n) => setUrut((lama) => aturNomor(lama, kunci, n))}
+                onTambah={tambahDariDaftar}
+                onHapusTambahan={(kunci) => setUrut((lama) => lepasKriteria(lama, kunci, true))}
+                onSetelUlang={() => setUrut(PILIHAN_AWAL)}
                 titikAcuanSiap={kerjaSiap}
                 agama={agama}
                 onUbahAgama={(a) => {
                   setAgama(a);
-                  if (!a) batalNomor("ibadah");
+                  if (!a) setUrut((lama) => lepasKriteria(lama, "ibadah"));
                 }}
                 catatanTitikAcuan={
                   kerjaSiap && tempatKerja

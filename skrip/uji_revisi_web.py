@@ -31,30 +31,41 @@ with sync_playwright() as p:
     cek("pesan penilaian calon pembeli tampil", hal.get_by_text("Belum ada yang kamu pilih").is_visible())
     hal.screenshot(path=f"{OUT}/1-awal.png")
 
-    # 4. Nomor urut
-    hal.get_by_role("button", name="Dekat sekolah: pilih sebagai nomor 1").click()
-    hal.get_by_role("button", name="Tanahnya luas: pilih sebagai nomor 2").click()
-    ringkas = hal.get_by_text("Urutanmu:").locator("..").inner_text()
-    cek("ringkasan urutan", "1. dekat sekolah" in ringkas and "2. tanahnya luas" in ringkas, ringkas[:120])
+    # 4. Tingkat dan urutan per baris
+    baris = lambda nama: hal.locator("#judul-kepentingan").locator("..").locator("li", has_text=nama)
+    ringkasan = lambda: hal.get_by_text("Urutanmu:").locator("..").inner_text()
+    baris("Dekat sekolah").get_by_role("button", name="Paling penting").click()
+    baris("Tanahnya luas").get_by_role("button", name="Paling penting").click()
+    cek("dua paling penting tetap berurutan", "1. dekat sekolah" in ringkasan() and "2. tanahnya luas" in ringkasan(), ringkasan()[:120])
+    hal.get_by_label("Urutan Tanahnya luas").select_option("1")
+    cek("urutan bisa diganti", "1. tanahnya luas" in ringkasan() and "2. dekat sekolah" in ringkasan(), ringkasan()[:120])
+    baris("Dekat pasar").get_by_role("button", name="Penting", exact=True).click()
+    cek("penting di belakang paling penting", "3. dekat pasar" in ringkasan())
+    cek("nomor penting dibatasi kelompoknya", hal.get_by_label("Urutan Dekat pasar").is_disabled())
     teratas2 = hal.locator("article").first.inner_text().split("\n")
-    cek("daftar berubah setelah diberi nomor", "Garden Mansion" not in " ".join(teratas2[:4]), teratas2[:4])
+    cek("daftar berubah setelah memilih", "Garden Mansion" not in " ".join(teratas2[:4]), teratas2[:4])
 
-    # 2. Kriteria baru
-    hal.get_by_text("Tambah hal lain").click()
-    hal.get_by_role("button", name="Tidak rawan banjir: pilih sebagai nomor 3").click()
-    hal.get_by_role("button", name="Dekat jalan raya utama: pilih sebagai nomor 4").click()
-    ringkas = hal.get_by_text("Urutanmu:").locator("..").inner_text()
-    cek("kriteria banjir dan jalan raya terpakai", "3. tidak rawan banjir" in ringkas and "4. dekat jalan raya utama" in ringkas)
-    cek("tiap nomor dipakai sekali", hal.get_by_role("button", name="Dekat pasar: pilih sebagai nomor 5").count() == 1)
-
-    # Membatalkan nomor 1: nomor sesudahnya naik satu
-    hal.get_by_role("button", name="Dekat sekolah: batalkan nomor 1").click()
-    ringkas = hal.get_by_text("Urutanmu:").locator("..").inner_text()
-    cek("batal nomor 1, urutan merapat", "1. tanahnya luas" in ringkas and "3. dekat jalan raya utama" in ringkas, ringkas[:140])
-    hal.get_by_role("button", name="Dekat sekolah: pilih sebagai nomor 4").click()
+    # 2. Kriteria tambahan lewat daftar pilihan
+    cek("kriteria tambahan tidak langsung tampil", baris("Tidak rawan banjir").count() == 0)
+    hal.get_by_label("Tambah kriteria lain").select_option(label="Tidak rawan banjir")
+    cek("kriteria tambahan muncul sebagai penting", "4. tidak rawan banjir" in ringkasan(), ringkasan()[:160])
+    baris("Tidak rawan banjir").get_by_role("button", name="Paling penting").click()
+    hal.get_by_label("Urutan Tidak rawan banjir").select_option("1")
+    cek("kriteria tambahan bisa jadi nomor 1", ringkasan().split("Urutanmu:")[1].strip().startswith("1. tidak rawan banjir"), ringkasan()[:160])
+    hal.get_by_label("Tambah kriteria lain").select_option(label="Dekat jalan raya utama")
+    cek("kriteria jalan raya terpakai", "5. dekat jalan raya utama" in ringkasan(), ringkasan()[:200])
     cek("kartu menampilkan bahaya banjir", hal.locator("article").first.get_by_text("Bahaya banjir").count() > 0)
     cek("kartu teratas punya foto", hal.locator("article").first.locator("img").count() > 0)
     hal.screenshot(path=f"{OUT}/2-nomor.png")
+    baris("Dekat jalan raya utama").get_by_role("button", name="Hapus kriteria Dekat jalan raya utama").click()
+    cek("kriteria tambahan bisa dihapus", baris("Dekat jalan raya utama").count() == 0 and "jalan raya" not in ringkasan())
+
+    # 3. Semua tidak penting: kembali ke bobot AHP
+    hal.get_by_role("button", name="Ulangi dari awal").click()
+    for nama in ["Rumahnya luas", "Tanahnya luas", "Dekat sekolah", "Dekat pasar", "Dekat fasilitas kesehatan"]:
+        baris(nama).get_by_role("button", name="Tidak penting").click()
+    cek("semua tidak penting tetap ada daftar AHP",
+        hal.get_by_text("Semua kamu tandai tidak penting").is_visible() and "Garden Mansion" in hal.locator("article").first.inner_text())
 
     # 1. Pilih tempat kerja di peta
     hal.get_by_role("button", name="Atau pilih titiknya di peta").click()
@@ -86,7 +97,7 @@ with sync_playwright() as p:
     hal.reload()
     hal.wait_for_selector("text=Rumah yang cocok")
     cek("mode uji memakai tiga tingkat", hal.get_by_role("button", name="Paling penting").count() >= 5)
-    cek("mode uji tanpa nomor", hal.get_by_role("button", name="Dekat sekolah: pilih sebagai nomor 1").count() == 0)
+    cek("mode uji tanpa urutan", hal.get_by_label("Tambah kriteria lain").count() == 0 and hal.locator("select[aria-label^=Urutan]").count() == 0)
     hal.get_by_text("Tambah hal lain").click()
     cek("mode uji tanpa kriteria banjir", hal.get_by_text("Tidak rawan banjir").count() == 0)
     hal.screenshot(path=f"{OUT}/5-uji.png")
