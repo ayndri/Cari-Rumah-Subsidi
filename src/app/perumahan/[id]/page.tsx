@@ -19,7 +19,7 @@ import { bacaPerubahan } from "@/lib/penyimpanan";
 import { barisKePerumahan, gabungBaris, terapkanKeBaris } from "@/lib/perubahan";
 import { bobotDariAHP, hitungPeringkat } from "@/lib/perangkingan";
 import { jarakDibaca } from "@/lib/alasan";
-import Image from "next/image";
+import GaleriFoto from "@/components/GaleriFoto";
 import PetaSatuTitikKlien from "@/components/PetaSatuTitikKlien";
 import TempatkuDariSini from "@/components/TempatkuDariSini";
 
@@ -65,8 +65,6 @@ const SEKITAR = [
   { kunci: "kampus", label: "Kampus" },
   { kunci: "spbu", label: "SPBU" },
 ] as const;
-
-const LABEL_FOTO = { kawasan: "Foto kawasan", tampak: "Tampak depan tipe subsidi", denah: "Denah tipe subsidi" } as const;
 
 const TUJUAN = [
   { label: "Sekolah terdekat", kunci: "sekolah" as const },
@@ -187,33 +185,10 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
             </p>
           )}
 
-          {foto.length > 0 && (
-            <figure className="mt-5">
-              <ul className="-mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 [scrollbar-width:thin]">
-                {foto.map((f, i) => (
-                  <li key={f.src} className="w-[85%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]">
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-kecil)] bg-permukaan-2">
-                      <Image
-                        src={f.src}
-                        alt={`${LABEL_FOTO[f.jenis]} ${p.nama}`}
-                        fill
-                        sizes="(min-width: 1024px) 360px, (min-width: 640px) 46vw, 85vw"
-                        className={f.jenis === "denah" ? "object-contain p-2" : "object-cover"}
-                        priority={i === 0}
-                      />
-                    </div>
-                    <p className="mt-1 text-xs text-teks-redup">{LABEL_FOTO[f.jenis]}</p>
-                  </li>
-                ))}
-              </ul>
-              <figcaption className="text-xs text-teks-redup">
-                Foto dari SiKumbang Tapera, diunggah pengembang. Bisa berbeda dengan keadaan sekarang.
-              </figcaption>
-            </figure>
-          )}
+          {foto.length > 0 && <GaleriFoto foto={foto} nama={p.nama} />}
         </div>
 
-        <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
           <div className="flex flex-col gap-4">
             <section className="rounded-[var(--radius-kartu)] border border-garis bg-permukaan p-5">
               <h2 className="judul text-lg font-semibold">Kelebihan dan kekurangannya</h2>

@@ -94,9 +94,13 @@ def main() -> None:
             tanpa.append(w["nama"])
             continue
         calon = [("kawasan", u) for u in (item.get("foto") or [])[:MAKS_KAWASAN]]
-        tipe = [t for t in (item.get("tipeRumah") or []) if "subsidi" in json.dumps(t).lower()] or (item.get("tipeRumah") or [])
-        if tipe:
-            calon += [("tampak", tipe[0].get("fotoTampak")), ("denah", tipe[0].get("fotoDenah"))]
+        # Tampak dan denah dari tipe subsidi yang luasnya sama dengan acuan dataset; beberapa
+        # perumahan punya lebih dari satu tipe subsidi (Garden Mansion: 36/72 dan 36/66).
+        tipe = [t for t in (item.get("tipeRumah") or []) if t.get("status") == "subsidi"]
+        acuan = next((t for t in tipe if t.get("luasBangunan") == float(b["luas_bangunan_m2"])
+                      and t.get("luasTanah") == float(b["luas_lahan_m2"])), tipe[0] if tipe else None)
+        if acuan:
+            calon += [("tampak", acuan.get("fotoTampak")), ("denah", acuan.get("fotoDenah"))]
         foto = []
         for jenis, url in calon:
             if not url:
