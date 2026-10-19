@@ -55,7 +55,7 @@ with sync_playwright() as p:
     pilihan = hal.get_by_label("Tambah kriteria lain")
     cek("daftar kriteria berkelompok", pilihan.locator("optgroup").count() == 3, str(pilihan.locator("optgroup").count()))
     cek("kriteria dari data rumah tersedia", all(pilihan.locator("option", has_text=n).count() == 1 for n in
-        ["Harganya lebih murah", "Masih banyak unit ditawarkan", "Dekat stasiun atau terminal", "Dekat SPBU"]))
+        ["Harganya lebih murah", "Masih banyak unit subsidi ditawarkan", "Dekat stasiun atau terminal", "Dekat SPBU"]))
     pilihan.select_option(label="Harganya lebih murah")
     cek("kriteria harga terpakai", "harganya lebih murah" in ringkasan() and hal.locator("article").first.get_by_text("Harga", exact=True).count() > 0)
     hal.get_by_role("button", name="Hapus kriteria Harganya lebih murah").click()
@@ -104,6 +104,22 @@ with sync_playwright() as p:
     cek("tempat tersimpan di riwayat", len(tersimpan) == 1 and tersimpan[0]["dari"] == "peta", str(tersimpan)[:150])
     hal.screenshot(path=f"{OUT}/3-peta.png")
 
+    # Sekolah tertentu sebagai pengganti sekolah terdekat
+    baris("Dekat sekolah").get_by_role("button", name="Pilih sekolah tertentu").click()
+    jendela = hal.locator("dialog[open]")
+    jendela.locator("input[type=search]").fill("SMP Negeri 1 Mojosari")
+    jendela.locator("[role=option]").first.wait_for(timeout=15000)
+    jendela.locator("[role=option]").first.click()
+    nama_sekolah = jendela.locator("p.text-sm.font-medium").last.inner_text()
+    jendela.get_by_role("button", name="Pakai lokasi ini").click()
+    hal.wait_for_function("() => !document.querySelector('#judul-kepentingan').parentElement.innerText.includes('menghitung')", timeout=30000)
+    if baris("Dekat sekolah").get_by_role("button", name="Penting", exact=True).get_attribute("aria-pressed") != "true":
+        baris("Dekat sekolah").get_by_role("button", name="Paling penting").click()
+    cek("sekolah pilihan tampil di baris", nama_sekolah in baris("Dekat sekolah").inner_text(), nama_sekolah)
+    cek("kartu memakai sekolah pilihan", hal.locator("article").first.get_by_text(nama_sekolah).count() > 0)
+    baris("Dekat sekolah").get_by_role("button", name="Pakai sekolah terdekat").click()
+    cek("kembali ke sekolah terdekat", "Ke sekolah terdekat" in baris("Dekat sekolah").inner_text())
+
     # 5. Rincian: foto dan waktu ke tempat tersimpan
     hal.goto(f"{URL}/perumahan/garden-mansion")
     cek("galeri foto di rincian", hal.locator("figure img").count() >= 3, str(hal.locator("figure img").count()))
@@ -120,7 +136,7 @@ with sync_playwright() as p:
     jendela.get_by_role("button", name="Pakai lokasi ini").click()
     hal.wait_for_function("() => !document.body.innerText.includes('menghitung…')", timeout=30000)
     jumlah = hal.locator("#judul-tempatku").locator("..").locator("li").count()
-    cek("tambah tempat lewat jendela di rincian", jumlah == 2, str(jumlah))
+    cek("tambah tempat lewat jendela di rincian (tempat kerja, sekolah, hotel)", jumlah == 3, str(jumlah))
     hal.screenshot(path=f"{OUT}/4-rincian.png", full_page=True)
 
     # Mode uji tetap tiga tingkat, tanpa kriteria baru

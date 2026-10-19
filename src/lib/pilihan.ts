@@ -98,6 +98,8 @@ export type Simpanan = {
   agama?: Agama | null;
   /** Tingkat dan urutan untuk pengunjung biasa. Mode uji tetap memakai `tingkat`. */
   urut?: PilihanUrut;
+  /** Sekolah tertentu pilihan pengguna beserta waktu tempuh ke sana; kosong = sekolah terdekat. */
+  sekolah?: { tempat: TempatKerja; waktu: WaktuKerja } | null;
 };
 
 export const SIMPANAN_AWAL: Simpanan = {

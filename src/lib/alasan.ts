@@ -69,9 +69,9 @@ function frasaUnggul(kunci: KunciKriteria, detikAtauNilai: number, paling: boole
     case "hargaPerM2":
       return `harga per m²-nya termasuk murah, ${ribuDibaca(nilai)}`;
     case "unitDitawarkan":
-      return `masih ${nilai} unit ditawarkan`;
+      return `masih ${nilai} unit subsidi ditawarkan`;
     case "pilihanTipe":
-      return `ada ${nilai} pilihan tipe rumah`;
+      return `ada ${nilai} pilihan tipe subsidi`;
     case "angkutan":
       return `${jarakDibaca(nilai)} ke stasiun atau terminal`;
     case "kampus":
@@ -111,9 +111,9 @@ function frasaLemah(kunci: KunciKriteria, detikAtauNilai: number): string {
     case "hargaPerM2":
       return `harga per m²-nya termasuk mahal, ${ribuDibaca(nilai)}`;
     case "unitDitawarkan":
-      return nilai === 0 ? "tidak ada unit yang sedang ditawarkan di SiKumbang" : `tinggal ${nilai} unit ditawarkan`;
+      return nilai === 0 ? "tidak ada unit subsidi yang sedang ditawarkan di SiKumbang" : `tinggal ${nilai} unit subsidi ditawarkan`;
     case "pilihanTipe":
-      return `hanya ${nilai} tipe rumah`;
+      return `hanya ${nilai} tipe subsidi`;
     case "angkutan":
       return `stasiun atau terminal jauh, ${jarakDibaca(nilai)}`;
     case "kampus":

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { AGAMA } from "@/lib/data";
 import { BATAS_DIPAKAI } from "@/lib/pilihan";
 import type { Agama, Kriteria, KunciKriteria, TingkatPenting } from "@/lib/tipe";
@@ -45,7 +46,9 @@ function Baris({
   onHapus,
   agama,
   onUbahAgama,
+  aksi,
 }: {
+  aksi?: ReactNode;
   k: Kriteria;
   tingkat: TingkatPenting | undefined;
   nomor: number | null;
@@ -90,6 +93,7 @@ function Baris({
         )}
       </div>
       {catatan && <p className="mt-0.5 pl-9 text-xs text-teks-redup">{catatan}</p>}
+      {aksi && <div className="mt-0.5 pl-9 text-xs text-teks-redup">{aksi}</div>}
       {!k.inti && !catatan && <p className="mt-0.5 pl-9 text-xs text-teks-redup">{k.keterangan}</p>}
       {k.butuhAgama && onUbahAgama && (
         <label className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 pl-9 text-xs text-teks-redup">
@@ -173,7 +177,10 @@ export default function PilihUrutan({
   agama,
   onUbahAgama,
   tanpaBeda = new Set<string>(),
+  aksiBaris = {},
 }: {
+  /** Isi tambahan di bawah nama kriteria tertentu, misalnya pilihan sekolah tertentu. */
+  aksiBaris?: Partial<Record<string, ReactNode>>;
   semuaKriteria: Kriteria[];
   /** Jawaban tingkat per kriteria; kosong berarti belum dijawab. */
   tingkat: Partial<Record<string, TingkatPenting>>;
@@ -222,6 +229,7 @@ export default function PilihUrutan({
         onHapus={bisaDihapus ? onHapusTambahan : undefined}
         agama={agama}
         onUbahAgama={onUbahAgama}
+        aksi={aksiBaris[k.kunci]}
       />
     );
   };

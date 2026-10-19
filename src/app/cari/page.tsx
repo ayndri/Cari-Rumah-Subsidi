@@ -102,6 +102,11 @@ export default function CariRumah() {
   const [modeUji, setModeUji] = useState(false);
   const [riwayat, setRiwayat] = useState<TempatTersimpan[]>([]);
   const [dialogKerja, setDialogKerja] = useState(false);
+  // Sekolah tertentu (misalnya sekolah anak) sebagai pengganti sekolah terdekat.
+  const [sekolah, setSekolah] = useState<{ tempat: TempatKerja; waktu: WaktuKerja | null } | null>(null);
+  const [dialogSekolah, setDialogSekolah] = useState(false);
+  const [galatSekolah, setGalatSekolah] = useState("");
+  const nomorSekolah = useRef(0);
   const [moda, setModa] = useState<Moda>("motor");
   const [kecamatan, setKecamatan] = useState(SEMUA_KECAMATAN);
   const [idTerpilih, setIdTerpilih] = useState<string | null>(null);
@@ -191,6 +196,7 @@ export default function CariRumah() {
       setWaktuKerja(s.tempatKerja ? s.waktuKerja : null);
       setAgama(AGAMA.some((a) => a.nilai === s.agama) ? (s.agama as Agama) : null);
       if (s.urut && Array.isArray(s.urut.urutan)) setUrut({ ...PILIHAN_AWAL, ...s.urut });
+      if (s.sekolah?.waktu) setSekolah(s.sekolah);
     }
     try {
       const uji = JSON.parse(sessionStorage.getItem(KUNCI_UJI) ?? "null") as { tahap?: string } | null;
@@ -209,13 +215,16 @@ export default function CariRumah() {
 
   useEffect(() => {
     if (!siapSimpan) return;
-    const isi: Simpanan = { tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, urut };
+    const isi: Simpanan = {
+      tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, urut,
+      sekolah: sekolah?.waktu ? { tempat: sekolah.tempat, waktu: sekolah.waktu } : null,
+    };
     try {
       sessionStorage.setItem(KUNCI_SIMPAN, JSON.stringify(isi));
     } catch {
       // Mode privat atau penyimpanan penuh: fitur ini dilewati tanpa mengganggu halaman.
     }
-  }, [siapSimpan, tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, urut]);
+  }, [siapSimpan, tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, urut, sekolah]);
 
   /** Waktu tempuh ke tempat kerja untuk moda yang sedang dipilih, kalau sudah ada. */
   const waktuKerjaModa = waktuKerja?.[moda] ?? null;
@@ -272,8 +281,13 @@ export default function CariRumah() {
   /** Waktu tempuh berbeda antarmoda, jadi daftarnya disusun ulang saat moda diganti. */
   const semuaPerumahan = useMemo(
     () =>
-      gabungBaris(semuaBaris(), perubahan).map((b) => barisKePerumahan(b, moda, waktuKerjaModa, agama)),
-    [moda, waktuKerjaModa, perubahan, agama],
+      gabungBaris(semuaBaris(), perubahan).map((b) => {
+        const p = barisKePerumahan(b, moda, waktuKerjaModa, agama);
+        // Sekolah pilihan menggantikan sekolah terdekat; mode uji tetap memakai sekolah terdekat.
+        const keSekolah = !modeUji ? sekolah?.waktu?.[moda] : null;
+        return keSekolah ? { ...p, nilai: { ...p.nilai, sekolah: keSekolah[p.id] ?? null } } : p;
+      }),
+    [moda, waktuKerjaModa, perubahan, agama, sekolah, modeUji],
   );
 
   /**
@@ -321,6 +335,28 @@ export default function CariRumah() {
 
       return { ...lama, [kunci]: nilai };
     });
+  }
+
+  async function pilihSekolah(t: TempatKerja, dari: TempatTersimpan["dari"]) {
+    simpanTempat(t, dari);
+    const nomor = ++nomorSekolah.current;
+    setSekolah({ tempat: t, waktu: null });
+    setGalatSekolah("");
+    try {
+      const res = await fetch("/api/tempat-kerja/waktu", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lat: t.lat, lon: t.lon }),
+      });
+      const data = (await res.json()) as WaktuKerja & { pesan?: string };
+      if (nomor !== nomorSekolah.current) return;
+      if (!res.ok) throw new Error(data.pesan ?? "Waktu tempuh ke sekolah itu belum bisa dihitung.");
+      setSekolah({ tempat: t, waktu: data });
+    } catch (e) {
+      if (nomor !== nomorSekolah.current) return;
+      setSekolah(null);
+      setGalatSekolah((e as Error).message || "Waktu tempuh ke sekolah itu belum bisa dihitung.");
+    }
   }
 
   function tambahDariDaftar(kunci: KunciKriteria) {
@@ -559,6 +595,53 @@ export default function CariRumah() {
                 onHapusTambahan={(kunci) => setUrut((lama) => lepasKriteria(lama, kunci, true))}
                 onSetelUlang={() => setUrut(PILIHAN_AWAL)}
                 tanpaBeda={tanpaBeda}
+                aksiBaris={{
+                  sekolah: (
+                    <>
+                      {sekolah ? (
+                        <span>
+                          Ke <b className="font-medium text-teks">{sekolah.tempat.nama}</b>
+                          {!sekolah.waktu && " · menghitung…"}
+                          {" · "}
+                          <button type="button" onClick={() => setDialogSekolah(true)} className="text-daun underline underline-offset-2">
+                            Ganti
+                          </button>
+                          {" · "}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              nomorSekolah.current++;
+                              setSekolah(null);
+                            }}
+                            className="text-daun underline underline-offset-2"
+                          >
+                            Pakai sekolah terdekat
+                          </button>
+                        </span>
+                      ) : (
+                        <span>
+                          Ke sekolah terdekat ·{" "}
+                          <button type="button" onClick={() => setDialogSekolah(true)} className="text-daun underline underline-offset-2">
+                            Pilih sekolah tertentu
+                          </button>
+                        </span>
+                      )}
+                      {galatSekolah && <span className="block text-amber">{galatSekolah}</span>}
+                      <DialogLokasi
+                        terbuka={dialogSekolah}
+                        judul="Sekolah pilihanmu"
+                        petunjuk="Misalnya sekolah anakmu. Waktu tempuh dari ke-84 perumahan dihitung ke sekolah ini."
+                        awal={sekolah?.tempat ?? null}
+                        riwayat={riwayat}
+                        onTutup={() => setDialogSekolah(false)}
+                        onPakai={(t, dari) => {
+                          setDialogSekolah(false);
+                          pilihSekolah(t, dari);
+                        }}
+                      />
+                    </>
+                  ),
+                }}
                 titikAcuanSiap={kerjaSiap}
                 agama={agama}
                 onUbahAgama={(a) => {
@@ -625,6 +708,7 @@ export default function CariRumah() {
               onSetelUlangKecamatan={() => setKecamatan(SEMUA_KECAMATAN)}
               onCobaLagi={() => setStatus("siap")}
               agama={agama}
+              namaSekolah={!modeUji && sekolah?.waktu ? sekolah.tempat.nama : null}
             />
           </section>
 

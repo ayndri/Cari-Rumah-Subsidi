@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { createContext, useContext } from "react";
 import Image from "next/image";
 import { jarakDibaca, jutaDibaca, ribuDibaca, susunAlasan } from "@/lib/alasan";
 import { fasilitasTujuan, fotoPerumahan, ibadahTujuan, keMenit } from "@/lib/data";
@@ -46,8 +47,8 @@ const UKURAN: Ukuran[] = [
   { kunci: "jalanUtama", label: "Ke jalan raya", benefit: false, tampil: (v) => jarakDibaca(v) },
   { kunci: "harga", label: "Harga", benefit: false, tampil: (v) => jutaDibaca(v) },
   { kunci: "hargaPerM2", label: "Harga per m²", benefit: false, tampil: (v) => ribuDibaca(v) },
-  { kunci: "unitDitawarkan", label: "Unit ditawarkan", benefit: true, tampil: (v) => `${v} unit` },
-  { kunci: "pilihanTipe", label: "Pilihan tipe", benefit: true, tampil: (v) => `${v} tipe` },
+  { kunci: "unitDitawarkan", label: "Unit subsidi", benefit: true, tampil: (v) => `${v} unit` },
+  { kunci: "pilihanTipe", label: "Tipe subsidi", benefit: true, tampil: (v) => `${v} tipe` },
   { kunci: "angkutan", label: "Ke stasiun/terminal", benefit: false, tampil: (v) => jarakDibaca(v) },
   { kunci: "kampus", label: "Ke kampus", benefit: false, tampil: (v) => jarakDibaca(v) },
   { kunci: "spbu", label: "Ke SPBU", benefit: false, tampil: (v) => jarakDibaca(v) },
@@ -82,9 +83,18 @@ function FotoKecil({ id, nama, besar = false }: { id: string; nama: string; besa
   );
 }
 
+/** Nama sekolah yang dipilih pengguna; kalau ada, waktu ke sekolah dihitung ke sekolah itu. */
+const SekolahPilihan = createContext<string | null>(null);
+
 /** Nama fasilitas tujuan di bawah angka waktu tempuh, kalau tercatat. */
-function namaTujuan(baris: BarisPeringkat, kunci: KunciKriteria, agama: Agama | null): string | undefined {
+function namaTujuan(
+  baris: BarisPeringkat,
+  kunci: KunciKriteria,
+  agama: Agama | null,
+  sekolah: string | null,
+): string | undefined {
   const p = baris.perumahan;
+  if (kunci === "sekolah" && sekolah) return sekolah;
   if (kunci === "sekolah" || kunci === "pasar" || kunci === "faskes") return fasilitasTujuan(p, kunci)?.nama;
   if (kunci === "ibadah" && agama) return ibadahTujuan(p, agama);
   return undefined;
@@ -158,6 +168,7 @@ function DeretAngka({
   agama: Agama | null;
   besar?: boolean;
 }) {
+  const sekolah = useContext(SekolahPilihan);
   return (
     <dl
       className={[
@@ -171,7 +182,7 @@ function DeretAngka({
           ukuran={u}
           nilai={baris.perumahan.nilai[u.kunci]}
           semua={kolom[u.kunci]}
-          tujuan={namaTujuan(baris, u.kunci, agama)}
+          tujuan={namaTujuan(baris, u.kunci, agama, sekolah)}
         />
       ))}
     </dl>
@@ -228,8 +239,11 @@ export default function HasilRekomendasi({
   onSetelUlangKecamatan,
   onCobaLagi,
   agama = null,
+  namaSekolah = null,
 }: {
   agama?: Agama | null;
+  /** Sekolah pilihan pengguna, ditampilkan sebagai tujuan waktu ke sekolah. */
+  namaSekolah?: string | null;
   status: StatusData;
   peringkat: BarisPeringkat[];
   kriteriaAktif: Kriteria[];
@@ -300,6 +314,7 @@ export default function HasilRekomendasi({
   const [teratas, ...berikutnya] = peringkat.slice(0, 5);
 
   return (
+    <SekolahPilihan.Provider value={namaSekolah}>
     <div className="flex flex-col gap-3">
       <KartuTeratas
         baris={teratas}
@@ -337,6 +352,7 @@ export default function HasilRekomendasi({
       </p>
 
     </div>
+    </SekolahPilihan.Provider>
   );
 }
 

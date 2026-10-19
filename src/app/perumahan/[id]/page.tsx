@@ -165,8 +165,8 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
             <dl className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
               {[
                 { k: "Kamar", v: p.kamarTidur ? `${p.kamarTidur} kamar tidur, ${p.kamarMandi ?? 1} kamar mandi` : null },
-                { k: "Unit ditawarkan", v: typeof p.unitDitawarkan === "number" ? `${p.unitDitawarkan} unit` : null },
-                { k: "Pilihan tipe", v: p.jumlahTipe ? `${p.jumlahTipe} tipe (subsidi dan komersil)` : null },
+                { k: "Unit subsidi ditawarkan", v: typeof p.unitDitawarkan === "number" ? `${p.unitDitawarkan} unit` : null },
+                { k: "Pilihan tipe subsidi", v: p.jumlahTipe ? `${p.jumlahTipe} tipe` : null },
                 { k: "Atap", v: p.spesifikasi?.atap },
                 { k: "Dinding", v: p.spesifikasi?.dinding },
                 { k: "Lantai", v: p.spesifikasi?.lantai },

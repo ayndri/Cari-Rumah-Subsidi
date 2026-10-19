@@ -34,7 +34,7 @@ type BarisMentah = {
   /** Jarak garis lurus ke jalan OSM trunk/primary/secondary terdekat, meter. */
   jarakJalanUtamaM?: number | null;
   jalanUtama?: string | null;
-  /** Data tipe rumah SiKumbang. Tidak ada untuk perumahan tambahan admin. */
+  /** Data tipe rumah subsidi SiKumbang (unit dan tipe komersil tidak dihitung). Tidak ada untuk tambahan admin. */
   unitDitawarkan?: number | null;
   jumlahTipe?: number | null;
   kamarTidur?: number | null;
@@ -204,25 +204,25 @@ export const KRITERIA: Kriteria[] = [
   },
   {
     kunci: "unitDitawarkan",
-    nama: "Masih banyak unit ditawarkan",
+    nama: "Masih banyak unit subsidi ditawarkan",
     satuan: "unit",
     benefit: true,
     bobotDasar: 0.06,
     inti: false,
     bukanUji: true,
     kelompok: "rumah",
-    keterangan: "Jumlah unit yang ditawarkan di SiKumbang saat data diambil; makin banyak, makin leluasa memilih kavling",
+    keterangan: "Jumlah unit subsidi yang ditawarkan di SiKumbang saat data diambil; makin banyak, makin leluasa memilih kavling",
   },
   {
     kunci: "pilihanTipe",
-    nama: "Banyak pilihan tipe rumah",
+    nama: "Banyak pilihan tipe rumah subsidi",
     satuan: "tipe",
     benefit: true,
     bobotDasar: 0.05,
     inti: false,
     bukanUji: true,
     kelompok: "rumah",
-    keterangan: "Jumlah tipe rumah (subsidi dan komersil) yang terdaftar di SiKumbang",
+    keterangan: "Jumlah tipe rumah subsidi yang terdaftar di SiKumbang, misalnya 30/60 dan 36/72",
   },
   {
     kunci: "angkutan",
