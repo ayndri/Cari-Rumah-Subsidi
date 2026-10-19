@@ -5,7 +5,7 @@ import Muncul from "@/components/Muncul";
 import Lengkung from "@/components/Lengkung";
 import KotakCari from "@/components/KotakCari";
 import PetaMini from "@/components/PetaMini";
-import { KRITERIA, keMenit, semuaBaris } from "@/lib/data";
+import { fotoPerumahan, KRITERIA, keMenit, semuaBaris } from "@/lib/data";
 import { bacaPerubahan } from "@/lib/penyimpanan";
 import { barisKePerumahan, gabungBaris } from "@/lib/perubahan";
 import { bobotDariAHP, hitungPeringkat } from "@/lib/perangkingan";
@@ -173,11 +173,21 @@ export default async function Beranda() {
                       ].join(" ")}
                     >
                       <div className="relative">
-                        <PetaMini
-                          latitude={p.latitude}
-                          longitude={p.longitude}
-                          className="h-[170px]"
-                        />
+                        {fotoPerumahan(p.id)[0] ? (
+                          <div className="relative h-[200px] bg-permukaan-2">
+                            <Image
+                              src={fotoPerumahan(p.id)[0].src}
+                              alt={`Foto ${p.nama}`}
+                              fill
+                              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                              className="object-cover"
+                              priority={i === 0}
+                            />
+                          </div>
+                        ) : (
+                          // Perumahan tambahan admin belum punya foto; petanya tetap ditampilkan.
+                          <PetaMini latitude={p.latitude} longitude={p.longitude} className="h-[200px]" />
+                        )}
                         <span
                           className={[
                             "absolute top-3 left-3 rounded-[var(--radius-kecil)] px-2.5 py-1 text-sm font-semibold",
