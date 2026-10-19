@@ -52,6 +52,31 @@ TUJUAN_TITIK = AKAR / "src" / "data" / "titik-fasilitas.json"
 SUMBER_IBADAH = AKAR.parent / "dataset_ibadah_agama.csv"
 # Kriteria tambahan "tidak rawan banjir" dan "dekat jalan raya utama" (enrich_banjir_jalan.py).
 SUMBER_BANJIR_JALAN = AKAR.parent / "dataset_banjir_jalan.csv"
+# Kriteria tambahan lain: data tipe rumah SiKumbang dan fasilitas besar OSM (enrich_kriteria_lain.py).
+SUMBER_LAIN = AKAR.parent / "dataset_kriteria_lain.csv"
+CACHE_LAIN = AKAR.parent / "cache_kriteria_lain.json"
+
+
+def harga_benar(r: dict, sikumbang: dict) -> int:
+    """
+    Harga untuk website. Satu perumahan (Grand Emerald Puri) tercatat 150 rupiah di dataset karena
+    SiKumbang memuat dua tipe subsidi 30/60: entri lama berharga "150" dan entri lain Rp166.000.000.
+    Kalau harga dataset di bawah satu juta, dipakai harga tipe subsidi SiKumbang dengan luas yang sama.
+    Dataset penelitian tidak diubah.
+    """
+    h = int(angka(r.get("harga")) or 0)
+    if h >= 1_000_000:
+        return h
+    tipe = (sikumbang.get(r.get("kode_sikumbang"), {}) or {}).get("tipeRumah") or []
+    calon = [t.get("harga") or 0 for t in tipe if t.get("status") == "subsidi"
+             and t.get("luasBangunan") == angka(r.get("luas_bangunan_m2"))
+             and t.get("luasTanah") == angka(r.get("luas_lahan_m2")) and (t.get("harga") or 0) >= 1_000_000]
+    return int(max(calon)) if calon else h
+
+
+def rapikan_spek(teks: str) -> str | None:
+    teks = re.sub(r"\s+", " ", (teks or "").strip())
+    return teks[:1].upper() + teks[1:].lower() if teks else None
 META_IBADAH = AKAR.parent / "metadata_ibadah_agama.json"
 TUJUAN_IBADAH = AKAR / "src" / "data" / "titik-ibadah.json"
 AGAMA = ("islam", "kristen", "katolik", "hindu", "buddha", "konghucu")
@@ -121,12 +146,17 @@ def jalankan() -> None:
         banjir_jalan = list(csv.DictReader(f))
     if [r["nama_perumahan"] for r in banjir_jalan] != [r["nama_perumahan"] for r in baris]:
         raise SystemExit("dataset_banjir_jalan.csv tidak sejajar dengan dataset utama")
+    with SUMBER_LAIN.open(encoding="utf-8-sig", newline="") as f:
+        lain = list(csv.DictReader(f))
+    if [r["nama_perumahan"] for r in lain] != [r["nama_perumahan"] for r in baris]:
+        raise SystemExit("dataset_kriteria_lain.csv tidak sejajar dengan dataset utama")
+    sikumbang = json.loads(CACHE_LAIN.read_text(encoding="utf-8"))["sikumbang"]
 
     hasil = []
     dilewati = []
     dipakai_id: set[str] = set()
 
-    for r, ri, rb in zip(baris, ibadah, banjir_jalan):
+    for r, ri, rb, rl in zip(baris, ibadah, banjir_jalan, lain):
         nama = (r.get("nama_perumahan") or "").strip()
         wajib = {
             "luasBangunan": angka(r.get("luas_bangunan_m2")),
@@ -164,7 +194,7 @@ def jalankan() -> None:
                 "developer": rapikan(r.get("developer") or "") or "Tidak tercatat",
                 "kecamatan": rapikan(r.get("kecamatan") or "") or "Tidak tercatat",
                 "desa": rapikan(r.get("desa") or ""),
-                "harga": int(angka(r.get("harga")) or 0),
+                "harga": harga_benar(r, sikumbang),
                 "latitude": wajib["latitude"],
                 "longitude": wajib["longitude"],
                 "luasBangunan": wajib["luasBangunan"],
@@ -175,6 +205,16 @@ def jalankan() -> None:
                 "indeksBanjir": angka(rb.get("indeks_bahaya_banjir")) or 0.0,
                 "jarakJalanUtamaM": angka(rb.get("jarak_jalan_utama_m")),
                 "jalanUtama": (rb.get("jalan_utama_nama") or "").strip() or None,
+                # Data tipe rumah SiKumbang (diambil 19 Oktober 2026) dan fasilitas besar OSM.
+                "unitDitawarkan": angka(rl.get("jumlah_unit")),
+                "jumlahTipe": angka(rl.get("jumlah_tipe")),
+                "kamarTidur": angka(rl.get("kamar_tidur")),
+                "kamarMandi": angka(rl.get("kamar_mandi")),
+                "spesifikasi": {k: rapikan_spek(rl.get(k)) for k in ("atap", "dinding", "lantai", "pondasi")},
+                "sekitar": {
+                    k: {"m": angka(rl.get(f"jarak_{k}_m")), "nama": (rl.get(f"nama_{k}") or "").strip() or None}
+                    for k in ("angkutan", "kampus", "spbu")
+                },
                 "waktu": waktu,
             }
         )

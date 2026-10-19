@@ -11,7 +11,14 @@ export type KunciKriteria =
   | "ibadah"
   | "tempatKerja"
   | "banjir"
-  | "jalanUtama";
+  | "jalanUtama"
+  | "harga"
+  | "hargaPerM2"
+  | "unitDitawarkan"
+  | "pilihanTipe"
+  | "angkutan"
+  | "kampus"
+  | "spbu";
 
 /**
  * Moda perjalanan yang tersedia.
@@ -53,6 +60,8 @@ export type Kriteria = {
    * seluruh responden menilai dengan pilihan kriteria yang sama.
    */
   bukanUji?: boolean;
+  /** Kelompok pada daftar "Tambah kriteria lain". Hanya untuk kriteria tambahan. */
+  kelompok?: "rumah" | "akses" | "lingkungan";
   keterangan: string;
 };
 

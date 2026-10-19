@@ -64,6 +64,20 @@ function frasaUnggul(kunci: KunciKriteria, detikAtauNilai: number, paling: boole
       return nilai === 0 ? "di luar zona bahaya banjir" : "bahaya banjirnya termasuk rendah";
     case "jalanUtama":
       return `${jarakDibaca(nilai)} dari jalan raya utama`;
+    case "harga":
+      return paling ? `harganya paling murah, ${jutaDibaca(nilai)}` : `harganya ${jutaDibaca(nilai)}`;
+    case "hargaPerM2":
+      return `harga per m²-nya termasuk murah, ${ribuDibaca(nilai)}`;
+    case "unitDitawarkan":
+      return `masih ${nilai} unit ditawarkan`;
+    case "pilihanTipe":
+      return `ada ${nilai} pilihan tipe rumah`;
+    case "angkutan":
+      return `${jarakDibaca(nilai)} ke stasiun atau terminal`;
+    case "kampus":
+      return `${jarakDibaca(nilai)} ke kampus`;
+    case "spbu":
+      return `${jarakDibaca(nilai)} ke SPBU`;
   }
 }
 
@@ -92,7 +106,29 @@ function frasaLemah(kunci: KunciKriteria, detikAtauNilai: number): string {
       return `bahaya banjirnya termasuk tinggi, indeks ${nilai.toLocaleString("id-ID", { maximumFractionDigits: 2 })}`;
     case "jalanUtama":
       return `agak jauh dari jalan raya utama, ${jarakDibaca(nilai)}`;
+    case "harga":
+      return `harganya termasuk mahal, ${jutaDibaca(nilai)}`;
+    case "hargaPerM2":
+      return `harga per m²-nya termasuk mahal, ${ribuDibaca(nilai)}`;
+    case "unitDitawarkan":
+      return nilai === 0 ? "tidak ada unit yang sedang ditawarkan di SiKumbang" : `tinggal ${nilai} unit ditawarkan`;
+    case "pilihanTipe":
+      return `hanya ${nilai} tipe rumah`;
+    case "angkutan":
+      return `stasiun atau terminal jauh, ${jarakDibaca(nilai)}`;
+    case "kampus":
+      return `kampus jauh, ${jarakDibaca(nilai)}`;
+    case "spbu":
+      return `SPBU agak jauh, ${jarakDibaca(nilai)}`;
   }
+}
+
+export function jutaDibaca(rupiah: number): string {
+  return `Rp${(rupiah / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 1 })} juta`;
+}
+
+export function ribuDibaca(rupiah: number): string {
+  return `Rp${(rupiah / 1000).toLocaleString("id-ID", { maximumFractionDigits: 0 })} ribu`;
 }
 
 /** Meter di bawah 1 km tetap meter; selebihnya kilometer satu desimal. */

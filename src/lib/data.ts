@@ -34,6 +34,14 @@ type BarisMentah = {
   /** Jarak garis lurus ke jalan OSM trunk/primary/secondary terdekat, meter. */
   jarakJalanUtamaM?: number | null;
   jalanUtama?: string | null;
+  /** Data tipe rumah SiKumbang. Tidak ada untuk perumahan tambahan admin. */
+  unitDitawarkan?: number | null;
+  jumlahTipe?: number | null;
+  kamarTidur?: number | null;
+  kamarMandi?: number | null;
+  spesifikasi?: Partial<Record<"atap" | "dinding" | "lantai" | "pondasi", string | null>>;
+  /** Jarak garis lurus (m) ke fasilitas besar terdekat menurut OpenStreetMap, beserta namanya. */
+  sekitar?: Partial<Record<"angkutan" | "kampus" | "spbu", { m: number | null; nama: string | null }>>;
   /**
    * Detik. Google Routes API, pola lalu lintas Senin 07.00 WIB. Ibadah per agama dari TomTom
    * Routing sepeda motor, waktu berangkat yang sama; moda mobil memakai nilai yang sama.
@@ -110,6 +118,7 @@ export const KRITERIA: Kriteria[] = [
     benefit: false,
     bobotDasar: 0.1,
     inti: false,
+    kelompok: "akses",
     keterangan: "Dekat ke pusat pemerintahan dan keramaian kabupaten",
   },
   {
@@ -119,6 +128,7 @@ export const KRITERIA: Kriteria[] = [
     benefit: true,
     bobotDasar: 0.08,
     inti: false,
+    kelompok: "rumah",
     keterangan: "Sisa tanah di luar bangunan, dibanding luas rumahnya",
   },
   {
@@ -129,6 +139,7 @@ export const KRITERIA: Kriteria[] = [
     bobotDasar: 0.09,
     inti: false,
     butuhAgama: true,
+    kelompok: "lingkungan",
     keterangan: "Ke tempat ibadah terdekat sesuai agama yang kamu pilih",
   },
   {
@@ -139,6 +150,7 @@ export const KRITERIA: Kriteria[] = [
     bobotDasar: 0.12,
     inti: false,
     butuhTitikAcuan: true,
+    kelompok: "akses",
     keterangan: "Cari lokasinya dulu, lalu pilih seberapa penting",
   },
   // Dua kriteria berikut berasal dari pertimbangan lain responden kuesioner (Tabel 4.14 naskah):
@@ -151,6 +163,7 @@ export const KRITERIA: Kriteria[] = [
     bobotDasar: 0.1,
     inti: false,
     bukanUji: true,
+    kelompok: "lingkungan",
     keterangan: "Indeks Bahaya Banjir InaRISK BNPB di titik perumahan; 0 berarti di luar zona bahaya",
   },
   {
@@ -161,7 +174,88 @@ export const KRITERIA: Kriteria[] = [
     bobotDasar: 0.08,
     inti: false,
     bukanUji: true,
+    kelompok: "akses",
     keterangan: "Jarak garis lurus ke jalan provinsi, nasional, atau kolektor terdekat (OpenStreetMap)",
+  },
+  // Kriteria berikut diambil dari data tiap perumahan: tipe rumah pada SiKumbang Tapera dan
+  // fasilitas besar yang terpetakan lengkap di OpenStreetMap. Fasilitas kecil seperti minimarket,
+  // bank, dan kantor polisi sengaja tidak dipakai karena pemetaannya di wilayah ini belum lengkap.
+  {
+    kunci: "harga",
+    nama: "Harganya lebih murah",
+    satuan: "rupiah",
+    benefit: false,
+    bobotDasar: 0.1,
+    inti: false,
+    bukanUji: true,
+    kelompok: "rumah",
+    keterangan: "Harga tipe subsidi di SiKumbang; kebanyakan Rp150,5 sampai Rp166 juta",
+  },
+  {
+    kunci: "hargaPerM2",
+    nama: "Harga per m² bangunan lebih murah",
+    satuan: "rupiah/m²",
+    benefit: false,
+    bobotDasar: 0.08,
+    inti: false,
+    bukanUji: true,
+    kelompok: "rumah",
+    keterangan: "Harga dibagi luas bangunan; rumah lebih besar dengan harga sama jadi lebih murah per m²",
+  },
+  {
+    kunci: "unitDitawarkan",
+    nama: "Masih banyak unit ditawarkan",
+    satuan: "unit",
+    benefit: true,
+    bobotDasar: 0.06,
+    inti: false,
+    bukanUji: true,
+    kelompok: "rumah",
+    keterangan: "Jumlah unit yang ditawarkan di SiKumbang saat data diambil; makin banyak, makin leluasa memilih kavling",
+  },
+  {
+    kunci: "pilihanTipe",
+    nama: "Banyak pilihan tipe rumah",
+    satuan: "tipe",
+    benefit: true,
+    bobotDasar: 0.05,
+    inti: false,
+    bukanUji: true,
+    kelompok: "rumah",
+    keterangan: "Jumlah tipe rumah (subsidi dan komersil) yang terdaftar di SiKumbang",
+  },
+  {
+    kunci: "angkutan",
+    nama: "Dekat stasiun atau terminal",
+    satuan: "m",
+    benefit: false,
+    bobotDasar: 0.08,
+    inti: false,
+    bukanUji: true,
+    kelompok: "akses",
+    keterangan: "Jarak garis lurus ke stasiun kereta atau terminal bus terdekat (OpenStreetMap)",
+  },
+  {
+    kunci: "kampus",
+    nama: "Dekat kampus",
+    satuan: "m",
+    benefit: false,
+    bobotDasar: 0.05,
+    inti: false,
+    bukanUji: true,
+    kelompok: "akses",
+    keterangan: "Jarak garis lurus ke perguruan tinggi terdekat (OpenStreetMap)",
+  },
+  {
+    kunci: "spbu",
+    nama: "Dekat SPBU",
+    satuan: "m",
+    benefit: false,
+    bobotDasar: 0.05,
+    inti: false,
+    bukanUji: true,
+    kelompok: "akses",
+    keterangan: "Jarak garis lurus ke pom bensin terdekat (OpenStreetMap)",
   },
 ];
 

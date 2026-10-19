@@ -15,6 +15,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 1657.0,
   "jalanUtama": null,
+  "unitDitawarkan": 1.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genteng",
+   "dinding": "Hebel",
+   "lantai": "Keramik",
+   "pondasi": "Batu gebal"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 2821.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 2058.0,
+    "nama": "STIKes Majapahit Mojokerto"
+   },
+   "spbu": {
+    "m": 3186.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 439,
@@ -60,6 +84,30 @@
   "indeksBanjir": 0.7778,
   "jarakJalanUtamaM": 1152.0,
   "jalanUtama": null,
+  "unitDitawarkan": 18.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka atap galvalum penutup atap genteng beton finishing cat",
+   "dinding": "Dinding batu bata merah dan finishing cat",
+   "lantai": "Lantai keramik uk. 30x30",
+   "pondasi": "Pondasi batu kumbung dan strauss"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3829.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 4613.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 3641.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 304,
@@ -105,6 +153,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 1028.0,
   "jalanUtama": null,
+  "unitDitawarkan": 34.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Galvalum",
+   "dinding": "Batu bata",
+   "lantai": "Keramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3746.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 2748.0,
+    "nama": "STIKes Majapahit Mojokerto"
+   },
+   "spbu": {
+    "m": 4096.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 513,
@@ -150,6 +222,30 @@
   "indeksBanjir": 0.619,
   "jarakJalanUtamaM": 220.0,
   "jalanUtama": "Jalan Raya Surabaya - Mojokerto",
+  "unitDitawarkan": 0.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan, genteng cor",
+   "dinding": "Bata ringan di plester finishing cat",
+   "lantai": "Keramik 40x40",
+   "pondasi": "Batu kumbung sloof keliling"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 5307.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 7219.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 565.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 191,
@@ -195,6 +291,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 888.0,
   "jalanUtama": null,
+  "unitDitawarkan": 132.0,
+  "jumlahTipe": 4.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genteng beton finishing cat",
+   "dinding": "Bata merah plester aci finishing cat",
+   "lantai": "Keramik",
+   "pondasi": "Foot plat, batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 10144.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 12998.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 11296.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 274,
@@ -240,6 +360,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 368.0,
   "jalanUtama": "Jalan Raya Mojosari-Pacet",
+  "unitDitawarkan": 21.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "- rangka atap menggunakan baja ringan (c75) - atap menggunakan genteng cor atau mantili",
+   "dinding": "Dinding menggunakan bata ringan a1 dengan plester dan plamir",
+   "lantai": "- keramik lantai ukuran 40 cm x 40 cm - keramik dinding kamar mandi 30 cm x 30 cm dengan tinggi penataan 1,5 meter",
+   "pondasi": "- sepatu menggunakan besi 8’’ sni ukuran 60 cm x 60 cm x 20 cm (galian 70 cm) - slup/balok menggunakan besi 10’’ / cor dengan ukuran 15 x 20 - begel kolong ukuran 7 cm x 12 cm menggunakan besi 6’ - tiang menggunakan besi 8’’ - stross menggunakan besi 8’’ 1 meter/kedalaman dengan diameter 20 cm"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 5936.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 8297.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 3890.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 234,
@@ -285,6 +429,30 @@
   "indeksBanjir": 1.0,
   "jarakJalanUtamaM": 1932.0,
   "jalanUtama": "Jalan Gajah Mada",
+  "unitDitawarkan": 41.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan genteng beton",
+   "dinding": "Pasangan bata merah pleseteran acian dan cat",
+   "lantai": "Keramik 40 x 40",
+   "pondasi": "Pasangan batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3928.0,
+    "nama": "Tarik"
+   },
+   "kampus": {
+    "m": 5198.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 4687.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 438,
@@ -330,6 +498,30 @@
   "indeksBanjir": 0.6049,
   "jarakJalanUtamaM": 968.0,
   "jalanUtama": "Jalan Watudakon",
+  "unitDitawarkan": 60.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genteng",
+   "dinding": "Batu bata",
+   "lantai": "Keramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 2440.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 3406.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 2506.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 176,
@@ -375,6 +567,30 @@
   "indeksBanjir": 0.7037,
   "jarakJalanUtamaM": 1807.0,
   "jalanUtama": null,
+  "unitDitawarkan": 24.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genteng beton",
+   "dinding": "Bata ringan",
+   "lantai": "Kramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4179.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 7356.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 5163.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 957,
@@ -420,6 +636,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 738.0,
   "jalanUtama": "Jalan Gajah Mada",
+  "unitDitawarkan": 48.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan atap spandek/genteng",
+   "dinding": "Pasangan bata, plesteran,acian dan pengecetan",
+   "lantai": "Pasangan keramik",
+   "pondasi": "Pasang batu kali/gunung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3819.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 6171.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 2856.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 88,
@@ -465,6 +705,30 @@
   "indeksBanjir": 0.4815,
   "jarakJalanUtamaM": 268.0,
   "jalanUtama": null,
+  "unitDitawarkan": 40.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan, genteng flat beton",
+   "dinding": "Bata merah plester dan finishing cat",
+   "lantai": "Lantai keramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 1640.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 4714.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 2211.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 549,
@@ -510,6 +774,30 @@
   "indeksBanjir": 0.6049,
   "jarakJalanUtamaM": 2285.0,
   "jalanUtama": "Jalan Bypass Mojokerto",
+  "unitDitawarkan": 113.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genting flat cor, rangka galvalum",
+   "dinding": "Bata merah",
+   "lantai": "Keramik 40x40",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3937.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 3957.0,
+    "nama": "STIKes Majapahit Mojokerto"
+   },
+   "spbu": {
+    "m": 2247.0,
+    "nama": "SPBU 54.613.26"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 270,
@@ -555,6 +843,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 906.0,
   "jalanUtama": null,
+  "unitDitawarkan": 64.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan atap spandek/genteng",
+   "dinding": "Pasangan bata, plesteran, acian dan pengecetan",
+   "lantai": "Pasangan keramik",
+   "pondasi": "Pasangan batu kali/gunung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 5770.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 4901.0,
+    "nama": "STIKes Majapahit Mojokerto"
+   },
+   "spbu": {
+    "m": 5300.0,
+    "nama": "SPBU 54.613.26"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 273,
@@ -600,6 +912,30 @@
   "indeksBanjir": 0.5185,
   "jarakJalanUtamaM": 232.0,
   "jalanUtama": null,
+  "unitDitawarkan": 0.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genteng beton",
+   "dinding": "Bata ringan",
+   "lantai": "Keramik kw 1",
+   "pondasi": "Batu kumbung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4535.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 7656.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 4695.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 453,
@@ -645,6 +981,30 @@
   "indeksBanjir": 0.7531,
   "jarakJalanUtamaM": 578.0,
   "jalanUtama": null,
+  "unitDitawarkan": 0.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Galvalum",
+   "dinding": "Bata ringan finishing plester dan cat",
+   "lantai": "Keramik",
+   "pondasi": "Foot plat bertulang"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4237.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 7303.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 4254.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 416,
@@ -690,6 +1050,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 845.0,
   "jalanUtama": "Jalan Raya Sooko",
+  "unitDitawarkan": 61.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka atap baja, genteng beton",
+   "dinding": "Bata merah",
+   "lantai": "Keramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4735.0,
+    "nama": "Curahmalang"
+   },
+   "kampus": {
+    "m": 4161.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1428.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 407,
@@ -735,6 +1119,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 56.0,
   "jalanUtama": "Jalan Brawijaya",
+  "unitDitawarkan": 67.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genting",
+   "dinding": "Bata ringan",
+   "lantai": "Kramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 406.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 9356.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 634.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 175,
@@ -780,6 +1188,30 @@
   "indeksBanjir": 0.6543,
   "jarakJalanUtamaM": 2472.0,
   "jalanUtama": "Jalan Bypass Mojokerto",
+  "unitDitawarkan": 21.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Atap genteng galvalum usuk/reng galvalum kuda-kuda galvalum",
+   "dinding": "Pasangan batu bata finishing cat",
+   "lantai": "Keramik 40 cm x 40 cm",
+   "pondasi": "Pasangan batu kali slof beton"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4031.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 3982.0,
+    "nama": "STIKes Majapahit Mojokerto"
+   },
+   "spbu": {
+    "m": 2434.0,
+    "nama": "SPBU 54.613.26"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 295,
@@ -825,6 +1257,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 869.0,
   "jalanUtama": "Jalan R.A. Basuni",
+  "unitDitawarkan": 9.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Galvalum",
+   "dinding": "Bata merah",
+   "lantai": "Keramik 30x30",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4716.0,
+    "nama": "Curahmalang"
+   },
+   "kampus": {
+    "m": 4134.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1435.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 435,
@@ -870,6 +1326,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 1779.0,
   "jalanUtama": "Jalan Raya Sooko",
+  "unitDitawarkan": 99.0,
+  "jumlahTipe": 3.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan, genteng flat",
+   "dinding": "Dinding bata merah, diplester, finishing cat",
+   "lantai": "Keramik",
+   "pondasi": "Pondasi batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 5052.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 5228.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 2089.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 295,
@@ -915,6 +1395,30 @@
   "indeksBanjir": 0.5556,
   "jarakJalanUtamaM": 583.0,
   "jalanUtama": null,
+  "unitDitawarkan": 0.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galvalum, genteng beton",
+   "dinding": "Dinding bata ringan, diplester, finishing cat",
+   "lantai": "Lantai keramik 40x40",
+   "pondasi": "Pondasi batu kumbung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4474.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 7542.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 4316.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 359,
@@ -960,6 +1464,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 181.0,
   "jalanUtama": "Jalan Raya Mojosari-Pacet",
+  "unitDitawarkan": 9.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan atap genteng",
+   "dinding": "Pasangan bata ringan, plesteran, acian dan pengecetan",
+   "lantai": "Pasangan keramik",
+   "pondasi": "Pasangan batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4371.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 8229.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 2325.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 322,
@@ -1005,6 +1533,30 @@
   "indeksBanjir": 0.7037,
   "jarakJalanUtamaM": 2784.0,
   "jalanUtama": "Jalan Raya Sooko",
+  "unitDitawarkan": 22.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan atap genteng",
+   "dinding": "Pasangan bata merah/bata ringan,\\ plesteran, acian dan pengecetan",
+   "lantai": "Pasangan keramik",
+   "pondasi": "Pasangan batu kali/gunung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 5364.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 5460.0,
+    "nama": "STIKes Majapahit Mojokerto"
+   },
+   "spbu": {
+    "m": 2971.0,
+    "nama": "SPBU 54.613.26"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 160,
@@ -1050,6 +1602,30 @@
   "indeksBanjir": 0.2716,
   "jarakJalanUtamaM": 612.0,
   "jalanUtama": "Jalan Watudakon",
+  "unitDitawarkan": 25.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Galvalum dan spandex",
+   "dinding": "Bata ringan",
+   "lantai": "Keramik 30x30",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3039.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 4162.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 3233.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 273,
@@ -1095,6 +1671,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 89.0,
   "jalanUtama": "Jalan Raya Gondang-Pandanarum",
+  "unitDitawarkan": 2.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan atap genteng",
+   "dinding": "Pasangan bata merah/bata ringan, plesteran, acian dan pengecetan",
+   "lantai": "Pasangan keramik",
+   "pondasi": "Pasangan batu kali/gunung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 11364.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 13091.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 4455.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 607,
@@ -1140,6 +1740,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 1594.0,
   "jalanUtama": null,
+  "unitDitawarkan": 1.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan, genteng",
+   "dinding": "Bata ringan finishing plester dan cat",
+   "lantai": "Lantai keramik",
+   "pondasi": "Batu kumbung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 9818.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 7948.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 5184.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 158,
@@ -1185,6 +1809,30 @@
   "indeksBanjir": 0.5238,
   "jarakJalanUtamaM": 376.0,
   "jalanUtama": "Jalan Raya Mlirip",
+  "unitDitawarkan": 0.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Atap galvalum, genteng cor finish cat",
+   "dinding": "Bata merah diplester dan finishing cat",
+   "lantai": "Keramik 40x40 putih",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 2937.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 4993.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1518.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 241,
@@ -1230,6 +1878,30 @@
   "indeksBanjir": 0.6296,
   "jarakJalanUtamaM": 525.0,
   "jalanUtama": "Jalan Raya Canggu",
+  "unitDitawarkan": 81.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Galvalum",
+   "dinding": "Bata merah",
+   "lantai": "Keramik 40x40",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3095.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 5253.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1757.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 281,
@@ -1275,6 +1947,30 @@
   "indeksBanjir": 0.4938,
   "jarakJalanUtamaM": 1871.0,
   "jalanUtama": "Jalan Bypass Mojokerto",
+  "unitDitawarkan": 29.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galvalum penutup genteng beton",
+   "dinding": "Pasangan bata merah, acian dan dicat",
+   "lantai": "Keramik 30 x 30 keramik 20 x 20 (kamar mandi)",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4289.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 4575.0,
+    "nama": "STIKes Majapahit Mojokerto"
+   },
+   "spbu": {
+    "m": 1848.0,
+    "nama": "SPBU 54.613.26"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 302,
@@ -1320,6 +2016,30 @@
   "indeksBanjir": 0.5309,
   "jarakJalanUtamaM": 673.0,
   "jalanUtama": null,
+  "unitDitawarkan": 20.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Baja ringan",
+   "dinding": "Batu bata finishing cat",
+   "lantai": "Keramik 40x40 cm",
+   "pondasi": "Batu kumbung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3723.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 6313.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 4941.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 567,
@@ -1365,6 +2085,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 629.0,
   "jalanUtama": "Jalan Raya Sooko",
+  "unitDitawarkan": 33.0,
+  "jumlahTipe": 5.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galvalum",
+   "dinding": "Pasangan batu bata, plesteran , acian dan pengecetan",
+   "lantai": "Pasangan keramik 30 x 30",
+   "pondasi": "Pasangan batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4630.0,
+    "nama": "Curahmalang"
+   },
+   "kampus": {
+    "m": 4877.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 814.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 473,
@@ -1410,6 +2154,30 @@
   "indeksBanjir": 0.5062,
   "jarakJalanUtamaM": 379.0,
   "jalanUtama": null,
+  "unitDitawarkan": 14.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genteng beton",
+   "dinding": "Bata ringan",
+   "lantai": "Keramik 40x40",
+   "pondasi": "Batu kumbung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3993.0,
+    "nama": "Mojokerto"
+   },
+   "kampus": {
+    "m": 3131.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1830.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 223,
@@ -1455,6 +2223,30 @@
   "indeksBanjir": 0.3457,
   "jarakJalanUtamaM": 888.0,
   "jalanUtama": "Jalan R.A. Basuni",
+  "unitDitawarkan": 8.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Atap genteng flat",
+   "dinding": "Bata merah finishing cat",
+   "lantai": "Keramik",
+   "pondasi": "Pasangan batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4406.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 3546.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1531.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 263,
@@ -1500,6 +2292,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 421.0,
   "jalanUtama": "Jalan Seloliman",
+  "unitDitawarkan": 30.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan",
+   "dinding": "Dinding bata merah/bata ringan plester aci",
+   "lantai": "Lantai keramik 40x40",
+   "pondasi": "Pondasi batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3619.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 12767.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 1025.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 239,
@@ -1545,6 +2361,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 2226.0,
   "jalanUtama": null,
+  "unitDitawarkan": 43.0,
+  "jumlahTipe": 3.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka atap : galvalum (baja ringan) penutup atap : genteng beton finishing cat plafond : kalsiboard, rangka hollow",
+   "dinding": "Bata ringan di aci dan di cat",
+   "lantai": "Granit 40x40",
+   "pondasi": "Batu kumbung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 6961.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 3952.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 7134.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 634,
@@ -1590,6 +2430,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 803.0,
   "jalanUtama": "Jalan Lolawang Ngoro",
+  "unitDitawarkan": 63.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan/kayu, atap genteng/spandek",
+   "dinding": "Pasangan bata, plestrean, acian dan pengecetan",
+   "lantai": "Pasngan keramik",
+   "pondasi": "Pasangan batu kali/gunung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3656.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 13351.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 1764.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 253,
@@ -1635,6 +2499,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 927.0,
   "jalanUtama": "Jalan Brawijaya",
+  "unitDitawarkan": 0.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Atap genteng rangka galvalum",
+   "dinding": "Pasangan bata",
+   "lantai": "Keramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 857.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 9758.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 1352.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 155,
@@ -1680,6 +2568,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 505.0,
   "jalanUtama": "Jalan Raya Mojosari-Pacet",
+  "unitDitawarkan": 209.0,
+  "jumlahTipe": 5.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka atap galvalum penutup atap genteng beton",
+   "dinding": "Bata ringan finishing plester & dicat",
+   "lantai": "Lantai utama : keramik 40 x 40 cm lantai kamar mandi : keramik 30 x x30 cm",
+   "pondasi": "Plat setempat beton bertulang"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 7001.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 8965.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 4963.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 443,
@@ -1725,6 +2637,30 @@
   "indeksBanjir": 0.5309,
   "jarakJalanUtamaM": 581.0,
   "jalanUtama": "Jalan Raya Canggu",
+  "unitDitawarkan": 1.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Galvalum",
+   "dinding": "Bata merah",
+   "lantai": "Keramik 40x40 putih",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3102.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 5298.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1830.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 296,
@@ -1770,6 +2706,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 2205.0,
   "jalanUtama": null,
+  "unitDitawarkan": 36.0,
+  "jumlahTipe": 3.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genteng",
+   "dinding": "Bata ringan",
+   "lantai": "Keramik",
+   "pondasi": "Batukali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 9306.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 8064.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 5416.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 117,
@@ -1815,6 +2775,30 @@
   "indeksBanjir": 0.5556,
   "jarakJalanUtamaM": 206.0,
   "jalanUtama": null,
+  "unitDitawarkan": 6.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Baja ringan, genteng flat",
+   "dinding": "Bata ringan",
+   "lantai": "Keramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 6595.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 9610.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 4884.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 587,
@@ -1860,6 +2844,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 94.0,
   "jalanUtama": "Jalan Raden Patah",
+  "unitDitawarkan": 21.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka atap galvalum ( baja ringan ) penutup atap genteng beton finishing cat",
+   "dinding": "Bata merah diplester finishing cat",
+   "lantai": "Keramik 40x40 untuk ruang utama, dan keramik 20x20 untuk kamar mandi",
+   "pondasi": "Pondasi batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 696.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 9801.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 1032.0,
+    "nama": "SPBU Kanigoro Kalipuro Pungging Mojopahit"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 149,
@@ -1905,6 +2913,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 890.0,
   "jalanUtama": null,
+  "unitDitawarkan": 1.0,
+  "jumlahTipe": 3.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galvalum genting beton finishing cat",
+   "dinding": "Batu bata merah plester acidan finishing cat",
+   "lantai": "Keramik",
+   "pondasi": "Foot plat batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 8584.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 11697.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 9608.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 594,
@@ -1950,6 +2982,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 85.0,
   "jalanUtama": "Jalan Raya Sooko",
+  "unitDitawarkan": 37.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka atap baja ringan, genteng beton",
+   "dinding": "Bata ringan finishing plester dan cat",
+   "lantai": "Keramik 40x40",
+   "pondasi": "Pondasi batukali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4484.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 4121.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 865.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 387,
@@ -1995,6 +3051,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 829.0,
   "jalanUtama": "Jalan Raya Sooko",
+  "unitDitawarkan": 57.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galvalum",
+   "dinding": "Batu bata diplester, ring balk dan finishing cat",
+   "lantai": "Keramik uk 30x30",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4746.0,
+    "nama": "Curahmalang"
+   },
+   "kampus": {
+    "m": 4167.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1420.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 403,
@@ -2040,6 +3120,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 83.0,
   "jalanUtama": "Jalan Raya Gondang-Pandanarum",
+  "unitDitawarkan": 0.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan, genteng",
+   "dinding": "Pasangan bata merah/hebel/batako, plester acian dan pengecetan",
+   "lantai": "Pasangan keramik",
+   "pondasi": "Pasangan batu kali/gunung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 11370.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 13098.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 4456.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 606,
@@ -2085,6 +3189,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 1024.0,
   "jalanUtama": "Jalan Raya Sooko",
+  "unitDitawarkan": 8.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galvalum penutup genteng beton",
+   "dinding": "Pasangan bata merah, acian dan dicat",
+   "lantai": "Keramik 30 x 30 keramik 20 x 20 (kamar mandi)",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4849.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 4809.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1493.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 396,
@@ -2130,6 +3258,30 @@
   "indeksBanjir": 0.4722,
   "jarakJalanUtamaM": 531.0,
   "jalanUtama": "Jalan Raya Bangsal",
+  "unitDitawarkan": 33.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Baja ringan",
+   "dinding": "Batu bata merah diplester finishing cat",
+   "lantai": "Keramik 30x30",
+   "pondasi": "Pasangan batu sungai"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 5251.0,
+    "nama": "Tarik"
+   },
+   "kampus": {
+    "m": 1706.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 6373.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 647,
@@ -2175,6 +3327,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 312.0,
   "jalanUtama": "Jalan Raya Mojosari-Pacet",
+  "unitDitawarkan": 1.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Atap baja ringan genteng flat",
+   "dinding": "Dinding bata merah plester dan aci finishing cat",
+   "lantai": "Lantai keramik 40x40",
+   "pondasi": "Pondasi batu kali dan sloof"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 8623.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 10812.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 6014.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 303,
@@ -2220,6 +3396,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 703.0,
   "jalanUtama": null,
+  "unitDitawarkan": 22.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genteng beton, galvalum",
+   "dinding": "Bata merah",
+   "lantai": "Keramik 40x40",
+   "pondasi": "Batu kumbung/batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 9669.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 7825.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 4997.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 376,
@@ -2265,6 +3465,30 @@
   "indeksBanjir": 0.5238,
   "jarakJalanUtamaM": 376.0,
   "jalanUtama": "Jalan Raya Mlirip",
+  "unitDitawarkan": 16.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Galvalum, genteng cor finishing cat",
+   "dinding": "Bata merah, diplester, finishing cat",
+   "lantai": "Keramik 40x40 putih untuk ruang tamu dan kamar kamar mandi keramik 20x20",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 2937.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 4993.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1518.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 241,
@@ -2310,6 +3534,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 1407.0,
   "jalanUtama": "Jalan Raya Bangsal",
+  "unitDitawarkan": 12.0,
+  "jumlahTipe": 7.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Baja ringan penutup atap genteng beton",
+   "dinding": "Bata ringan",
+   "lantai": "Keramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 5355.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 1588.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 5550.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 689,
@@ -2355,6 +3603,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 1035.0,
   "jalanUtama": null,
+  "unitDitawarkan": 0.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galvalum, atap genteng beton finishing cat",
+   "dinding": "Batu bata merah diplester, aci, finishing cat",
+   "lantai": "Keramik",
+   "pondasi": "Foot plat, batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 8732.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 11849.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 9752.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 538,
@@ -2400,6 +3672,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 936.0,
   "jalanUtama": null,
+  "unitDitawarkan": 0.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galvalum, genteng beton finishing cat",
+   "dinding": "Bata merah diplester, aci, finishing cat",
+   "lantai": "Lantai keramik",
+   "pondasi": "Foot plat batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 8651.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 11764.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 9675.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 560,
@@ -2445,6 +3741,30 @@
   "indeksBanjir": 0.5802,
   "jarakJalanUtamaM": 1171.0,
   "jalanUtama": null,
+  "unitDitawarkan": 0.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka atap, genteng beton finishing cat",
+   "dinding": "Bata merah plester aci, finishing cat",
+   "lantai": "Lantai keramik",
+   "pondasi": "Pondasi batu kali, foot plat"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 6718.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 9611.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 7873.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 591,
@@ -2490,6 +3810,30 @@
   "indeksBanjir": 0.6049,
   "jarakJalanUtamaM": 269.0,
   "jalanUtama": "Jalan Watudakon",
+  "unitDitawarkan": 102.0,
+  "jumlahTipe": 6.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka atap: baja ringan penutup atap: genteng flat beton",
+   "dinding": "Hebel 2 dinding",
+   "lantai": "Keramik & batu kali",
+   "pondasi": "Keramik & batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 1728.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 3645.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 2785.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 165,
@@ -2535,6 +3879,30 @@
   "indeksBanjir": 0.4815,
   "jarakJalanUtamaM": 534.0,
   "jalanUtama": "Jalan Raya Mlirip",
+  "unitDitawarkan": 29.0,
+  "jumlahTipe": 3.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Atap beton, rangka galvalum",
+   "dinding": "Bata ringan, plesteran aci",
+   "lantai": "Lantai keramik uk. 30x30",
+   "pondasi": "Pondasi batu kali, struktur beton bertulang"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 2125.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 4606.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1992.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 408,
@@ -2580,6 +3948,30 @@
   "indeksBanjir": 0.8272,
   "jarakJalanUtamaM": 445.0,
   "jalanUtama": null,
+  "unitDitawarkan": 125.0,
+  "jumlahTipe": 3.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka atap galvalum penutup atap genteng beton dicat",
+   "dinding": "Bata diplester, finishing cat",
+   "lantai": "Keramik polos ukuran 30 x 30",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3526.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 5551.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 4696.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 447,
@@ -2625,6 +4017,30 @@
   "indeksBanjir": 0.7284,
   "jarakJalanUtamaM": 1202.0,
   "jalanUtama": "Jalan Bypass Mojokerto",
+  "unitDitawarkan": 24.0,
+  "jumlahTipe": 6.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galvalum, genteng cor",
+   "dinding": "Bata merah di plester aci finishing cat",
+   "lantai": "Granit 60 x 60",
+   "pondasi": "Batu kumbung / strauss"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 1772.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 1055.0,
+    "nama": "Universitas Islam Majapahit"
+   },
+   "spbu": {
+    "m": 1675.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 219,
@@ -2670,6 +4086,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 2001.0,
   "jalanUtama": null,
+  "unitDitawarkan": 45.0,
+  "jumlahTipe": 3.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka atap : galvalum (baja ringan) penutup atap : genteng beton finishing cat plafond : kalsiboard, rangka hollow",
+   "dinding": "Bata ringan di aci dan di cat",
+   "lantai": "Keramik 40x40",
+   "pondasi": "Batu kumbung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 6699.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 3837.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 6984.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 551,
@@ -2715,6 +4155,30 @@
   "indeksBanjir": 0.4603,
   "jarakJalanUtamaM": 2249.0,
   "jalanUtama": null,
+  "unitDitawarkan": 5.0,
+  "jumlahTipe": 4.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Galvalum",
+   "dinding": "Bata merah",
+   "lantai": "Kramik 40x40",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 6005.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 5457.0,
+    "nama": "STIKes Majapahit Mojokerto"
+   },
+   "spbu": {
+    "m": 4760.0,
+    "nama": "SPBU 54.613.26"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 110,
@@ -2760,6 +4224,30 @@
   "indeksBanjir": 0.642,
   "jarakJalanUtamaM": 835.0,
   "jalanUtama": null,
+  "unitDitawarkan": 2.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Baja ringan dan genteng beton flat",
+   "dinding": "Bata merah diplester dan dicat",
+   "lantai": "Lantai keramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3962.0,
+    "nama": "Curahmalang"
+   },
+   "kampus": {
+    "m": 3854.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 2960.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 213,
@@ -2805,6 +4293,30 @@
   "indeksBanjir": 0.9012,
   "jarakJalanUtamaM": 1183.0,
   "jalanUtama": null,
+  "unitDitawarkan": 8.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Plafon gypsum rangka hollo",
+   "dinding": "Bata ringan",
+   "lantai": "Keramik 40x40 (ruang utama & kamar)",
+   "pondasi": "Batu combo"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3749.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 4464.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 3490.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 311,
@@ -2850,6 +4362,30 @@
   "indeksBanjir": 0.3457,
   "jarakJalanUtamaM": 906.0,
   "jalanUtama": "Jalan R.A. Basuni",
+  "unitDitawarkan": 9.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Atap genteng flat",
+   "dinding": "Bata merah finishing cat",
+   "lantai": "Kramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4455.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 3607.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1529.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 285,
@@ -2895,6 +4431,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 745.0,
   "jalanUtama": null,
+  "unitDitawarkan": 5.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Galvalum",
+   "dinding": "Bata merah",
+   "lantai": "Keramik",
+   "pondasi": "Batu ebtulang besi"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 5384.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 4468.0,
+    "nama": "STIKes Majapahit Mojokerto"
+   },
+   "spbu": {
+    "m": 5122.0,
+    "nama": "SPBU 54.613.26"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 309,
@@ -2940,6 +4500,30 @@
   "indeksBanjir": 0.5926,
   "jarakJalanUtamaM": 1398.0,
   "jalanUtama": null,
+  "unitDitawarkan": 8.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka baja ringan dan gemteng cor",
+   "dinding": "Dinding bata ringan, plester serta aci",
+   "lantai": "Keramik 40 x 40",
+   "pondasi": "Beton bertulang dan stoust"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3918.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 7117.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 4848.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 841,
@@ -2985,6 +4569,30 @@
   "indeksBanjir": 0.3457,
   "jarakJalanUtamaM": 299.0,
   "jalanUtama": "Jalan Watudakon",
+  "unitDitawarkan": 9.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Baja ringan",
+   "dinding": "Baru bata finishing cat",
+   "lantai": "Keramik 40x40",
+   "pondasi": "Batu kumbung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 2717.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 4138.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 3249.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 222,
@@ -3030,6 +4638,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 61.0,
   "jalanUtama": "Jalan Jenderal Achmad Yani",
+  "unitDitawarkan": 19.0,
+  "jumlahTipe": 4.0,
+  "kamarTidur": 1.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Galvalum",
+   "dinding": "Bata",
+   "lantai": "Keramik",
+   "pondasi": "Umpak"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 5083.0,
+    "nama": "Terminal Bus Mojosari"
+   },
+   "kampus": {
+    "m": 5353.0,
+    "nama": "Sekolah Polisi Negara Polda Jatim"
+   },
+   "spbu": {
+    "m": 3648.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 257,
@@ -3075,6 +4707,30 @@
   "indeksBanjir": 0.4222,
   "jarakJalanUtamaM": 843.0,
   "jalanUtama": "Jalan R.A. Basuni",
+  "unitDitawarkan": 98.0,
+  "jumlahTipe": 3.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka atap galvalum genteng beton",
+   "dinding": "Bata merah diplester",
+   "lantai": "Keramik 30/30",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4713.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 4013.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1391.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 317,
@@ -3120,6 +4776,30 @@
   "indeksBanjir": 0.4568,
   "jarakJalanUtamaM": 1054.0,
   "jalanUtama": null,
+  "unitDitawarkan": 0.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galvalum, genting beton cor",
+   "dinding": "Batu bata merah",
+   "lantai": "Keramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 6591.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 9491.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 7744.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 600,
@@ -3165,6 +4845,30 @@
   "indeksBanjir": 0.4815,
   "jarakJalanUtamaM": 1053.0,
   "jalanUtama": null,
+  "unitDitawarkan": 5.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genteng beton,rangka hollow,penutup gypsumboard dicat",
+   "dinding": "Batu bata diplester,aci,finishing cat dan beton bertulang praktis",
+   "lantai": "Keramik",
+   "pondasi": "Foot plat,batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 6625.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 9531.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 7775.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 577,
@@ -3210,6 +4914,30 @@
   "indeksBanjir": 0.3704,
   "jarakJalanUtamaM": 2309.0,
   "jalanUtama": null,
+  "unitDitawarkan": 0.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galfalum, genting beton cor",
+   "dinding": "Bata merah,finishing cat",
+   "lantai": "Keramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 8921.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 11457.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 10130.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 214,
@@ -3255,6 +4983,30 @@
   "indeksBanjir": 0.5238,
   "jarakJalanUtamaM": 372.0,
   "jalanUtama": "Jalan Raya Mlirip",
+  "unitDitawarkan": 54.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Galvalum",
+   "dinding": "Bata merah diplester finishing cat",
+   "lantai": "Ruang tamu dan kamar keramik putih 30x30 asia tile kamar mandi 20x20 krem",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 2942.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 4994.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1512.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 235,
@@ -3300,6 +5052,30 @@
   "indeksBanjir": 0.5802,
   "jarakJalanUtamaM": 37.0,
   "jalanUtama": null,
+  "unitDitawarkan": 71.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka atap galvalum, penutup atap genteng beton",
+   "dinding": "Dinding batu bata merah diplester",
+   "lantai": "Lantai keramik 30x30",
+   "pondasi": "Pondasi batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4362.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 6909.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 5579.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 574,
@@ -3345,6 +5121,30 @@
   "indeksBanjir": 0.7778,
   "jarakJalanUtamaM": 1141.0,
   "jalanUtama": null,
+  "unitDitawarkan": 7.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galvalum atap genteng beton",
+   "dinding": "Pasangan bata ringan diplester dicat",
+   "lantai": "Keramik 30x30",
+   "pondasi": "Pondasi batu kumbung dengan sloof"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 3822.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 4614.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 3642.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 319,
@@ -3390,6 +5190,30 @@
   "indeksBanjir": 0.6389,
   "jarakJalanUtamaM": 1239.0,
   "jalanUtama": null,
+  "unitDitawarkan": 1.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka atap galvalum,genteng beton, finishing cat",
+   "dinding": "Batu bata di plester, aci",
+   "lantai": "Keramik",
+   "pondasi": "Foot plat, batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 13163.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 16233.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 10607.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 623,
@@ -3425,7 +5249,7 @@
   "developer": "PT Sinar Surya Perkasa Jaya",
   "kecamatan": "Puri",
   "desa": "Puri",
-  "harga": 150,
+  "harga": 166000000,
   "latitude": -7.54167,
   "longitude": 112.44588,
   "luasBangunan": 30.0,
@@ -3435,6 +5259,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 3394.0,
   "jalanUtama": null,
+  "unitDitawarkan": 57.0,
+  "jumlahTipe": 11.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Galvalum",
+   "dinding": "Bata merah",
+   "lantai": "Kramik 40x40",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 5658.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 5449.0,
+    "nama": "STIKes Majapahit Mojokerto"
+   },
+   "spbu": {
+    "m": 3790.0,
+    "nama": "SPBU 54.613.26"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 51,
@@ -3480,6 +5328,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 74.0,
   "jalanUtama": "Jalan Raya Sooko",
+  "unitDitawarkan": 4.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genteng flat beton",
+   "dinding": "Pasangan bata finishing cat",
+   "lantai": "Keramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4453.0,
+    "nama": "Terminal Kertajaya"
+   },
+   "kampus": {
+    "m": 4085.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 833.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 392,
@@ -3525,6 +5397,30 @@
   "indeksBanjir": 0.8272,
   "jarakJalanUtamaM": 82.0,
   "jalanUtama": null,
+  "unitDitawarkan": 6.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Baja ringan",
+   "dinding": "Batu bata finishing cat",
+   "lantai": "Keramik ukuran 40",
+   "pondasi": "Batu kumbung"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 457.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 3612.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 1368.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 379,
@@ -3570,6 +5466,30 @@
   "indeksBanjir": 0.4321,
   "jarakJalanUtamaM": 570.0,
   "jalanUtama": "Jalan Watudakon",
+  "unitDitawarkan": 161.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genteng beton",
+   "dinding": "Batu bata merah",
+   "lantai": "Keramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 2820.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 4003.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 3089.0,
+    "nama": null
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 244,
@@ -3615,6 +5535,30 @@
   "indeksBanjir": 0.7037,
   "jarakJalanUtamaM": 1181.0,
   "jalanUtama": null,
+  "unitDitawarkan": 0.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galvalum,genting beton cor",
+   "dinding": "Bata merah",
+   "lantai": "Keramik",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4245.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 7331.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 5332.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 882,
@@ -3660,6 +5604,30 @@
   "indeksBanjir": 0.7778,
   "jarakJalanUtamaM": 402.0,
   "jalanUtama": null,
+  "unitDitawarkan": 5.0,
+  "jumlahTipe": 2.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Galvalum",
+   "dinding": "Bata ringan finishing plester dan cat",
+   "lantai": "Keramik",
+   "pondasi": "Foot plat bertulang"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 4208.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 7304.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 4430.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 445,
@@ -3705,6 +5673,30 @@
   "indeksBanjir": 0.0,
   "jarakJalanUtamaM": 141.0,
   "jalanUtama": null,
+  "unitDitawarkan": 208.0,
+  "jumlahTipe": 4.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Rangka galvalum, genteng beton",
+   "dinding": "Bata ringan diplester dicat",
+   "lantai": "Keramik 30x30",
+   "pondasi": "Batu kumbung dengan sloof & strauss"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 13351.0,
+    "nama": "Kedinding"
+   },
+   "kampus": {
+    "m": 16369.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 8545.0,
+    "nama": "Pertamina"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 454,
@@ -3750,6 +5742,30 @@
   "indeksBanjir": 0.4815,
   "jarakJalanUtamaM": 261.0,
   "jalanUtama": null,
+  "unitDitawarkan": 11.0,
+  "jumlahTipe": 1.0,
+  "kamarTidur": 2.0,
+  "kamarMandi": 1.0,
+  "spesifikasi": {
+   "atap": "Genteng flat beton",
+   "dinding": "Bata merah plesteran dan acian finishing cat",
+   "lantai": "Keramik ukuran 40x40",
+   "pondasi": "Batu kali"
+  },
+  "sekitar": {
+   "angkutan": {
+    "m": 1702.0,
+    "nama": "Terminal Lespadangan"
+   },
+   "kampus": {
+    "m": 4778.0,
+    "nama": "Mayjen Sungkono University"
+   },
+   "spbu": {
+    "m": 2273.0,
+    "nama": "Stasiun Pengisian Bahan Bakar Umum"
+   }
+  },
   "waktu": {
    "motor": {
     "sekolah": 562,

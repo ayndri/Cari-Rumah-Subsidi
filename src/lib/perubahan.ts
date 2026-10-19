@@ -133,6 +133,14 @@ export function barisKePerumahan(
       tempatKerja: waktuKerja?.[p.id] ?? null,
       banjir: p.indeksBanjir ?? null,
       jalanUtama: p.jarakJalanUtamaM ?? null,
+      // Harga di bawah satu juta berarti belum tercatat dengan benar, jadi tidak ikut dinilai.
+      harga: p.harga >= 1_000_000 ? p.harga : null,
+      hargaPerM2: p.harga >= 1_000_000 && p.luasBangunan > 0 ? Math.round(p.harga / p.luasBangunan) : null,
+      unitDitawarkan: p.unitDitawarkan ?? null,
+      pilihanTipe: p.jumlahTipe ?? null,
+      angkutan: p.sekitar?.angkutan?.m ?? null,
+      kampus: p.sekitar?.kampus?.m ?? null,
+      spbu: p.sekitar?.spbu?.m ?? null,
     },
   };
 }

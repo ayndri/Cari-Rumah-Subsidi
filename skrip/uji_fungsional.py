@@ -78,7 +78,9 @@ _titik = json.loads((AKAR / "src" / "data" / "titik-fasilitas.json").read_text(e
 _ibadah = json.loads((AKAR / "src" / "data" / "titik-ibadah.json").read_text(encoding="utf-8"))["titik"]
 TITIK = ["{:,}".format(len(_titik[j])).replace(",", ".") for j in ("sekolah", "pasar", "faskes")]
 TITIK_IBADAH = ["{:,}".format(_ibadah[a]).replace(",", ".") for a in ("islam", "kristen", "katolik", "hindu", "buddha", "konghucu")]
-HARGA_MIN = min(int(float(r["harga"])) for r in rows)
+# Harga dari data website: harga tercatat 150 rupiah pada dataset dikoreksi buat-data.py dengan
+# harga tipe subsidi yang sama di SiKumbang.
+HARGA_MIN = min(p["harga"] for p in json.loads((AKAR / "src" / "data" / "perumahan.json").read_text(encoding="utf-8")))
 hasil: list[dict] = []
 
 

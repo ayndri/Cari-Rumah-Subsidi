@@ -60,6 +60,12 @@ const PEMBANDING: {
   { label: "Indeks bahaya banjir", satuan: "", benefit: false, ambil: (p) => p.indeksBanjir ?? null },
 ];
 
+const SEKITAR = [
+  { kunci: "angkutan", label: "Stasiun atau terminal" },
+  { kunci: "kampus", label: "Kampus" },
+  { kunci: "spbu", label: "SPBU" },
+] as const;
+
 const LABEL_FOTO = { kawasan: "Foto kawasan", tampak: "Tampak depan tipe subsidi", denah: "Denah tipe subsidi" } as const;
 
 const TUJUAN = [
@@ -154,6 +160,32 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
           <p className="mt-3 text-sm text-teks-redup">
             Setara {rupiah.format(hargaPerM2)} per meter persegi bangunan.
           </p>
+
+          {(p.kamarTidur || p.spesifikasi || typeof p.unitDitawarkan === "number") && (
+            <dl className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { k: "Kamar", v: p.kamarTidur ? `${p.kamarTidur} kamar tidur, ${p.kamarMandi ?? 1} kamar mandi` : null },
+                { k: "Unit ditawarkan", v: typeof p.unitDitawarkan === "number" ? `${p.unitDitawarkan} unit` : null },
+                { k: "Pilihan tipe", v: p.jumlahTipe ? `${p.jumlahTipe} tipe (subsidi dan komersil)` : null },
+                { k: "Atap", v: p.spesifikasi?.atap },
+                { k: "Dinding", v: p.spesifikasi?.dinding },
+                { k: "Lantai", v: p.spesifikasi?.lantai },
+                { k: "Pondasi", v: p.spesifikasi?.pondasi },
+              ]
+                .filter((x) => x.v)
+                .map((x) => (
+                  <div key={x.k} className="flex justify-between gap-3 border-b border-garis py-1.5">
+                    <dt className="text-teks-redup">{x.k}</dt>
+                    <dd className="text-right font-medium">{x.v}</dd>
+                  </div>
+                ))}
+            </dl>
+          )}
+          {p.spesifikasi && (
+            <p className="mt-2 text-xs text-teks-redup">
+              Data tipe rumah subsidi dan jumlah unit dari SiKumbang Tapera, diambil 19 Oktober 2026.
+            </p>
+          )}
 
           {foto.length > 0 && (
             <figure className="mt-5">
@@ -294,6 +326,21 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
                         </td>
                       </tr>
                     )}
+                    {SEKITAR.map((s) => {
+                      const d = p.sekitar?.[s.kunci];
+                      if (!d || typeof d.m !== "number") return null;
+                      return (
+                        <tr key={s.kunci} className="border-b border-garis">
+                          <td className="py-2.5 pr-3">
+                            {s.label}
+                            {d.nama && <span className="mt-0.5 block text-xs text-teks-redup">{d.nama}</span>}
+                          </td>
+                          <td className="py-2.5 pr-3 text-right font-medium tabular-nums" colSpan={MODA.length}>
+                            {jarakDibaca(d.m)} garis lurus
+                          </td>
+                        </tr>
+                      );
+                    })}
                     {p.jarakPusatKm !== null && (
                       <tr>
                         <td className="py-2.5 pr-3">Pusat kabupaten</td>

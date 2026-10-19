@@ -20,6 +20,12 @@ import type { Agama, Kriteria, KunciKriteria, TingkatPenting } from "@/lib/tipe"
  */
 
 
+const KELOMPOK: { nilai: NonNullable<Kriteria["kelompok"]>; label: string }[] = [
+  { nilai: "rumah", label: "Rumah dan harga" },
+  { nilai: "akses", label: "Lokasi dan akses" },
+  { nilai: "lingkungan", label: "Lingkungan" },
+];
+
 const TINGKAT: { nilai: TingkatPenting; label: string }[] = [
   { nilai: "abaikan", label: "Tidak penting" },
   { nilai: "penting", label: "Penting" },
@@ -166,6 +172,7 @@ export default function PilihUrutan({
   catatanTitikAcuan,
   agama,
   onUbahAgama,
+  tanpaBeda = new Set<string>(),
 }: {
   semuaKriteria: Kriteria[];
   /** Jawaban tingkat per kriteria; kosong berarti belum dijawab. */
@@ -183,6 +190,8 @@ export default function PilihUrutan({
   catatanTitikAcuan?: string;
   agama?: Agama | null;
   onUbahAgama?: (agama: Agama | null) => void;
+  /** Kriteria yang nilainya sama untuk semua perumahan yang sedang dibandingkan. */
+  tanpaBeda?: Set<string>;
 }) {
   const dasar = semuaKriteria.filter((k) => k.inti);
   const tambahan = semuaKriteria.filter((k) => !k.inti && !k.butuhData);
@@ -272,13 +281,26 @@ export default function PilihUrutan({
             onChange={(e) => e.target.value && onTambah(e.target.value as KunciKriteria)}
             className="mt-1 min-h-11 w-full rounded-[var(--radius-kecil)] border border-garis-kuat bg-permukaan px-3 text-sm font-normal text-teks sm:min-h-10"
           >
-            <option value="">Pilih kriteria…</option>
-            {belumDitambah.map((k) => (
-              <option key={k.kunci} value={k.kunci}>
-                {k.nama}
-              </option>
-            ))}
+            <option value="">Pilih kriteria… ({belumDitambah.length} lagi)</option>
+            {KELOMPOK.map((g) => {
+              const isi = belumDitambah.filter((k) => (k.kelompok ?? "akses") === g.nilai);
+              if (isi.length === 0) return null;
+              return (
+                <optgroup key={g.nilai} label={g.label}>
+                  {isi.map((k) => (
+                    <option key={k.kunci} value={k.kunci} disabled={tanpaBeda.has(k.kunci)}>
+                      {k.nama}
+                      {tanpaBeda.has(k.kunci) ? " (sama semua di daftar ini)" : ""}
+                    </option>
+                  ))}
+                </optgroup>
+              );
+            })}
           </select>
+          <span className="mt-1 block text-xs font-normal text-teks-redup">
+            Semua diambil dari data tiap perumahan. Yang nilainya sama di semua perumahan yang sedang
+            dibandingkan tidak bisa dipilih, karena tidak membedakan apa-apa.
+          </span>
         </label>
       )}
     </section>

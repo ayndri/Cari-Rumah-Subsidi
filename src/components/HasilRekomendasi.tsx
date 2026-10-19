@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { jarakDibaca, susunAlasan } from "@/lib/alasan";
+import { jarakDibaca, jutaDibaca, ribuDibaca, susunAlasan } from "@/lib/alasan";
 import { fasilitasTujuan, fotoPerumahan, ibadahTujuan, keMenit } from "@/lib/data";
 import type { Agama, BarisPeringkat, Kriteria, KunciKriteria, StatusData } from "@/lib/tipe";
 
@@ -44,6 +44,13 @@ const UKURAN: Ukuran[] = [
     tampil: (v) => (v === 0 ? "di luar zona" : v.toLocaleString("id-ID", { maximumFractionDigits: 2 })),
   },
   { kunci: "jalanUtama", label: "Ke jalan raya", benefit: false, tampil: (v) => jarakDibaca(v) },
+  { kunci: "harga", label: "Harga", benefit: false, tampil: (v) => jutaDibaca(v) },
+  { kunci: "hargaPerM2", label: "Harga per m²", benefit: false, tampil: (v) => ribuDibaca(v) },
+  { kunci: "unitDitawarkan", label: "Unit ditawarkan", benefit: true, tampil: (v) => `${v} unit` },
+  { kunci: "pilihanTipe", label: "Pilihan tipe", benefit: true, tampil: (v) => `${v} tipe` },
+  { kunci: "angkutan", label: "Ke stasiun/terminal", benefit: false, tampil: (v) => jarakDibaca(v) },
+  { kunci: "kampus", label: "Ke kampus", benefit: false, tampil: (v) => jarakDibaca(v) },
+  { kunci: "spbu", label: "Ke SPBU", benefit: false, tampil: (v) => jarakDibaca(v) },
 ];
 
 /** Ukuran di luar lima hal dasar hanya tampil kalau kriterianya sedang dipakai. */

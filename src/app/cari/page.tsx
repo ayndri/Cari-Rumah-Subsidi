@@ -276,6 +276,21 @@ export default function CariRumah() {
     [moda, waktuKerjaModa, perubahan, agama],
   );
 
+  /**
+   * Kriteria tambahan yang nilainya sama untuk semua perumahan di daftar saat ini (misalnya harga
+   * di satu kecamatan). Memilihnya tidak mengubah apa pun, jadi ditandai di daftar pilihan.
+   */
+  const tanpaBeda = useMemo(() => {
+    const kandidat =
+      kecamatan === SEMUA_KECAMATAN ? semuaPerumahan : semuaPerumahan.filter((p) => p.kecamatan === kecamatan);
+    return new Set(
+      kriteria
+        .filter((k) => !k.inti && !k.butuhTitikAcuan && !k.butuhAgama)
+        .filter((k) => new Set(kandidat.map((p) => p.nilai[k.kunci]).filter((v) => typeof v === "number")).size < 2)
+        .map((k) => k.kunci),
+    );
+  }, [kriteria, semuaPerumahan, kecamatan]);
+
   // Kecamatan dari data penelitian, ditambah kecamatan perumahan yang ditambahkan admin.
   const pilihanKecamatan = useMemo(() => {
     const lain = semuaPerumahan.map((p) => p.kecamatan).filter((k) => !KECAMATAN.includes(k));
@@ -543,6 +558,7 @@ export default function CariRumah() {
                 onTambah={tambahDariDaftar}
                 onHapusTambahan={(kunci) => setUrut((lama) => lepasKriteria(lama, kunci, true))}
                 onSetelUlang={() => setUrut(PILIHAN_AWAL)}
+                tanpaBeda={tanpaBeda}
                 titikAcuanSiap={kerjaSiap}
                 agama={agama}
                 onUbahAgama={(a) => {
