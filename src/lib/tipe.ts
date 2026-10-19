@@ -9,7 +9,9 @@ export type KunciKriteria =
   | "pusatKab"
   | "halaman"
   | "ibadah"
-  | "tempatKerja";
+  | "tempatKerja"
+  | "banjir"
+  | "jalanUtama";
 
 /**
  * Moda perjalanan yang tersedia.
@@ -46,6 +48,11 @@ export type Kriteria = {
   butuhAgama?: boolean;
   /** Datanya belum dihitung untuk seluruh perumahan. */
   butuhData?: boolean;
+  /**
+   * Ditambahkan setelah uji penerimaan berjalan. Tidak ditampilkan pada mode uji supaya
+   * seluruh responden menilai dengan pilihan kriteria yang sama.
+   */
+  bukanUji?: boolean;
   keterangan: string;
 };
 
@@ -73,12 +80,21 @@ export type BarisPeringkat = {
  */
 export type TingkatPenting = "abaikan" | "penting" | "paling";
 
+/**
+ * Nomor urut kepentingan per kriteria: 1 paling penting. Nomor yang sama boleh dipakai
+ * lebih dari sekali. null = tidak dipakai.
+ */
+export type NomorUrut = Record<string, number | null>;
+
 export type ModeBobot = "ahp" | "urutan";
 
 export type StatusData = "memuat" | "siap" | "gagal";
 
-/** Lokasi tempat kerja yang dipilih pengguna lewat pencarian. */
+/** Lokasi tempat kerja yang dipilih pengguna lewat pencarian atau dengan mengetuk peta. */
 export type TempatKerja = { nama: string; alamat: string; lat: number; lon: number };
+
+/** Tempat yang pernah dicari pengguna, disimpan di peramban untuk halaman rincian. */
+export type TempatTersimpan = TempatKerja & { id: string; dari: "cari" | "peta"; waktu: string };
 
 /** Detik dari tiap perumahan (menurut id) ke tempat kerja, per moda. null = belum bisa dihitung. */
 export type WaktuKerja = {

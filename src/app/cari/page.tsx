@@ -3,20 +3,24 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Header from "@/components/Header";
 import PilihKepentingan from "@/components/PilihKepentingan";
+import PilihUrutan from "@/components/PilihUrutan";
 import CariTempatKerja from "@/components/CariTempatKerja";
 import dynamic from "next/dynamic";
 import HasilRekomendasi, { TabelUrutan } from "@/components/HasilRekomendasi";
 import { AGAMA, KECAMATAN, KRITERIA, MODA, semuaBaris } from "@/lib/data";
-import { bobotDariAHP, bobotDariKepentingan, hitungPeringkat } from "@/lib/perangkingan";
+import { bobotDariAHP, bobotDariKepentingan, bobotDariNomor, hitungPeringkat } from "@/lib/perangkingan";
 import { barisKePerumahan, gabungBaris, kriteriaBerlaku, PERUBAHAN_KOSONG, type Perubahan } from "@/lib/perubahan";
-import { KUNCI_SIMPAN, SEMUA_KECAMATAN, TINGKAT_AWAL, type Simpanan } from "@/lib/pilihan";
+import { KUNCI_SIMPAN, KUNCI_UJI, NOMOR_AWAL, SEMUA_KECAMATAN, TINGKAT_AWAL, type Simpanan } from "@/lib/pilihan";
+import { bacaTempat, PERISTIWA_TEMPAT, simpanTempat } from "@/lib/tempat";
 import BilahUji from "@/components/BilahUji";
 import type {
   Agama,
   KunciKriteria,
   Moda,
+  NomorUrut,
   StatusData,
   TempatKerja,
+  TempatTersimpan,
   TingkatPenting,
   WaktuKerja,
 } from "@/lib/tipe";
@@ -45,13 +49,21 @@ function bacaAlamat(): Partial<Simpanan> | null {
   const q = new URLSearchParams(window.location.search);
   if (![...q.keys()].some((k) => ["kec", "utama", "moda"].includes(k))) return null;
 
-  const hasil: Partial<Simpanan> = { tingkat: { ...TINGKAT_AWAL } };
+  const hasil: Partial<Simpanan> = { tingkat: { ...TINGKAT_AWAL }, nomor: { ...NOMOR_AWAL } };
   const kec = q.get("kec");
   if (kec && KECAMATAN.includes(kec)) hasil.kecamatan = kec;
   const moda = q.get("moda");
   if (MODA.some((m) => m.nilai === moda)) hasil.moda = moda as Moda;
   const utama = KRITERIA.find((k) => k.inti && k.kunci === q.get("utama"));
-  if (utama) hasil.tingkat = { ...TINGKAT_AWAL, [utama.kunci]: "paling" };
+  if (utama) {
+    hasil.tingkat = { ...TINGKAT_AWAL, [utama.kunci]: "paling" };
+    // Pilihan utama dari halaman depan jadi nomor 1, kelima hal dasar lainnya nomor 2.
+    hasil.nomor = {
+      ...NOMOR_AWAL,
+      ...Object.fromEntries(KRITERIA.filter((k) => k.inti).map((k) => [k.kunci, 2])),
+      [utama.kunci]: 1,
+    };
+  }
   return hasil;
 }
 
@@ -70,6 +82,12 @@ function bacaSimpanan(): Simpanan | null {
 
 export default function CariRumah() {
   const [tingkat, setTingkat] = useState<Record<string, TingkatPenting>>(TINGKAT_AWAL);
+  const [nomor, setNomor] = useState<NomorUrut>(NOMOR_AWAL);
+  // Responden uji penerimaan (Bagian B) memakai tampilan tiga tingkat yang sama dengan
+  // responden sebelumnya. Pengunjung biasa memakai nomor urut.
+  const [modeUji, setModeUji] = useState(false);
+  const [riwayat, setRiwayat] = useState<TempatTersimpan[]>([]);
+  const [memilihTitik, setMemilihTitik] = useState(false);
   const [moda, setModa] = useState<Moda>("motor");
   const [kecamatan, setKecamatan] = useState(SEMUA_KECAMATAN);
   const [idTerpilih, setIdTerpilih] = useState<string | null>(null);
@@ -93,7 +111,21 @@ export default function CariRumah() {
     };
   }, []);
 
-  const kriteria = useMemo(() => kriteriaBerlaku(KRITERIA, perubahan), [perubahan]);
+  const kriteria = useMemo(
+    () => kriteriaBerlaku(KRITERIA, perubahan).filter((k) => !modeUji || !k.bukanUji),
+    [perubahan, modeUji],
+  );
+
+  useEffect(() => {
+    const segarkan = () => setRiwayat(bacaTempat());
+    segarkan();
+    window.addEventListener(PERISTIWA_TEMPAT, segarkan);
+    window.addEventListener("storage", segarkan);
+    return () => {
+      window.removeEventListener(PERISTIWA_TEMPAT, segarkan);
+      window.removeEventListener("storage", segarkan);
+    };
+  }, []);
 
   const [tempatKerja, setTempatKerja] = useState<TempatKerja | null>(null);
   const [waktuKerja, setWaktuKerja] = useState<WaktuKerja | null>(null);
@@ -124,6 +156,7 @@ export default function CariRumah() {
         tempatKerja: null,
         waktuKerja: null,
         agama: null,
+        nomor: dariAlamat.nomor ?? NOMOR_AWAL,
       };
       try {
         sessionStorage.setItem(KUNCI_SIMPAN, JSON.stringify(pilihanBaru));
@@ -143,6 +176,13 @@ export default function CariRumah() {
       setTempatKerja(s.waktuKerja ? s.tempatKerja : null);
       setWaktuKerja(s.tempatKerja ? s.waktuKerja : null);
       setAgama(AGAMA.some((a) => a.nilai === s.agama) ? (s.agama as Agama) : null);
+      setNomor({ ...NOMOR_AWAL, ...(s.nomor ?? {}) });
+    }
+    try {
+      const uji = JSON.parse(sessionStorage.getItem(KUNCI_UJI) ?? "null") as { tahap?: string } | null;
+      setModeUji(uji?.tahap === "pengaturan");
+    } catch {
+      setModeUji(false);
     }
     // Peragaan untuk penguji: /cari?keadaan=memuat atau ?keadaan=gagal.
     // Tidak ada tombolnya di layar supaya pengunjung umum tidak bingung.
@@ -155,13 +195,13 @@ export default function CariRumah() {
 
   useEffect(() => {
     if (!siapSimpan) return;
-    const isi: Simpanan = { tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama };
+    const isi: Simpanan = { tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, nomor };
     try {
       sessionStorage.setItem(KUNCI_SIMPAN, JSON.stringify(isi));
     } catch {
       // Mode privat atau penyimpanan penuh: fitur ini dilewati tanpa mengganggu halaman.
     }
-  }, [siapSimpan, tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama]);
+  }, [siapSimpan, tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, nomor]);
 
   /** Waktu tempuh ke tempat kerja untuk moda yang sedang dipilih, kalau sudah ada. */
   const waktuKerjaModa = waktuKerja?.[moda] ?? null;
@@ -172,16 +212,30 @@ export default function CariRumah() {
     [tingkat],
   );
 
-  const kriteriaAktif = useMemo(
+  /** Kriteria bernomor yang datanya siap. Kosong berarti pengguna belum mengurutkan apa pun. */
+  const kriteriaBernomor = useMemo(
     () =>
       kriteria.filter(
-        (k) =>
-          (tingkat[k.kunci] ?? "abaikan") !== "abaikan" &&
-          (!k.butuhTitikAcuan || kerjaSiap) &&
-          (!k.butuhAgama || agama !== null),
+        (k) => nomor[k.kunci] != null && (!k.butuhTitikAcuan || kerjaSiap) && (!k.butuhAgama || agama !== null),
       ),
-    [kriteria, tingkat, kerjaSiap, agama],
+    [kriteria, nomor, kerjaSiap, agama],
   );
+  const pakaiNomor = !modeUji && kriteriaBernomor.length > 0;
+
+  const kriteriaAktif = useMemo(() => {
+    if (!modeUji) {
+      // Belum ada yang bernomor: kelima kriteria inti dengan bobot kuesioner AHP.
+      return pakaiNomor
+        ? [...kriteriaBernomor].sort((a, b) => (nomor[a.kunci] ?? 0) - (nomor[b.kunci] ?? 0))
+        : kriteria.filter((k) => k.inti);
+    }
+    return kriteria.filter(
+      (k) =>
+        (tingkat[k.kunci] ?? "abaikan") !== "abaikan" &&
+        (!k.butuhTitikAcuan || kerjaSiap) &&
+        (!k.butuhAgama || agama !== null),
+    );
+  }, [modeUji, pakaiNomor, kriteriaBernomor, nomor, kriteria, tingkat, kerjaSiap, agama]);
 
   /**
    * Selama pengguna belum menandai apa pun sebagai paling penting, sistem
@@ -190,15 +244,14 @@ export default function CariRumah() {
    * tingkat kepentingan itu.
    */
   const adaPaling = useMemo(
-    () => kriteriaAktif.some((k) => tingkat[k.kunci] === "paling"),
-    [kriteriaAktif, tingkat],
+    () => modeUji && kriteriaAktif.some((k) => tingkat[k.kunci] === "paling"),
+    [modeUji, kriteriaAktif, tingkat],
   );
 
-  const bobot = useMemo(
-    () =>
-      adaPaling ? bobotDariKepentingan(kriteriaAktif, tingkat) : bobotDariAHP(kriteriaAktif),
-    [adaPaling, kriteriaAktif, tingkat],
-  );
+  const bobot = useMemo(() => {
+    if (pakaiNomor) return bobotDariNomor(kriteriaAktif, nomor);
+    return adaPaling ? bobotDariKepentingan(kriteriaAktif, tingkat) : bobotDariAHP(kriteriaAktif);
+  }, [pakaiNomor, adaPaling, kriteriaAktif, tingkat, nomor]);
 
   /** Waktu tempuh berbeda antarmoda, jadi daftarnya disusun ulang saat moda diganti. */
   const semuaPerumahan = useMemo(
@@ -239,7 +292,24 @@ export default function CariRumah() {
     });
   }
 
-  async function pilihTempatKerja(t: TempatKerja) {
+  function ubahNomor(kunci: KunciKriteria, nilai: number | null) {
+    setNomor((lama) => ({ ...lama, [kunci]: nilai }));
+  }
+
+  async function pilihDiPeta(lat: number, lon: number) {
+    setMemilihTitik(false);
+    let t: TempatKerja = { nama: "Titik pilihanmu di peta", alamat: `${lat.toFixed(5)}, ${lon.toFixed(5)}`, lat, lon };
+    try {
+      const res = await fetch(`/api/tempat/alamat?lat=${lat}&lon=${lon}`);
+      if (res.ok) t = { ...t, ...((await res.json()) as { nama: string; alamat: string }) };
+    } catch {
+      // Tanpa nama jalan, titiknya tetap dipakai dengan koordinatnya.
+    }
+    pilihTempatKerja(t, "peta");
+  }
+
+  async function pilihTempatKerja(t: TempatKerja, dari: TempatTersimpan["dari"] = "cari") {
+    simpanTempat(t, dari);
     const nomor = ++nomorPermintaan.current;
     setTempatKerja(t);
     setWaktuKerja(null);
@@ -273,6 +343,7 @@ export default function CariRumah() {
     setMenghitungKerja(false);
     setGalatKerja("");
     setTingkat((lama) => ({ ...lama, tempatKerja: "abaikan" }));
+    setNomor((lama) => ({ ...lama, tempatKerja: null }));
   }
 
   const jumlahTakTerutekan = waktuKerjaModa
@@ -365,8 +436,13 @@ export default function CariRumah() {
               <CariTempatKerja
                 terpilih={tempatKerja}
                 sedangMenghitung={menghitungKerja}
-                onPilih={pilihTempatKerja}
+                onPilih={(t) => pilihTempatKerja(t, "cari")}
                 onHapus={hapusTempatKerja}
+                riwayat={riwayat}
+                onPilihDiPeta={() => {
+                  setMemilihTitik(true);
+                  document.getElementById("peta-sebaran")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                }}
               />
             </div>
             {keteranganKerja && (
@@ -390,6 +466,7 @@ export default function CariRumah() {
 
         <div className="mt-4 grid items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)_minmax(0,1fr)]">
           <aside className="lg:sticky lg:top-4 lg:row-span-2 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:[scrollbar-width:thin] xl:row-span-1">
+            {modeUji ? (
             <PilihKepentingan
               semuaKriteria={kriteria}
               tingkat={tingkat}
@@ -409,6 +486,25 @@ export default function CariRumah() {
                   : "Isi tempat kerjamu di bilah atas dulu."
               }
             />
+            ) : (
+              <PilihUrutan
+                semuaKriteria={kriteria}
+                nomor={nomor}
+                onUbah={ubahNomor}
+                onSetelUlang={() => setNomor(NOMOR_AWAL)}
+                titikAcuanSiap={kerjaSiap}
+                agama={agama}
+                onUbahAgama={(a) => {
+                  setAgama(a);
+                  if (!a) setNomor((lama) => ({ ...lama, ibadah: null }));
+                }}
+                catatanTitikAcuan={
+                  kerjaSiap && tempatKerja
+                    ? `Dari ${tempatKerja.nama}. Beri nomor kalau penting.`
+                    : "Isi tempat kerjamu di bilah atas dulu."
+                }
+              />
+            )}
           </aside>
 
           <section
@@ -428,7 +524,14 @@ export default function CariRumah() {
             </div>
             {/* Pengingat dasar penilaian, karena panel kepentingan bisa tak terlihat saat menggulir. */}
             <p className="-mt-2 text-sm text-teks-redup">
-              {adaPaling ? (
+              {pakaiNomor ? (
+                <>
+                  Urutanmu:{" "}
+                  <span className="font-medium text-teks">
+                    {kriteriaAktif.map((k) => `${nomor[k.kunci]}. ${k.nama.toLowerCase()}`).join(" · ")}
+                  </span>
+                </>
+              ) : adaPaling ? (
                 <>
                   Paling penting buatmu:{" "}
                   <span className="font-medium text-teks">
@@ -459,6 +562,7 @@ export default function CariRumah() {
           </section>
 
           <section
+            id="peta-sebaran"
             aria-label="Peta sebaran perumahan"
             className="h-[55vh] min-h-[320px] lg:col-start-2 lg:row-start-1 lg:h-[380px] xl:sticky xl:top-4 xl:col-start-3 xl:h-[calc(100vh-2rem)]"
           >
@@ -467,6 +571,9 @@ export default function CariRumah() {
               idTerpilih={idTerpilih}
               onPilih={setIdTerpilih}
               tempatKerja={tempatKerja}
+              memilihTitik={memilihTitik}
+              onKlikPeta={pilihDiPeta}
+              onBatalPilihTitik={() => setMemilihTitik(false)}
             />
           </section>
         </div>

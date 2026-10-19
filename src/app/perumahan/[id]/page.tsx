@@ -5,6 +5,7 @@ import {
   AGAMA,
   detailPerumahan,
   fasilitasTujuan,
+  fotoPerumahan,
   ibadahTujuan,
   keMenit,
   KRITERIA,
@@ -17,7 +18,10 @@ import {
 import { bacaPerubahan } from "@/lib/penyimpanan";
 import { barisKePerumahan, gabungBaris, terapkanKeBaris } from "@/lib/perubahan";
 import { bobotDariAHP, hitungPeringkat } from "@/lib/perangkingan";
+import { jarakDibaca } from "@/lib/alasan";
+import Image from "next/image";
 import PetaSatuTitikKlien from "@/components/PetaSatuTitikKlien";
+import TempatkuDariSini from "@/components/TempatkuDariSini";
 
 /** Dirender tiap permintaan supaya perubahan dari panel admin langsung terlihat. */
 export const dynamic = "force-dynamic";
@@ -52,7 +56,11 @@ const PEMBANDING: {
   { label: "Waktu ke pasar", satuan: "menit", benefit: false, ambil: (p) => p.waktu.motor.pasar / 60 },
   { label: "Waktu ke fasilitas kesehatan", satuan: "menit", benefit: false, ambil: (p) => p.waktu.motor.faskes / 60 },
   { label: "Jarak ke pusat kabupaten", satuan: "km", benefit: false, ambil: (p) => p.jarakPusatKm },
+  { label: "Jarak ke jalan raya utama", satuan: "m", benefit: false, ambil: (p) => p.jarakJalanUtamaM ?? null },
+  { label: "Indeks bahaya banjir", satuan: "", benefit: false, ambil: (p) => p.indeksBanjir ?? null },
 ];
+
+const LABEL_FOTO = { kawasan: "Foto kawasan", tampak: "Tampak depan tipe subsidi", denah: "Denah tipe subsidi" } as const;
 
 const TUJUAN = [
   { label: "Sekolah terdekat", kunci: "sekolah" as const },
@@ -91,6 +99,7 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
     .filter(Boolean)
     .join(", ");
   const koordinat = `${p.latitude.toFixed(5)}, ${p.longitude.toFixed(5)}`;
+  const foto = fotoPerumahan(id);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -145,6 +154,31 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
           <p className="mt-3 text-sm text-teks-redup">
             Setara {rupiah.format(hargaPerM2)} per meter persegi bangunan.
           </p>
+
+          {foto.length > 0 && (
+            <figure className="mt-5">
+              <ul className="-mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 [scrollbar-width:thin]">
+                {foto.map((f, i) => (
+                  <li key={f.src} className="w-[85%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-kecil)] bg-permukaan-2">
+                      <Image
+                        src={f.src}
+                        alt={`${LABEL_FOTO[f.jenis]} ${p.nama}`}
+                        fill
+                        sizes="(min-width: 1024px) 360px, (min-width: 640px) 46vw, 85vw"
+                        className={f.jenis === "denah" ? "object-contain p-2" : "object-cover"}
+                        priority={i === 0}
+                      />
+                    </div>
+                    <p className="mt-1 text-xs text-teks-redup">{LABEL_FOTO[f.jenis]}</p>
+                  </li>
+                ))}
+              </ul>
+              <figcaption className="text-xs text-teks-redup">
+                Foto dari SiKumbang Tapera, diunggah pengembang. Bisa berbeda dengan keadaan sekarang.
+              </figcaption>
+            </figure>
+          )}
         </div>
 
         <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
@@ -172,6 +206,7 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
                           </span>{" "}
                           · peringkat {b.posisi.urutan} dari {b.posisi.dari} · rata-rata{" "}
                           {angka.format(b.posisi.rata)} {b.satuan}
+                          {b.label === "Indeks bahaya banjir" && b.nilai === 0 && " · di luar zona bahaya"}
                         </span>
                       </li>
                     ))}
@@ -248,6 +283,17 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
                         ))}
                       </tr>
                     ))}
+                    {typeof p.jarakJalanUtamaM === "number" && (
+                      <tr className="border-b border-garis">
+                        <td className="py-2.5 pr-3">
+                          Jalan raya utama
+                          {p.jalanUtama && <span className="mt-0.5 block text-xs text-teks-redup">{p.jalanUtama}</span>}
+                        </td>
+                        <td className="py-2.5 pr-3 text-right font-medium tabular-nums" colSpan={MODA.length}>
+                          {jarakDibaca(p.jarakJalanUtamaM)} garis lurus
+                        </td>
+                      </tr>
+                    )}
                     {p.jarakPusatKm !== null && (
                       <tr>
                         <td className="py-2.5 pr-3">Pusat kabupaten</td>
@@ -291,6 +337,15 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
                 </>
               )}
 
+              {typeof p.indeksBanjir === "number" && (
+                <p className="mt-4 rounded-[var(--radius-kecil)] bg-permukaan-2 px-4 py-3 text-sm leading-relaxed">
+                  <span className="font-medium">Bahaya banjir: </span>
+                  {p.indeksBanjir === 0
+                    ? "titik perumahan ini di luar zona bahaya banjir InaRISK BNPB."
+                    : `indeks ${angka.format(p.indeksBanjir)} dari skala 0 sampai 1 menurut InaRISK BNPB (makin kecil makin aman).`}
+                </p>
+              )}
+
               <p className="mt-3 text-sm leading-relaxed text-teks-redup">
                 Fasilitas kesehatan yang dihitung adalah yang paling cepat dicapai, apa pun
                 jenisnya: bisa puskesmas, klinik, atau rumah sakit. Jenisnya belum dibedakan
@@ -303,6 +358,8 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
                 lebih cepat daripada mobil pada jam berangkat kerja.
               </p>
             </section>
+
+            <TempatkuDariSini asal={{ lat: p.latitude, lon: p.longitude }} nama={p.nama} />
           </div>
 
           <section className="overflow-hidden rounded-[var(--radius-kartu)] border border-garis bg-permukaan">

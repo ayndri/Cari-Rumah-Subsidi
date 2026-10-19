@@ -23,7 +23,7 @@ export const KODE = KANDIDAT.map((k) => k.kode);
 export const HARGA_SETARA = 166_000_000;
 
 /** Kriteria yang boleh diatur responden. Tempat kerja sengaja tidak ikut: kartu tidak memuatnya. */
-export const KRITERIA_UJI = KRITERIA.filter((k) => !k.butuhTitikAcuan);
+export const KRITERIA_UJI = KRITERIA.filter((k) => !k.butuhTitikAcuan && !k.bukanUji);
 
 /** System Usability Scale versi bahasa Indonesia (Sharfina & Santoso, 2016). */
 export const SUS = [
@@ -105,7 +105,10 @@ export function peringkatUntuk(
 ): BarisPeringkat[] {
   const aktif = kriteriaBerlaku(KRITERIA, pr).filter(
     (k) =>
-      (tingkat[k.kunci] ?? "abaikan") !== "abaikan" && !k.butuhTitikAcuan && (!k.butuhAgama || agama !== null),
+      (tingkat[k.kunci] ?? "abaikan") !== "abaikan" &&
+      !k.butuhTitikAcuan &&
+      !k.bukanUji &&
+      (!k.butuhAgama || agama !== null),
   );
   const adaPaling = aktif.some((k) => tingkat[k.kunci] === "paling");
   const bobot = adaPaling ? bobotDariKepentingan(aktif, tingkat) : bobotDariAHP(aktif);

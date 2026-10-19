@@ -131,6 +131,8 @@ export function barisKePerumahan(
       halaman: p.rasioLahan,
       ibadah: agama ? (p.waktu[moda].ibadah?.[agama] ?? null) : null,
       tempatKerja: waktuKerja?.[p.id] ?? null,
+      banjir: p.indeksBanjir ?? null,
+      jalanUtama: p.jarakJalanUtamaM ?? null,
     },
   };
 }

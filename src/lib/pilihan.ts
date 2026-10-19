@@ -1,5 +1,5 @@
 import { KECAMATAN, KRITERIA } from "./data";
-import type { Agama, Moda, TempatKerja, TingkatPenting, WaktuKerja } from "./tipe";
+import type { Agama, Moda, NomorUrut, TempatKerja, TingkatPenting, WaktuKerja } from "./tipe";
 
 /**
  * Pilihan pengguna di halaman cari. Dipakai bersama oleh halaman cari dan halaman uji
@@ -23,6 +23,12 @@ export const TINGKAT_AWAL: Record<string, TingkatPenting> = Object.fromEntries(
  */
 export const KUNCI_SIMPAN = "cari-rumah:pilihan:v1";
 
+/**
+ * Halaman cari untuk pengunjung biasa memakai nomor urut. Awalnya tidak ada yang bernomor,
+ * dan selama itu peringkat memakai bobot kuesioner AHP atas kelima kriteria inti.
+ */
+export const NOMOR_AWAL: NomorUrut = Object.fromEntries(KRITERIA.map((k) => [k.kunci, null]));
+
 export type Simpanan = {
   tingkat: Record<string, TingkatPenting>;
   moda: Moda;
@@ -32,6 +38,8 @@ export type Simpanan = {
   waktuKerja: WaktuKerja | null;
   /** Untuk kriteria tempat ibadah. Tidak ada di simpanan lama, jadi boleh kosong. */
   agama?: Agama | null;
+  /** Nomor urut kepentingan, untuk pengunjung biasa. Mode uji tetap memakai `tingkat`. */
+  nomor?: NomorUrut;
 };
 
 export const SIMPANAN_AWAL: Simpanan = {

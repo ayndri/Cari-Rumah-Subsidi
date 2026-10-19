@@ -60,6 +60,10 @@ function frasaUnggul(kunci: KunciKriteria, detikAtauNilai: number, paling: boole
       return `${nilai} menit ke tempat ibadah`;
     case "tempatKerja":
       return `${nilai} menit ke tempat kerjamu`;
+    case "banjir":
+      return nilai === 0 ? "di luar zona bahaya banjir" : "bahaya banjirnya termasuk rendah";
+    case "jalanUtama":
+      return `${jarakDibaca(nilai)} dari jalan raya utama`;
   }
 }
 
@@ -84,7 +88,18 @@ function frasaLemah(kunci: KunciKriteria, detikAtauNilai: number): string {
       return `tempat ibadah agak jauh, ${nilai} menit`;
     case "tempatKerja":
       return `tempat kerjamu agak jauh, ${nilai} menit`;
+    case "banjir":
+      return `bahaya banjirnya termasuk tinggi, indeks ${nilai.toLocaleString("id-ID", { maximumFractionDigits: 2 })}`;
+    case "jalanUtama":
+      return `agak jauh dari jalan raya utama, ${jarakDibaca(nilai)}`;
   }
+}
+
+/** Meter di bawah 1 km tetap meter; selebihnya kilometer satu desimal. */
+export function jarakDibaca(meter: number): string {
+  return meter < 1000
+    ? `${Math.round(meter / 10) * 10} m`
+    : `${(meter / 1000).toLocaleString("id-ID", { maximumFractionDigits: 1 })} km`;
 }
 
 function besarkan(kalimat: string): string {

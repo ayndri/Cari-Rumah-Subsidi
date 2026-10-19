@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { susunAlasan } from "@/lib/alasan";
-import { fasilitasTujuan, ibadahTujuan, keMenit } from "@/lib/data";
+import Image from "next/image";
+import { jarakDibaca, susunAlasan } from "@/lib/alasan";
+import { fasilitasTujuan, fotoPerumahan, ibadahTujuan, keMenit } from "@/lib/data";
 import type { Agama, BarisPeringkat, Kriteria, KunciKriteria, StatusData } from "@/lib/tipe";
 
 /**
@@ -36,12 +37,42 @@ const UKURAN: Ukuran[] = [
   { kunci: "faskes", label: "Ke faskes", benefit: false, tampil: (v) => `${keMenit(v)} mnt` },
   { kunci: "ibadah", label: "Ke tempat ibadah", benefit: false, tampil: (v) => `${keMenit(v)} mnt` },
   { kunci: "tempatKerja", label: "Ke tempat kerja", benefit: false, tampil: (v) => `${keMenit(v)} mnt` },
+  {
+    kunci: "banjir",
+    label: "Bahaya banjir",
+    benefit: false,
+    tampil: (v) => (v === 0 ? "di luar zona" : v.toLocaleString("id-ID", { maximumFractionDigits: 2 })),
+  },
+  { kunci: "jalanUtama", label: "Ke jalan raya", benefit: false, tampil: (v) => jarakDibaca(v) },
 ];
 
-/** Tempat ibadah dan tempat kerja hanya tampil kalau kriterianya sedang dipakai. */
+/** Ukuran di luar lima hal dasar hanya tampil kalau kriterianya sedang dipakai. */
+const SELALU = new Set<KunciKriteria>(["luasBangunan", "luasLahan", "sekolah", "pasar", "faskes"]);
 function ukuranDipakai(kriteriaAktif: Kriteria[]): Ukuran[] {
   const aktif = new Set(kriteriaAktif.map((k) => k.kunci));
-  return UKURAN.filter((u) => (u.kunci !== "tempatKerja" && u.kunci !== "ibadah") || aktif.has(u.kunci));
+  return UKURAN.filter((u) => SELALU.has(u.kunci) || aktif.has(u.kunci));
+}
+
+/** Foto pertama dari SiKumbang; kosong untuk perumahan yang tidak punya foto. */
+function FotoKecil({ id, nama, besar = false }: { id: string; nama: string; besar?: boolean }) {
+  const foto = fotoPerumahan(id)[0];
+  if (!foto) return null;
+  return (
+    <div
+      className={[
+        "relative shrink-0 overflow-hidden rounded-[var(--radius-kecil)] bg-permukaan-2",
+        besar ? "aspect-[16/9] w-full" : "size-20 sm:size-24",
+      ].join(" ")}
+    >
+      <Image
+        src={foto.src}
+        alt={`Foto ${nama}`}
+        fill
+        sizes={besar ? "(min-width: 1280px) 33vw, (min-width: 1024px) 60vw, 100vw" : "96px"}
+        className="object-cover"
+      />
+    </div>
+  );
 }
 
 /** Nama fasilitas tujuan di bawah angka waktu tempuh, kalau tercatat. */
@@ -333,6 +364,9 @@ function KartuTeratas({
   const p = baris.perumahan;
   return (
     <article className="rounded-[var(--radius-kartu)] border border-amber bg-amber-latar p-4 sm:p-5">
+      <div className="mb-3">
+        <FotoKecil id={p.id} nama={p.nama} besar />
+      </div>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-amber">Paling cocok buat kamu</p>
@@ -411,6 +445,7 @@ function KartuBiasa({
         <span className="judul w-7 shrink-0 text-2xl leading-none font-semibold text-daun tabular-nums">
           {baris.peringkat}
         </span>
+        <FotoKecil id={p.id} nama={p.nama} />
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-3">
             <h3 className="min-w-0 font-semibold">

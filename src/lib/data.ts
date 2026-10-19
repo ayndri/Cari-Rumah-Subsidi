@@ -1,5 +1,6 @@
 import mentah from "@/data/perumahan.json";
 import tujuanMentah from "@/data/fasilitas-tujuan.json";
+import fotoMentah from "@/data/foto.json";
 import type { Agama, Kriteria, Moda, Perumahan } from "./tipe";
 import type { WaktuIbadah } from "./perubahan";
 import { barisKePerumahan } from "./perubahan";
@@ -28,6 +29,11 @@ type BarisMentah = {
   luasLahan: number;
   jarakPusatKm: number | null;
   rasioLahan: number | null;
+  /** Indeks Bahaya Banjir InaRISK BNPB, 0 sampai 1; 0 = di luar zona bahaya. Tidak ada untuk tambahan admin. */
+  indeksBanjir?: number | null;
+  /** Jarak garis lurus ke jalan OSM trunk/primary/secondary terdekat, meter. */
+  jarakJalanUtamaM?: number | null;
+  jalanUtama?: string | null;
   /**
    * Detik. Google Routes API, pola lalu lintas Senin 07.00 WIB. Ibadah per agama dari TomTom
    * Routing sepeda motor, waktu berangkat yang sama; moda mobil memakai nilai yang sama.
@@ -135,6 +141,28 @@ export const KRITERIA: Kriteria[] = [
     butuhTitikAcuan: true,
     keterangan: "Cari lokasinya dulu, lalu pilih seberapa penting",
   },
+  // Dua kriteria berikut berasal dari pertimbangan lain responden kuesioner (Tabel 4.14 naskah):
+  // masing-masing dipilih 8 dari 11 responden, dan baru bisa dipakai setelah datanya ditemukan.
+  {
+    kunci: "banjir",
+    nama: "Tidak rawan banjir",
+    satuan: "indeks",
+    benefit: false,
+    bobotDasar: 0.1,
+    inti: false,
+    bukanUji: true,
+    keterangan: "Indeks Bahaya Banjir InaRISK BNPB di titik perumahan; 0 berarti di luar zona bahaya",
+  },
+  {
+    kunci: "jalanUtama",
+    nama: "Dekat jalan raya utama",
+    satuan: "m",
+    benefit: false,
+    bobotDasar: 0.08,
+    inti: false,
+    bukanUji: true,
+    keterangan: "Jarak garis lurus ke jalan provinsi, nasional, atau kolektor terdekat (OpenStreetMap)",
+  },
 ];
 
 /**
@@ -202,6 +230,17 @@ export function ibadahTujuan(
   const asli = TITIK_ASLI.get(p.id);
   if (!asli || asli[0] !== p.latitude || asli[1] !== p.longitude) return undefined;
   return TUJUAN[p.id]?.ibadah?.[agama];
+}
+
+/**
+ * Foto perumahan dari SiKumbang Tapera, diunduh `skrip/ambil-foto.py`: foto kawasan dari
+ * pengembang, lalu tampak depan dan denah tipe rumah subsidinya.
+ */
+export type Foto = { src: string; jenis: "kawasan" | "tampak" | "denah" };
+const FOTO = fotoMentah as Record<string, Foto[]>;
+
+export function fotoPerumahan(id: string): Foto[] {
+  return FOTO[id] ?? [];
 }
 
 export function semuaId(): string[] {

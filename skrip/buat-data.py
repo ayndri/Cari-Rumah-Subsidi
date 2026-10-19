@@ -50,6 +50,8 @@ TUJUAN = AKAR / "src" / "data" / "perumahan.json"
 SUMBER_TITIK = AKAR.parent / "pengujian_metode" / "cache_titik_fasilitas.json"
 TUJUAN_TITIK = AKAR / "src" / "data" / "titik-fasilitas.json"
 SUMBER_IBADAH = AKAR.parent / "dataset_ibadah_agama.csv"
+# Kriteria tambahan "tidak rawan banjir" dan "dekat jalan raya utama" (enrich_banjir_jalan.py).
+SUMBER_BANJIR_JALAN = AKAR.parent / "dataset_banjir_jalan.csv"
 META_IBADAH = AKAR.parent / "metadata_ibadah_agama.json"
 TUJUAN_IBADAH = AKAR / "src" / "data" / "titik-ibadah.json"
 AGAMA = ("islam", "kristen", "katolik", "hindu", "buddha", "konghucu")
@@ -115,12 +117,16 @@ def jalankan() -> None:
         ibadah = list(csv.DictReader(f))
     if [r["nama_perumahan"] for r in ibadah] != [r["nama_perumahan"] for r in baris]:
         raise SystemExit("dataset_ibadah_agama.csv tidak sejajar dengan dataset utama")
+    with SUMBER_BANJIR_JALAN.open(encoding="utf-8-sig", newline="") as f:
+        banjir_jalan = list(csv.DictReader(f))
+    if [r["nama_perumahan"] for r in banjir_jalan] != [r["nama_perumahan"] for r in baris]:
+        raise SystemExit("dataset_banjir_jalan.csv tidak sejajar dengan dataset utama")
 
     hasil = []
     dilewati = []
     dipakai_id: set[str] = set()
 
-    for r, ri in zip(baris, ibadah):
+    for r, ri, rb in zip(baris, ibadah, banjir_jalan):
         nama = (r.get("nama_perumahan") or "").strip()
         wajib = {
             "luasBangunan": angka(r.get("luas_bangunan_m2")),
@@ -165,6 +171,10 @@ def jalankan() -> None:
                 "luasLahan": wajib["luasLahan"],
                 "jarakPusatKm": angka(r.get("jarak_pusat_kab_km")),
                 "rasioLahan": angka(r.get("rasio_lahan_per_bangunan")),
+                # Titik tanpa nilai (NoData) berada di luar zona bahaya banjir InaRISK, jadi 0.
+                "indeksBanjir": angka(rb.get("indeks_bahaya_banjir")) or 0.0,
+                "jarakJalanUtamaM": angka(rb.get("jarak_jalan_utama_m")),
+                "jalanUtama": (rb.get("jalan_utama_nama") or "").strip() or None,
                 "waktu": waktu,
             }
         )

@@ -12,6 +12,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 11.72,
   "rasioLahan": 1.67,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 1657.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 439,
@@ -54,6 +57,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 19.29,
   "rasioLahan": 2.2,
+  "indeksBanjir": 0.7778,
+  "jarakJalanUtamaM": 1152.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 304,
@@ -96,6 +102,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 11.02,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 1028.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 513,
@@ -138,6 +147,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 14.42,
   "rasioLahan": 2.2,
+  "indeksBanjir": 0.619,
+  "jarakJalanUtamaM": 220.0,
+  "jalanUtama": "Jalan Raya Surabaya - Mojokerto",
   "waktu": {
    "motor": {
     "sekolah": 191,
@@ -180,6 +192,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 26.0,
   "rasioLahan": 1.83,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 888.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 274,
@@ -222,6 +237,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 5.9,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 368.0,
+  "jalanUtama": "Jalan Raya Mojosari-Pacet",
   "waktu": {
    "motor": {
     "sekolah": 234,
@@ -264,6 +282,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 4.3,
   "rasioLahan": 2.0,
+  "indeksBanjir": 1.0,
+  "jarakJalanUtamaM": 1932.0,
+  "jalanUtama": "Jalan Gajah Mada",
   "waktu": {
    "motor": {
     "sekolah": 438,
@@ -306,6 +327,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 17.94,
   "rasioLahan": 1.83,
+  "indeksBanjir": 0.6049,
+  "jarakJalanUtamaM": 968.0,
+  "jalanUtama": "Jalan Watudakon",
   "waktu": {
    "motor": {
     "sekolah": 176,
@@ -348,6 +372,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 19.6,
   "rasioLahan": 1.67,
+  "indeksBanjir": 0.7037,
+  "jarakJalanUtamaM": 1807.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 957,
@@ -390,6 +417,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 2.56,
   "rasioLahan": 2.2,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 738.0,
+  "jalanUtama": "Jalan Gajah Mada",
   "waktu": {
    "motor": {
     "sekolah": 88,
@@ -432,6 +462,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 16.66,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.4815,
+  "jarakJalanUtamaM": 268.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 549,
@@ -474,6 +507,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 13.57,
   "rasioLahan": 1.83,
+  "indeksBanjir": 0.6049,
+  "jarakJalanUtamaM": 2285.0,
+  "jalanUtama": "Jalan Bypass Mojokerto",
   "waktu": {
    "motor": {
     "sekolah": 270,
@@ -516,6 +552,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 11.12,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 906.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 273,
@@ -558,6 +597,9 @@
   "luasLahan": 60.5,
   "jarakPusatKm": 18.32,
   "rasioLahan": 1.68,
+  "indeksBanjir": 0.5185,
+  "jarakJalanUtamaM": 232.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 453,
@@ -600,6 +642,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 17.82,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.7531,
+  "jarakJalanUtamaM": 578.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 416,
@@ -642,6 +687,9 @@
   "luasLahan": 63.0,
   "jarakPusatKm": 16.98,
   "rasioLahan": 2.1,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 845.0,
+  "jalanUtama": "Jalan Raya Sooko",
   "waktu": {
    "motor": {
     "sekolah": 407,
@@ -684,6 +732,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 0.93,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 56.0,
+  "jalanUtama": "Jalan Brawijaya",
   "waktu": {
    "motor": {
     "sekolah": 175,
@@ -726,6 +777,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 13.44,
   "rasioLahan": 2.2,
+  "indeksBanjir": 0.6543,
+  "jarakJalanUtamaM": 2472.0,
+  "jalanUtama": "Jalan Bypass Mojokerto",
   "waktu": {
    "motor": {
     "sekolah": 295,
@@ -768,6 +822,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 16.99,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 869.0,
+  "jalanUtama": "Jalan R.A. Basuni",
   "waktu": {
    "motor": {
     "sekolah": 435,
@@ -810,6 +867,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 15.18,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 1779.0,
+  "jalanUtama": "Jalan Raya Sooko",
   "waktu": {
    "motor": {
     "sekolah": 295,
@@ -852,6 +912,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 17.96,
   "rasioLahan": 1.67,
+  "indeksBanjir": 0.5556,
+  "jarakJalanUtamaM": 583.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 359,
@@ -894,6 +957,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 4.36,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 181.0,
+  "jalanUtama": "Jalan Raya Mojosari-Pacet",
   "waktu": {
    "motor": {
     "sekolah": 322,
@@ -936,6 +1002,9 @@
   "luasLahan": 60.5,
   "jarakPusatKm": 14.49,
   "rasioLahan": 2.02,
+  "indeksBanjir": 0.7037,
+  "jarakJalanUtamaM": 2784.0,
+  "jalanUtama": "Jalan Raya Sooko",
   "waktu": {
    "motor": {
     "sekolah": 160,
@@ -978,6 +1047,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 18.73,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.2716,
+  "jarakJalanUtamaM": 612.0,
+  "jalanUtama": "Jalan Watudakon",
   "waktu": {
    "motor": {
     "sekolah": 273,
@@ -1020,6 +1092,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 11.67,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 89.0,
+  "jalanUtama": "Jalan Raya Gondang-Pandanarum",
   "waktu": {
    "motor": {
     "sekolah": 607,
@@ -1062,6 +1137,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 9.51,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 1594.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 158,
@@ -1104,6 +1182,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 14.85,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.5238,
+  "jarakJalanUtamaM": 376.0,
+  "jalanUtama": "Jalan Raya Mlirip",
   "waktu": {
    "motor": {
     "sekolah": 241,
@@ -1146,6 +1227,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 14.99,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.6296,
+  "jarakJalanUtamaM": 525.0,
+  "jalanUtama": "Jalan Raya Canggu",
   "waktu": {
    "motor": {
     "sekolah": 281,
@@ -1188,6 +1272,9 @@
   "luasLahan": 61.0,
   "jarakPusatKm": 14.45,
   "rasioLahan": 2.03,
+  "indeksBanjir": 0.4938,
+  "jarakJalanUtamaM": 1871.0,
+  "jalanUtama": "Jalan Bypass Mojokerto",
   "waktu": {
    "motor": {
     "sekolah": 302,
@@ -1230,6 +1317,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 20.08,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.5309,
+  "jarakJalanUtamaM": 673.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 567,
@@ -1272,6 +1362,9 @@
   "luasLahan": 61.1,
   "jarakPusatKm": 17.27,
   "rasioLahan": 2.04,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 629.0,
+  "jalanUtama": "Jalan Raya Sooko",
   "waktu": {
    "motor": {
     "sekolah": 473,
@@ -1314,6 +1407,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 16.95,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.5062,
+  "jarakJalanUtamaM": 379.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 223,
@@ -1356,6 +1452,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 16.96,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.3457,
+  "jarakJalanUtamaM": 888.0,
+  "jalanUtama": "Jalan R.A. Basuni",
   "waktu": {
    "motor": {
     "sekolah": 263,
@@ -1398,6 +1497,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 4.87,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 421.0,
+  "jalanUtama": "Jalan Seloliman",
   "waktu": {
    "motor": {
     "sekolah": 239,
@@ -1440,6 +1542,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 7.94,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 2226.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 634,
@@ -1482,6 +1587,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 4.92,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 803.0,
+  "jalanUtama": "Jalan Lolawang Ngoro",
   "waktu": {
    "motor": {
     "sekolah": 253,
@@ -1524,6 +1632,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 1.18,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 927.0,
+  "jalanUtama": "Jalan Brawijaya",
   "waktu": {
    "motor": {
     "sekolah": 155,
@@ -1566,6 +1677,9 @@
   "luasLahan": 75.0,
   "jarakPusatKm": 7.04,
   "rasioLahan": 2.34,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 505.0,
+  "jalanUtama": "Jalan Raya Mojosari-Pacet",
   "waktu": {
    "motor": {
     "sekolah": 443,
@@ -1608,6 +1722,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 15.06,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.5309,
+  "jarakJalanUtamaM": 581.0,
+  "jalanUtama": "Jalan Raya Canggu",
   "waktu": {
    "motor": {
     "sekolah": 296,
@@ -1650,6 +1767,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 9.04,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 2205.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 117,
@@ -1692,6 +1812,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 18.83,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.5556,
+  "jarakJalanUtamaM": 206.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 587,
@@ -1734,6 +1857,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 1.7,
   "rasioLahan": 1.67,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 94.0,
+  "jalanUtama": "Jalan Raden Patah",
   "waktu": {
    "motor": {
     "sekolah": 149,
@@ -1776,6 +1902,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 23.73,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 890.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 594,
@@ -1818,6 +1947,9 @@
   "luasLahan": 63.0,
   "jarakPusatKm": 16.18,
   "rasioLahan": 1.97,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 85.0,
+  "jalanUtama": "Jalan Raya Sooko",
   "waktu": {
    "motor": {
     "sekolah": 387,
@@ -1860,6 +1992,9 @@
   "luasLahan": 60.5,
   "jarakPusatKm": 16.97,
   "rasioLahan": 2.02,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 829.0,
+  "jalanUtama": "Jalan Raya Sooko",
   "waktu": {
    "motor": {
     "sekolah": 403,
@@ -1902,6 +2037,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 11.67,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 83.0,
+  "jalanUtama": "Jalan Raya Gondang-Pandanarum",
   "waktu": {
    "motor": {
     "sekolah": 606,
@@ -1944,6 +2082,9 @@
   "luasLahan": 61.0,
   "jarakPusatKm": 15.67,
   "rasioLahan": 2.03,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 1024.0,
+  "jalanUtama": "Jalan Raya Sooko",
   "waktu": {
    "motor": {
     "sekolah": 396,
@@ -1986,6 +2127,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 6.97,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.4722,
+  "jarakJalanUtamaM": 531.0,
+  "jalanUtama": "Jalan Raya Bangsal",
   "waktu": {
    "motor": {
     "sekolah": 647,
@@ -2028,6 +2172,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 8.85,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 312.0,
+  "jalanUtama": "Jalan Raya Mojosari-Pacet",
   "waktu": {
    "motor": {
     "sekolah": 303,
@@ -2070,6 +2217,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 10.22,
   "rasioLahan": 1.82,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 703.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 376,
@@ -2112,6 +2262,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 14.85,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.5238,
+  "jarakJalanUtamaM": 376.0,
+  "jalanUtama": "Jalan Raya Mlirip",
   "waktu": {
    "motor": {
     "sekolah": 241,
@@ -2154,6 +2307,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 8.09,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 1407.0,
+  "jalanUtama": "Jalan Raya Bangsal",
   "waktu": {
    "motor": {
     "sekolah": 689,
@@ -2196,6 +2352,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 23.84,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 1035.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 538,
@@ -2238,6 +2397,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 23.79,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 936.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 560,
@@ -2280,6 +2442,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 22.7,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.5802,
+  "jarakJalanUtamaM": 1171.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 591,
@@ -2322,6 +2487,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 17.8,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.6049,
+  "jarakJalanUtamaM": 269.0,
+  "jalanUtama": "Jalan Watudakon",
   "waktu": {
    "motor": {
     "sekolah": 165,
@@ -2364,6 +2532,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 15.55,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.4815,
+  "jarakJalanUtamaM": 534.0,
+  "jalanUtama": "Jalan Raya Mlirip",
   "waktu": {
    "motor": {
     "sekolah": 408,
@@ -2406,6 +2577,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 19.8,
   "rasioLahan": 2.2,
+  "indeksBanjir": 0.8272,
+  "jarakJalanUtamaM": 445.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 447,
@@ -2448,6 +2622,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 11.81,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.7284,
+  "jarakJalanUtamaM": 1202.0,
+  "jalanUtama": "Jalan Bypass Mojokerto",
   "waktu": {
    "motor": {
     "sekolah": 219,
@@ -2490,6 +2667,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 8.2,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 2001.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 551,
@@ -2532,6 +2712,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 12.45,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.4603,
+  "jarakJalanUtamaM": 2249.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 110,
@@ -2574,6 +2757,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 18.38,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.642,
+  "jarakJalanUtamaM": 835.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 213,
@@ -2616,6 +2802,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 19.15,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.9012,
+  "jarakJalanUtamaM": 1183.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 311,
@@ -2658,6 +2847,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 16.99,
   "rasioLahan": 2.2,
+  "indeksBanjir": 0.3457,
+  "jarakJalanUtamaM": 906.0,
+  "jalanUtama": "Jalan R.A. Basuni",
   "waktu": {
    "motor": {
     "sekolah": 285,
@@ -2700,6 +2892,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 10.95,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 745.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 309,
@@ -2742,6 +2937,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 19.18,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.5926,
+  "jarakJalanUtamaM": 1398.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 841,
@@ -2784,6 +2982,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 18.59,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.3457,
+  "jarakJalanUtamaM": 299.0,
+  "jalanUtama": "Jalan Watudakon",
   "waktu": {
    "motor": {
     "sekolah": 222,
@@ -2826,6 +3027,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 4.28,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 61.0,
+  "jalanUtama": "Jalan Jenderal Achmad Yani",
   "waktu": {
    "motor": {
     "sekolah": 257,
@@ -2868,6 +3072,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 16.95,
   "rasioLahan": 2.2,
+  "indeksBanjir": 0.4222,
+  "jarakJalanUtamaM": 843.0,
+  "jalanUtama": "Jalan R.A. Basuni",
   "waktu": {
    "motor": {
     "sekolah": 317,
@@ -2910,6 +3117,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 22.57,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.4568,
+  "jarakJalanUtamaM": 1054.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 600,
@@ -2952,6 +3162,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 22.59,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.4815,
+  "jarakJalanUtamaM": 1053.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 577,
@@ -2994,6 +3207,9 @@
   "luasLahan": 72.0,
   "jarakPusatKm": 25.19,
   "rasioLahan": 2.4,
+  "indeksBanjir": 0.3704,
+  "jarakJalanUtamaM": 2309.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 214,
@@ -3036,6 +3252,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 14.85,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.5238,
+  "jarakJalanUtamaM": 372.0,
+  "jalanUtama": "Jalan Raya Mlirip",
   "waktu": {
    "motor": {
     "sekolah": 235,
@@ -3078,6 +3297,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 20.71,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.5802,
+  "jarakJalanUtamaM": 37.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 574,
@@ -3120,6 +3342,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 19.29,
   "rasioLahan": 2.2,
+  "indeksBanjir": 0.7778,
+  "jarakJalanUtamaM": 1141.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 319,
@@ -3162,6 +3387,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 23.83,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.6389,
+  "jarakJalanUtamaM": 1239.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 623,
@@ -3204,6 +3432,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 13.6,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 3394.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 51,
@@ -3246,6 +3477,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 16.17,
   "rasioLahan": 2.2,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 74.0,
+  "jalanUtama": "Jalan Raya Sooko",
   "waktu": {
    "motor": {
     "sekolah": 392,
@@ -3288,6 +3522,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 16.42,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.8272,
+  "jarakJalanUtamaM": 82.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 379,
@@ -3330,6 +3567,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 18.54,
   "rasioLahan": 2.2,
+  "indeksBanjir": 0.4321,
+  "jarakJalanUtamaM": 570.0,
+  "jalanUtama": "Jalan Watudakon",
   "waktu": {
    "motor": {
     "sekolah": 244,
@@ -3372,6 +3612,9 @@
   "luasLahan": 72.0,
   "jarakPusatKm": 20.05,
   "rasioLahan": 2.4,
+  "indeksBanjir": 0.7037,
+  "jarakJalanUtamaM": 1181.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 882,
@@ -3414,6 +3657,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 17.97,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.7778,
+  "jarakJalanUtamaM": 402.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 445,
@@ -3456,6 +3702,9 @@
   "luasLahan": 66.0,
   "jarakPusatKm": 21.51,
   "rasioLahan": 2.2,
+  "indeksBanjir": 0.0,
+  "jarakJalanUtamaM": 141.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 454,
@@ -3498,6 +3747,9 @@
   "luasLahan": 60.0,
   "jarakPusatKm": 16.69,
   "rasioLahan": 2.0,
+  "indeksBanjir": 0.4815,
+  "jarakJalanUtamaM": 261.0,
+  "jalanUtama": null,
   "waktu": {
    "motor": {
     "sekolah": 562,

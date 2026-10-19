@@ -20,8 +20,18 @@ const JENIS = ["sekolah", "pasar", "faskes"] as const;
 type Jenis = (typeof JENIS)[number];
 const KANDIDAT = 8;
 const PUSAT_KAB: [number, number] = [-7.51528, 112.56639];
-const BERANGKAT_TOMTOM = "2026-10-05T07:00:00+07:00";
-const BERANGKAT_GOOGLE = "2026-10-05T00:00:00Z";
+/**
+ * Senin 07.00 WIB berikutnya. Google dan TomTom menolak waktu berangkat yang sudah lewat,
+ * jadi tanggalnya tidak boleh ditulis tetap (dulu 5 Oktober 2026, yang membuat penambahan
+ * perumahan gagal sejak tanggal itu lewat). Pola lalu lintas historisnya sama untuk tiap Senin.
+ */
+function seninBerikutnya(): Date {
+  const wib = 7 * 3600_000;
+  const sekarang = new Date(Date.now() + wib); // dibaca sebagai jam WIB lewat getUTC*
+  const hari = (8 - sekarang.getUTCDay()) % 7 || 7;
+  const t = Date.UTC(sekarang.getUTCFullYear(), sekarang.getUTCMonth(), sekarang.getUTCDate() + hari, 7) - wib;
+  return new Date(t);
+}
 
 export class GalatHitung extends Error {}
 
@@ -39,7 +49,7 @@ async function tomtomLengang(asal: [number, number], tujuan: [number, number], k
   const url = new URL(`https://api.tomtom.com/routing/1/calculateRoute/${koordinat}/json`);
   url.search = new URLSearchParams({
     key: kunci, travelMode: "motorcycle", routeType: "fastest", traffic: "true",
-    departAt: BERANGKAT_TOMTOM, computeTravelTimeFor: "all",
+    departAt: seninBerikutnya().toISOString(), computeTravelTimeFor: "all",
   }).toString();
   // TomTom membatasi sekitar lima permintaan per detik. Jawaban 429 berarti terlalu cepat,
   // bukan kuota habis, jadi dicoba ulang dengan jeda yang makin panjang.
@@ -70,7 +80,7 @@ async function googleDetik(asal: [number, number], tujuan: [number, number], mod
       destination: { location: { latLng: { latitude: tujuan[0], longitude: tujuan[1] } } },
       travelMode: moda,
       routingPreference: "TRAFFIC_AWARE",
-      departureTime: BERANGKAT_GOOGLE,
+      departureTime: seninBerikutnya().toISOString(),
     }),
   });
   if (res.status === 429) throw new GalatHitung("Kuota harian Google Routes habis. Coba lagi besok setelah pukul 14.00 WIB.");

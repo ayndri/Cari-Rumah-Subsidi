@@ -1,4 +1,4 @@
-import type { BarisPeringkat, Kriteria, Perumahan, TingkatPenting } from "./tipe";
+import type { BarisPeringkat, Kriteria, NomorUrut, Perumahan, TingkatPenting } from "./tipe";
 
 /**
  * Perangkingan AHP-TOPSIS beserta penyesuaian bobot oleh pengguna.
@@ -81,6 +81,34 @@ export function bobotDariKepentingan(
 
   const total = hasil.reduce((a, b) => a + b, 0);
   return total === 0 ? hasil.map(() => 1 / n) : hasil.map((v) => v / total);
+}
+
+/**
+ * Bobot dari nomor urut kepentingan (1 paling penting). Kriteria tanpa nomor tidak ikut.
+ *
+ * Sama dengan `bobotDariKepentingan`, hanya tingkatnya tidak dibatasi dua: kriteria diurutkan
+ * menurut nomornya, posisi ROC dibagikan berurutan, dan kriteria bernomor sama berbagi rata
+ * jatah posisinya. Nomor yang melompat (1 lalu 3) dibaca sebagai urutan saja.
+ *
+ * Contoh lima kriteria bernomor 1, 2, 2, 3, 3:
+ *   ROC = 0,457  0,257  0,157  0,090  0,040
+ *   nomor 1 -> 0,457; nomor 2 berbagi 0,414 -> 0,207; nomor 3 berbagi 0,130 -> 0,065
+ */
+export function bobotDariNomor(kriteriaAktif: Kriteria[], nomor: NomorUrut): number[] {
+  const n = kriteriaAktif.length;
+  if (n === 0) return [];
+  const roc = bobotROC(n);
+  const tingkat = Array.from(new Set(kriteriaAktif.map((k) => nomor[k.kunci] ?? Infinity))).sort((a, b) => a - b);
+
+  const hasil = new Array<number>(n).fill(0);
+  let posisi = 0;
+  for (const t of tingkat) {
+    const anggota = kriteriaAktif.map((k, i) => ({ k, i })).filter(({ k }) => (nomor[k.kunci] ?? Infinity) === t);
+    const jatah = roc.slice(posisi, posisi + anggota.length).reduce((a, b) => a + b, 0);
+    anggota.forEach(({ i }) => (hasil[i] = jatah / anggota.length));
+    posisi += anggota.length;
+  }
+  return hasil;
 }
 
 /** Normalisasi vektor: tiap nilai dibagi akar jumlah kuadrat kolomnya. */

@@ -65,11 +65,18 @@ export default function PetaLeaflet({
   idTerpilih,
   onPilih,
   tempatKerja = null,
+  memilihTitik = false,
+  onKlikPeta,
+  onBatalPilihTitik,
 }: {
   peringkat: BarisPeringkat[];
   idTerpilih: string | null;
   onPilih: (id: string) => void;
   tempatKerja?: TempatKerja | null;
+  /** Selama true, ketukan pada peta dipakai sebagai lokasi tempat kerja. */
+  memilihTitik?: boolean;
+  onKlikPeta?: (lat: number, lon: number) => void;
+  onBatalPilihTitik?: () => void;
 }) {
   const wadah = useRef<HTMLDivElement>(null);
   const peta = useRef<L.Map | null>(null);
@@ -156,6 +163,24 @@ export default function PetaLeaflet({
     m.fitBounds(batas, { padding: [36, 36], maxZoom: 14 });
   }, [peringkat, onPilih, tempatKerja]);
 
+  // Mode memilih titik: ketukan berikutnya pada peta menjadi lokasi tempat kerja.
+  const klikTerbaru = useRef(onKlikPeta);
+  useEffect(() => {
+    klikTerbaru.current = onKlikPeta;
+  }, [onKlikPeta]);
+  useEffect(() => {
+    const m = peta.current;
+    if (!m || !memilihTitik) return;
+    const wadahPeta = m.getContainer();
+    wadahPeta.style.cursor = "crosshair";
+    const tangani = (e: L.LeafletMouseEvent) => klikTerbaru.current?.(e.latlng.lat, e.latlng.lng);
+    m.on("click", tangani);
+    return () => {
+      m.off("click", tangani);
+      wadahPeta.style.cursor = "";
+    };
+  }, [memilihTitik]);
+
   // Memilih dari daftar menggeser peta ke penanda yang bersangkutan.
   useEffect(() => {
     const m = peta.current;
@@ -169,6 +194,20 @@ export default function PetaLeaflet({
   return (
     <div className="relative h-full overflow-hidden rounded-[var(--radius-kartu)] border border-garis">
       <div ref={wadah} className="h-full w-full" />
+      {memilihTitik && (
+        <div className="absolute inset-x-3 top-3 z-[600] flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-kecil)] border border-amber bg-amber-latar px-3 py-2 text-sm shadow">
+          <span>
+            <b>Ketuk peta</b> di lokasi tempat kerjamu. Perbesar dulu supaya titiknya tepat.
+          </span>
+          <button
+            type="button"
+            onClick={onBatalPilihTitik}
+            className="inline-flex min-h-11 items-center text-daun underline underline-offset-2 sm:min-h-9"
+          >
+            Batal
+          </button>
+        </div>
+      )}
       {peringkat.length === 0 && (
         <p className="absolute inset-0 z-[500] grid place-items-center bg-permukaan-2/90 px-6 text-center text-sm text-teks-redup">
           Tidak ada perumahan yang cocok dengan penyaringan saat ini.
