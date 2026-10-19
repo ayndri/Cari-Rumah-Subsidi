@@ -248,9 +248,20 @@ export default function PilihUrutan({
         </p>
       )}
 
+      {/* Baris yang dipakai tampil sesuai nomornya (nomor 1 paling atas); sisanya menyusul. */}
       <ul className="mt-2 divide-y divide-garis border-t border-garis">
-        {dasar.map((k) => baris(k, false))}
-        {tampilTambahan.map((k) => baris(k, true))}
+        {[...dasar, ...tampilTambahan]
+          .map((k, asal) => ({ k, asal, posisi: urutan.indexOf(k.kunci) }))
+          .sort((a, b) =>
+            a.posisi >= 0 && b.posisi >= 0
+              ? a.posisi - b.posisi
+              : a.posisi >= 0
+                ? -1
+                : b.posisi >= 0
+                  ? 1
+                  : a.asal - b.asal,
+          )
+          .map(({ k }) => baris(k, !k.inti))}
       </ul>
 
       {belumDitambah.length > 0 && (
