@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
+import TautanKembali from "@/components/TautanKembali";
 import {
   AGAMA,
   detailPerumahan,
@@ -110,12 +110,7 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
       <Header jejak="Rincian perumahan" />
 
       <main className="mx-auto w-full max-w-[1180px] flex-1 px-4 py-5 sm:px-6">
-        <Link
-          href="/cari"
-          className="inline-flex min-h-11 items-center text-sm text-daun underline underline-offset-4 sm:min-h-9"
-        >
-          ← Kembali ke pencarian
-        </Link>
+        <TautanKembali className="inline-flex min-h-11 items-center text-sm text-daun underline underline-offset-4 sm:min-h-9" />
 
         <div className="mt-3 rounded-[var(--radius-kartu)] border border-garis bg-permukaan p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">

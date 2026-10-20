@@ -196,7 +196,7 @@ export default function CaraKerja() {
                 },
                 {
                   judul: "Kamu boleh menentukan urutannya",
-                  isi: "Begitu kamu memilih kriteria dan mengurutkannya 1, 2, 3, bobotnya dihitung dari urutan itu: nomor 1 mendapat bobot terbesar, lalu makin kecil ke bawah. Yang paling penting selalu di depan yang penting. Selama belum ada yang kamu pilih, atau semuanya tidak penting, dipakai bobot bawaan dari kuesioner.",
+                  isi: "Begitu kamu memilih kriteria dan mengurutkannya 1, 2, 3, bobotnya dihitung dari urutan itu: nomor 1 mendapat bobot terbesar, lalu makin kecil ke bawah. Yang paling penting selalu di depan yang penting. Selama belum ada yang kamu pilih, atau semuanya tidak penting, dipakai bobot bawaan dari kuesioner. Mau lebih teliti? Di halaman Bandingkan sendiri kamu membandingkan tiap hal dua-dua, dan bobotnya dihitung dengan AHP dari jawabanmu.",
                 },
                 {
                   judul: "Perumahan diurutkan dengan TOPSIS",
@@ -217,10 +217,15 @@ export default function CaraKerja() {
 
             <Muncul jeda={140}>
               <p className="mt-5 max-w-3xl leading-relaxed text-teks-redup">
-                Kamu tidak pernah diminta mengisi perbandingan berpasangan di layar. Cara
-                itu memang dipakai pada kuesioner, tapi menuntut orang membandingkan
-                puluhan pasangan satu per satu, dan itu tidak masuk akal untuk seseorang
-                yang sekadar ingin mencari rumah.
+                Di halaman pencarian biasa kamu tidak perlu mengisi perbandingan berpasangan,
+                karena cara itu menuntut orang membandingkan banyak pasangan satu per satu.
+                Kalau kamu mau, halaman{" "}
+                <Link href="/bandingkan" className="text-daun underline underline-offset-2">
+                  Bandingkan sendiri
+                </Link>{" "}
+                menyediakannya: lima hal berarti sepuluh pertanyaan, paling banyak tujuh hal
+                atau 21 pertanyaan. Kalau jawabanmu saling bertentangan (rasio konsistensi di
+                atas 0,1), sistem menunjukkan pasangan yang perlu ditinjau.
               </p>
             </Muncul>
           </div>

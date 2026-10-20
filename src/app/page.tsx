@@ -373,6 +373,12 @@ export default async function Beranda() {
                   Mulai cari rumah
                 </Link>
                 <p className="mt-2 text-sm opacity-85">Gratis, tanpa daftar, tanpa isi data pribadi.</p>
+                <p className="mt-3 text-sm opacity-90">
+                  Mau lebih teliti?{" "}
+                  <Link href="/bandingkan" className="font-semibold underline underline-offset-4">
+                    Bandingkan sendiri tiap hal dua-dua
+                  </Link>
+                </p>
               </div>
               <div className="relative min-h-[220px]">
                 <Image

@@ -21,7 +21,7 @@ import type { Agama, Kriteria, KunciKriteria, TingkatPenting } from "@/lib/tipe"
  */
 
 
-const KELOMPOK: { nilai: NonNullable<Kriteria["kelompok"]>; label: string }[] = [
+export const KELOMPOK: { nilai: NonNullable<Kriteria["kelompok"]>; label: string }[] = [
   { nilai: "rumah", label: "Rumah dan harga" },
   { nilai: "akses", label: "Lokasi dan akses" },
   { nilai: "lingkungan", label: "Lingkungan" },
