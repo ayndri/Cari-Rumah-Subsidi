@@ -49,6 +49,7 @@ const UKURAN: Ukuran[] = [
   { kunci: "hargaPerM2", label: "Harga per m²", benefit: false, tampil: (v) => ribuDibaca(v) },
   { kunci: "unitDitawarkan", label: "Unit subsidi", benefit: true, tampil: (v) => `${v} unit` },
   { kunci: "pilihanTipe", label: "Tipe subsidi", benefit: true, tampil: (v) => `${v} tipe` },
+  { kunci: "tipeCari", label: "Tipe dicari", benefit: false, tampil: (v) => (v === 0 ? "ada" : `selisih ${v} m²`) },
   { kunci: "angkutan", label: "Ke stasiun/terminal", benefit: false, tampil: (v) => jarakDibaca(v) },
   { kunci: "kampus", label: "Ke kampus", benefit: false, tampil: (v) => jarakDibaca(v) },
   { kunci: "spbu", label: "Ke SPBU", benefit: false, tampil: (v) => jarakDibaca(v) },

@@ -176,9 +176,12 @@ export default function PilihUrutan({
   catatanTitikAcuan,
   agama,
   onUbahAgama,
+  tipeSiap = false,
   tanpaBeda = new Set<string>(),
   aksiBaris = {},
 }: {
+  /** Tipe rumah yang dicari sudah dipilih (kriteria "Ada tipe yang kamu cari"). */
+  tipeSiap?: boolean;
   /** Isi tambahan di bawah nama kriteria tertentu, misalnya pilihan sekolah tertentu. */
   aksiBaris?: Partial<Record<string, ReactNode>>;
   semuaKriteria: Kriteria[];
@@ -222,8 +225,18 @@ export default function PilihUrutan({
         nomor={posisi >= 0 ? posisi + 1 : null}
         rentang={rentang}
         penuh={penuh}
-        terkunci={(Boolean(k.butuhTitikAcuan) && !titikAcuanSiap) || (Boolean(k.butuhAgama) && !agama)}
-        catatan={k.butuhTitikAcuan ? catatanTitikAcuan : k.butuhAgama && !agama ? "Pilih agamamu dulu." : undefined}
+        terkunci={
+          (Boolean(k.butuhTitikAcuan) && !titikAcuanSiap) || (Boolean(k.butuhAgama) && !agama) || (Boolean(k.butuhTipe) && !tipeSiap)
+        }
+        catatan={
+          k.butuhTitikAcuan
+            ? catatanTitikAcuan
+            : k.butuhAgama && !agama
+              ? "Pilih agamamu dulu."
+              : k.butuhTipe && !tipeSiap
+                ? "Pilih tipenya dulu."
+                : undefined
+        }
         onTingkat={onTingkat}
         onNomor={onNomor}
         onHapus={bisaDihapus ? onHapusTambahan : undefined}

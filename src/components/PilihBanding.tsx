@@ -80,7 +80,9 @@ export default function PilihBanding({
             ? catatanTitikAcuan
             : k.butuhAgama && !agama
               ? "Pilih agamamu dulu."
-              : undefined;
+              : k.butuhTipe && !siap.has(k.kunci)
+                ? "Pilih tipenya dulu."
+                : undefined;
           return (
             <li key={k.kunci} className="py-2.5">
               <div className="flex items-center gap-2">

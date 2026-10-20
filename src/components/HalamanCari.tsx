@@ -11,7 +11,7 @@ import { hitungAHP, kunciPasangan } from "@/lib/ahp";
 import DialogLokasi from "@/components/DialogLokasi";
 import dynamic from "next/dynamic";
 import HasilRekomendasi, { TabelUrutan } from "@/components/HasilRekomendasi";
-import { AGAMA, KECAMATAN, KRITERIA, MODA, semuaBaris } from "@/lib/data";
+import { AGAMA, KECAMATAN, KRITERIA, MODA, PILIHAN_TIPE, semuaBaris } from "@/lib/data";
 import { bobotDariAHP, bobotDariKepentingan, bobotDariNomor, hitungPeringkat } from "@/lib/perangkingan";
 import { barisKePerumahan, gabungBaris, kriteriaBerlaku, PERUBAHAN_KOSONG, type Perubahan } from "@/lib/perubahan";
 import {
@@ -166,6 +166,7 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
   const [tempatKerja, setTempatKerja] = useState<TempatKerja | null>(null);
   const [waktuKerja, setWaktuKerja] = useState<WaktuKerja | null>(null);
   const [agama, setAgama] = useState<Agama | null>(null);
+  const [tipeCari, setTipeCari] = useState<number | null>(null);
   const [menghitungKerja, setMenghitungKerja] = useState(false);
   const [galatKerja, setGalatKerja] = useState("");
   // Kalau pengguna mengganti lokasi sebelum hitungan lama selesai, jawaban lama dibuang.
@@ -219,6 +220,7 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
       setAgama(AGAMA.some((a) => a.nilai === s.agama) ? (s.agama as Agama) : null);
       if (s.urut && Array.isArray(s.urut.urutan)) setUrut({ ...PILIHAN_AWAL, ...s.urut });
       if (s.sekolah?.waktu) setSekolah(s.sekolah);
+      if (typeof s.tipeCari === "number" && PILIHAN_TIPE.includes(s.tipeCari)) setTipeCari(s.tipeCari);
       if (s.banding && Array.isArray(s.banding.dipakai) && s.banding.dipakai.length >= 2) {
         setBanding({ ...BANDING_AWAL, ...s.banding });
       }
@@ -241,7 +243,7 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
   useEffect(() => {
     if (!siapSimpan) return;
     const isi: Simpanan = {
-      tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, urut, banding,
+      tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, urut, banding, tipeCari,
       sekolah: sekolah?.waktu ? { tempat: sekolah.tempat, waktu: sekolah.waktu } : null,
     };
     try {
@@ -249,7 +251,7 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
     } catch {
       // Mode privat atau penyimpanan penuh: fitur ini dilewati tanpa mengganggu halaman.
     }
-  }, [siapSimpan, tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, urut, banding, sekolah]);
+  }, [siapSimpan, tingkat, moda, kecamatan, idTerpilih, tempatKerja, waktuKerja, agama, urut, banding, tipeCari, sekolah]);
 
   /** Waktu tempuh ke tempat kerja untuk moda yang sedang dipilih, kalau sudah ada. */
   const waktuKerjaModa = waktuKerja?.[moda] ?? null;
@@ -267,9 +269,12 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
         .map((kunci) => kriteria.find((k) => k.kunci === kunci))
         .filter(
           (k): k is (typeof kriteria)[number] =>
-            Boolean(k) && (!k!.butuhTitikAcuan || kerjaSiap) && (!k!.butuhAgama || agama !== null),
+            Boolean(k) &&
+            (!k!.butuhTitikAcuan || kerjaSiap) &&
+            (!k!.butuhAgama || agama !== null) &&
+            (!k!.butuhTipe || tipeCari !== null),
         ),
-    [kriteria, urut, kerjaSiap, agama],
+    [kriteria, urut, kerjaSiap, agama, tipeCari],
   );
   const nomor = useMemo(() => nomorDari({ ...urut, urutan: kriteriaBernomor.map((k) => k.kunci) }), [urut, kriteriaBernomor]);
   const pakaiNomor = !banding_ && !modeUji && kriteriaBernomor.length > 0;
@@ -279,9 +284,12 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
     () =>
       kriteria.filter(
         (k) =>
-          banding.dipakai.includes(k.kunci) && (!k.butuhTitikAcuan || kerjaSiap) && (!k.butuhAgama || agama !== null),
+          banding.dipakai.includes(k.kunci) &&
+          (!k.butuhTitikAcuan || kerjaSiap) &&
+          (!k.butuhAgama || agama !== null) &&
+          (!k.butuhTipe || tipeCari !== null),
       ),
-    [kriteria, banding.dipakai, kerjaSiap, agama],
+    [kriteria, banding.dipakai, kerjaSiap, agama, tipeCari],
   );
   const hasilAHP = useMemo(
     () => hitungAHP(kriteriaBanding.map((k) => k.kunci), banding.jawaban),
@@ -323,12 +331,12 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
   const semuaPerumahan = useMemo(
     () =>
       gabungBaris(semuaBaris(), perubahan).map((b) => {
-        const p = barisKePerumahan(b, moda, waktuKerjaModa, agama);
+        const p = barisKePerumahan(b, moda, waktuKerjaModa, agama, tipeCari);
         // Sekolah pilihan menggantikan sekolah terdekat; mode uji tetap memakai sekolah terdekat.
         const keSekolah = !modeUji ? sekolah?.waktu?.[moda] : null;
         return keSekolah ? { ...p, nilai: { ...p.nilai, sekolah: keSekolah[p.id] ?? null } } : p;
       }),
-    [moda, waktuKerjaModa, perubahan, agama, sekolah, modeUji],
+    [moda, waktuKerjaModa, perubahan, agama, tipeCari, sekolah, modeUji],
   );
 
   /**
@@ -340,7 +348,7 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
       kecamatan === SEMUA_KECAMATAN ? semuaPerumahan : semuaPerumahan.filter((p) => p.kecamatan === kecamatan);
     return new Set(
       kriteria
-        .filter((k) => !k.inti && !k.butuhTitikAcuan && !k.butuhAgama)
+        .filter((k) => !k.inti && !k.butuhTitikAcuan && !k.butuhAgama && !k.butuhTipe)
         .filter((k) => new Set(kandidat.map((p) => p.nilai[k.kunci]).filter((v) => typeof v === "number")).size < 2)
         .map((k) => k.kunci),
     );
@@ -402,7 +410,8 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
 
   function tambahDariDaftar(kunci: KunciKriteria) {
     const k = kriteria.find((x) => x.kunci === kunci);
-    const siap = Boolean(k) && (!k!.butuhTitikAcuan || kerjaSiap) && (!k!.butuhAgama || agama !== null);
+    const siap =
+      Boolean(k) && (!k!.butuhTitikAcuan || kerjaSiap) && (!k!.butuhAgama || agama !== null) && (!k!.butuhTipe || tipeCari !== null);
     setUrut((lama) => tambahKriteria(lama, kunci, siap));
   }
 
@@ -560,6 +569,32 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
         />
       )}
     </>
+  );
+
+  /** Pilihan tipe di baris "Ada tipe yang kamu cari". */
+  const aksiTipe = (
+    <label className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+      Tipe yang kamu cari
+      <select
+        value={tipeCari ?? ""}
+        onChange={(e) => {
+          const v = e.target.value ? Number(e.target.value) : null;
+          setTipeCari(v);
+          // Begitu tipenya dipilih, kriterianya langsung dipakai, seperti tempat kerja.
+          if (v !== null) {
+            setUrut((lama) => (lama.urutan.includes("tipeCari") ? lama : aturTingkat(lama, "tipeCari", "penting")));
+          }
+        }}
+        className="min-h-11 flex-1 rounded-[var(--radius-kecil)] border border-garis bg-permukaan px-2 text-sm text-teks sm:min-h-9"
+      >
+        <option value="">Pilih dulu</option>
+        {PILIHAN_TIPE.map((lb) => (
+          <option key={lb} value={lb}>
+            Tipe {lb} (luas bangunan {lb} m²)
+          </option>
+        ))}
+      </select>
+    </label>
   );
 
   // Catatan baris yang lokasinya belum ada; tombol pemilihnya ada di aksiKerja.
@@ -737,7 +772,7 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
                 onTambah={(kunci) => setBanding((lama) => aturPakai(lama, kunci, true))}
                 onHapus={(kunci) => setBanding((lama) => aturPakai(lama, kunci, false))}
                 tanpaBeda={tanpaBeda}
-                aksiBaris={{ sekolah: aksiSekolah, tempatKerja: aksiKerja }}
+                aksiBaris={{ sekolah: aksiSekolah, tempatKerja: aksiKerja, tipeCari: aksiTipe }}
                 catatanTitikAcuan={catatanKerja}
                 agama={agama}
                 onUbahAgama={setAgama}
@@ -774,7 +809,8 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
                 onHapusTambahan={(kunci) => setUrut((lama) => lepasKriteria(lama, kunci, true))}
                 onSetelUlang={() => setUrut(PILIHAN_AWAL)}
                 tanpaBeda={tanpaBeda}
-                aksiBaris={{ sekolah: aksiSekolah, tempatKerja: aksiKerja }}
+                aksiBaris={{ sekolah: aksiSekolah, tempatKerja: aksiKerja, tipeCari: aksiTipe }}
+                tipeSiap={tipeCari !== null}
                 titikAcuanSiap={kerjaSiap}
                 agama={agama}
                 onUbahAgama={(a) => {

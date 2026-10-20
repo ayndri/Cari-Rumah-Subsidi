@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
+import { jutaDibaca } from "@/lib/alasan";
 import TautanKembali from "@/components/TautanKembali";
 import {
   AGAMA,
@@ -159,7 +160,8 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
               {[
                 { k: "Kamar", v: p.kamarTidur ? `${p.kamarTidur} kamar tidur, ${p.kamarMandi ?? 1} kamar mandi` : null },
                 { k: "Unit subsidi ditawarkan", v: typeof p.unitDitawarkan === "number" ? `${p.unitDitawarkan} unit` : null },
-                { k: "Pilihan tipe subsidi", v: p.jumlahTipe ? `${p.jumlahTipe} tipe` : null },
+                // Perumahan tambahan admin belum punya daftar tipe, hanya jumlahnya.
+                { k: "Pilihan tipe subsidi", v: !p.tipeSubsidi?.length && p.jumlahTipe ? `${p.jumlahTipe} tipe` : null },
                 { k: "Atap", v: p.spesifikasi?.atap },
                 { k: "Dinding", v: p.spesifikasi?.dinding },
                 { k: "Lantai", v: p.spesifikasi?.lantai },
@@ -173,6 +175,32 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
                   </div>
                 ))}
             </dl>
+          )}
+          {p.tipeSubsidi && p.tipeSubsidi.length > 0 && (
+            <div className="mt-4">
+              <h2 className="text-sm font-semibold">
+                Tipe subsidi yang ditawarkan{" "}
+                <span className="font-normal text-teks-redup">
+                  ({p.tipeSubsidi.length} tipe, luas bangunan/luas tanah)
+                </span>
+              </h2>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {p.tipeSubsidi.map((t) => (
+                  <li
+                    key={`${t.lb}/${t.lt}`}
+                    className="rounded-[var(--radius-kecil)] border border-garis bg-permukaan-2 px-3 py-2 text-sm"
+                  >
+                    <span className="font-semibold tabular-nums">
+                      {t.lb}/{t.lt}
+                    </span>
+                    <span className="text-teks-redup">
+                      {t.harga ? ` · ${jutaDibaca(t.harga)}` : ""}
+                      {t.kamarTidur ? ` · ${t.kamarTidur} kamar` : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
           {p.spesifikasi && (
             <p className="mt-2 text-xs text-teks-redup">

@@ -9,6 +9,7 @@ export type KunciKriteria =
   | "pusatKab"
   | "halaman"
   | "ibadah"
+  | "tipeCari"
   | "tempatKerja"
   | "banjir"
   | "jalanUtama"
@@ -53,6 +54,8 @@ export type Kriteria = {
   butuhTitikAcuan?: boolean;
   /** Butuh pengguna memilih agamanya lebih dulu. */
   butuhAgama?: boolean;
+  /** Butuh pengguna memilih tipe rumah (luas bangunan) yang dicari lebih dulu. */
+  butuhTipe?: boolean;
   /** Datanya belum dihitung untuk seluruh perumahan. */
   butuhData?: boolean;
   /**

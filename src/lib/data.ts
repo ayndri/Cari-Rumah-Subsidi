@@ -40,6 +40,8 @@ type BarisMentah = {
   kamarTidur?: number | null;
   kamarMandi?: number | null;
   spesifikasi?: Partial<Record<"atap" | "dinding" | "lantai" | "pondasi", string | null>>;
+  /** Tipe subsidi yang ditawarkan, satu per ukuran (luas bangunan/luas tanah), SiKumbang 19 Oktober 2026. */
+  tipeSubsidi?: { lb: number; lt: number; harga: number | null; kamarTidur: number | null }[];
   /** Jarak garis lurus (m) ke fasilitas besar terdekat menurut OpenStreetMap, beserta namanya. */
   sekitar?: Partial<Record<"angkutan" | "kampus" | "spbu", { m: number | null; nama: string | null }>>;
   /**
@@ -214,6 +216,19 @@ export const KRITERIA: Kriteria[] = [
     keterangan: "Jumlah unit subsidi yang ditawarkan di SiKumbang saat data diambil; makin banyak, makin leluasa memilih kavling",
   },
   {
+    kunci: "tipeCari",
+    nama: "Ada tipe yang kamu cari",
+    satuan: "m²",
+    benefit: false,
+    bobotDasar: 0.05,
+    inti: false,
+    bukanUji: true,
+    butuhTipe: true,
+    kelompok: "rumah",
+    keterangan:
+      "Selisih luas bangunan antara tipe yang kamu cari dan tipe subsidi terdekat yang ditawarkan; 0 berarti tipenya ada",
+  },
+  {
     kunci: "pilihanTipe",
     nama: "Banyak pilihan tipe rumah subsidi",
     satuan: "tipe",
@@ -278,6 +293,11 @@ export function perumahanUntukModa(
 }
 
 export const JUMLAH_PERUMAHAN = BARIS.length;
+
+/** Luas bangunan tipe subsidi yang ada di data, untuk pilihan kriteria "Ada tipe yang kamu cari". */
+export const PILIHAN_TIPE: number[] = Array.from(
+  new Set(BARIS.flatMap((p) => (p.tipeSubsidi ?? []).map((t) => t.lb))),
+).sort((a, b) => a - b);
 
 export type PerumahanLengkap = BarisMentah;
 

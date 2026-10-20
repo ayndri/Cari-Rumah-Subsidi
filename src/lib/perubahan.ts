@@ -124,7 +124,10 @@ export function barisKePerumahan(
   moda: Moda,
   waktuKerja?: Record<string, number | null> | null,
   agama?: Agama | null,
+  tipeCari?: number | null,
 ): Perumahan {
+  // Perumahan tambahan admin belum punya daftar tipe; tipe acuannya luas bangunan yang diisi admin.
+  const tipe = p.tipeSubsidi?.length ? p.tipeSubsidi.map((t) => t.lb) : [p.luasBangunan];
   return {
     id: p.id,
     nama: p.nama,
@@ -149,7 +152,8 @@ export function barisKePerumahan(
       harga: p.harga >= 1_000_000 ? p.harga : null,
       hargaPerM2: p.harga >= 1_000_000 && p.luasBangunan > 0 ? Math.round(p.harga / p.luasBangunan) : null,
       unitDitawarkan: p.unitDitawarkan ?? null,
-      pilihanTipe: p.jumlahTipe ?? null,
+      pilihanTipe: p.tipeSubsidi?.length || (p.jumlahTipe ?? null),
+      tipeCari: tipeCari ? Math.min(...tipe.map((lb) => Math.abs(lb - tipeCari))) : null,
       angkutan: p.sekitar?.angkutan?.m ?? null,
       kampus: p.sekitar?.kampus?.m ?? null,
       spbu: p.sekitar?.spbu?.m ?? null,

@@ -72,6 +72,8 @@ function frasaUnggul(kunci: KunciKriteria, detikAtauNilai: number, paling: boole
       return `masih ${nilai} unit subsidi ditawarkan`;
     case "pilihanTipe":
       return `ada ${nilai} pilihan tipe subsidi`;
+    case "tipeCari":
+      return nilai === 0 ? "ada tipe yang kamu cari" : `tipe terdekatnya selisih ${nilai} m² dari yang kamu cari`;
     case "angkutan":
       return `${jarakDibaca(nilai)} ke stasiun atau terminal`;
     case "kampus":
@@ -114,6 +116,8 @@ function frasaLemah(kunci: KunciKriteria, detikAtauNilai: number): string {
       return nilai === 0 ? "tidak ada unit subsidi yang sedang ditawarkan di SiKumbang" : `tinggal ${nilai} unit subsidi ditawarkan`;
     case "pilihanTipe":
       return `hanya ${nilai} tipe subsidi`;
+    case "tipeCari":
+      return `tidak ada tipe yang kamu cari, selisih ${nilai} m²`;
     case "angkutan":
       return `stasiun atau terminal jauh, ${jarakDibaca(nilai)}`;
     case "kampus":

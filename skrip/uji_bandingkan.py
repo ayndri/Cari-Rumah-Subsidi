@@ -181,6 +181,21 @@ with sync_playwright() as p:
         hal.get_by_role("link", name="Bandingkan sendiri tiap hal dua-dua (AHP) →").count() == 1)
     cek("/cari tetap memakai urutan", hal.get_by_text("Apa yang penting buat kamu?").count() == 1)
 
+    # 9b. Kriteria tipe yang dicari (di /cari) dan daftar tipe di rincian
+    hal.evaluate("() => sessionStorage.clear()")
+    hal.reload()
+    hal.wait_for_selector("text=Rumah yang cocok")
+    hal.get_by_label("Tambah kriteria lain").select_option(label="Ada tipe yang kamu cari")
+    baris_tipe = hal.locator("#judul-kepentingan").locator("..").locator("li", has_text="Ada tipe yang kamu cari")
+    cek("kriteria tipe minta tipe dulu", "Pilih tipenya dulu" in baris_tipe.inner_text())
+    baris_tipe.locator("select").select_option("36")
+    hal.wait_for_function("() => document.body.innerText.includes('Urutanmu:')")
+    teratas = hal.locator("article").first.inner_text()
+    cek("tipe 36 dipakai, teratas punya tipe 36", "Tipe dicari" in teratas and "\nada" in teratas, teratas[:160].replace("\n", " | "))
+    hal.goto(f"{URL}/perumahan/garden-mansion")
+    teks = hal.locator("main").inner_text()
+    cek("rincian menampilkan daftar tipe", "Tipe subsidi yang ditawarkan" in teks and "36/66" in teks and "36/72" in teks)
+
     # 10. Ponsel
     hp = b.new_page(viewport={"width": 390, "height": 844})
     hp.goto(f"{URL}/bandingkan")
