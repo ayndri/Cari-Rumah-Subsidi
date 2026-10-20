@@ -78,8 +78,11 @@ with sync_playwright() as p:
     cek("semua tidak penting tetap ada daftar AHP",
         hal.get_by_text("Semua kamu tandai tidak penting").is_visible() and "Garden Mansion" in hal.locator("article").first.inner_text())
 
-    # 1. Pilih tempat kerja di peta
-    hal.get_by_role("button", name="Pilih lokasi tempat kerjamu").click()
+    # 1. Pilih tempat kerja di peta, dari barisnya sendiri (bukan bilah atas)
+    cek("tidak ada isian tempat kerja di bilah atas", hal.locator("#tempat-kerja").count() == 0)
+    hal.get_by_label("Tambah kriteria lain").select_option(label="Dekat tempat kerja")
+    cek("baris tempat kerja minta lokasi", "Pilih lokasinya dulu" in baris("Dekat tempat kerja").inner_text())
+    baris("Dekat tempat kerja").get_by_role("button", name="Pilih lokasi tempat kerjamu →").click()
     jendela = hal.locator("dialog[open]")
     expect(jendela.get_by_role("heading", name="Lokasi tempat kerjamu")).to_be_visible()
     cek("tombol pakai mati sebelum memilih", jendela.get_by_role("button", name="Pakai lokasi ini").is_disabled())
@@ -96,10 +99,11 @@ with sync_playwright() as p:
     cek("ketuk peta memindahkan titik", "Pakai lokasi ini" in jendela.inner_text() and jendela.get_by_role("button", name="Pakai lokasi ini").is_enabled())
     hal.screenshot(path=f"{OUT}/3a-jendela.png")
     jendela.get_by_role("button", name="Pakai lokasi ini").click()
-    hal.wait_for_selector("text=Ganti tempat kerja", timeout=15000)
-    hal.wait_for_function("() => !document.body.innerText.includes('Menghitung waktu tempuh dari 84')", timeout=30000)
-    nama_titik = hal.locator("#tempat-kerja").inner_text()
-    cek("tempat kerja dari jendela lokasi", "Ganti tempat kerja" in nama_titik, nama_titik[:120].replace("\n", " | "))
+    hal.wait_for_selector("text=Ganti lokasi", timeout=15000)
+    hal.wait_for_function("() => !document.body.innerText.includes('menghitung waktu tempuh dari 84')", timeout=30000)
+    nama_titik = baris("Dekat tempat kerja").inner_text()
+    cek("tempat kerja dari jendela lokasi", "Ganti lokasi" in nama_titik
+        and baris("Dekat tempat kerja").get_by_role("button", name="Penting", exact=True).get_attribute("aria-pressed") == "true", nama_titik[:120].replace("\n", " | "))
     tersimpan = hal.evaluate("() => JSON.parse(localStorage.getItem('cari-rumah:tempat:v1') || '[]')")
     cek("tempat tersimpan di riwayat", len(tersimpan) == 1 and tersimpan[0]["dari"] == "peta", str(tersimpan)[:150])
     hal.screenshot(path=f"{OUT}/3-peta.png")
@@ -145,6 +149,7 @@ with sync_playwright() as p:
     hal.reload()
     hal.wait_for_selector("text=Rumah yang cocok")
     cek("mode uji memakai tiga tingkat", hal.get_by_role("button", name="Paling penting").count() >= 5)
+    cek("mode uji tetap punya isian tempat kerja di bilah atas", hal.locator("#tempat-kerja").count() == 1)
     cek("mode uji tanpa urutan", hal.get_by_label("Tambah kriteria lain").count() == 0 and hal.locator("select[aria-label^=Urutan]").count() == 0)
     hal.get_by_text("Tambah hal lain").click()
     cek("mode uji tanpa kriteria banjir", hal.get_by_text("Tidak rawan banjir").count() == 0)

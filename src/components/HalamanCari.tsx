@@ -515,8 +515,55 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
     </>
   );
 
-  const catatanKerja =
-    kerjaSiap && tempatKerja ? `Dari ${tempatKerja.nama}. Pilih kalau penting.` : "Isi tempat kerjamu di bilah atas dulu.";
+  /** Pilihan lokasi tempat kerja di barisnya sendiri, seperti sekolah tertentu. */
+  const aksiKerja = (
+    <>
+      {tempatKerja ? (
+        <span>
+          Ke <b className="font-medium text-teks">{tempatKerja.nama}</b>
+          {menghitungKerja && " · menghitung waktu tempuh dari 84 perumahan…"}
+          {" · "}
+          <button type="button" onClick={() => setDialogKerja(true)} className="text-daun underline underline-offset-2">
+            Ganti lokasi
+          </button>
+          {" · "}
+          <button type="button" onClick={hapusTempatKerja} className="text-daun underline underline-offset-2">
+            Hapus lokasi
+          </button>
+        </span>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setDialogKerja(true)}
+          className="inline-flex min-h-11 items-center font-semibold text-daun underline underline-offset-2 sm:min-h-8"
+        >
+          Pilih lokasi tempat kerjamu →
+        </button>
+      )}
+      {keteranganKerja && (
+        <span aria-live="polite" className={["block", galatKerja ? "text-amber" : ""].join(" ")}>
+          {keteranganKerja}
+        </span>
+      )}
+      {!modeUji && (
+        <DialogLokasi
+          terbuka={dialogKerja}
+          judul="Lokasi tempat kerjamu"
+          petunjuk="Waktu tempuh dari ke-84 perumahan dihitung ke titik ini."
+          awal={tempatKerja}
+          riwayat={riwayat}
+          onTutup={() => setDialogKerja(false)}
+          onPakai={(t, dari) => {
+            setDialogKerja(false);
+            pilihTempatKerja(t, dari);
+          }}
+        />
+      )}
+    </>
+  );
+
+  // Catatan baris yang lokasinya belum ada; tombol pemilihnya ada di aksiKerja.
+  const catatanKerja = kerjaSiap ? undefined : "Pilih lokasinya dulu.";
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -600,6 +647,9 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
             </div>
           </fieldset>
 
+          {/* Mode uji penerimaan tetap memakai isian tempat kerja di bilah atas, sama dengan responden
+              sebelumnya. Pengunjung biasa memilihnya di baris "Dekat tempat kerja". */}
+          {modeUji ? (
           <div id="tempat-kerja">
             <p className="text-sm font-medium">
               Tempat kerjamu <span className="font-normal text-teks-redup">(tidak wajib)</span>
@@ -662,6 +712,11 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
               </p>
             )}
           </div>
+          ) : (
+            <p className="self-center text-sm text-teks-redup">
+              Tempat kerja atau sekolah anak? Tambahkan sebagai hal yang penting, lalu pilih lokasinya di barisnya.
+            </p>
+          )}
         </section>
 
         {/* Di HP daftar hasil ada di bawah panel kepentingan; jalan pintas ke sana. */}
@@ -682,7 +737,7 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
                 onTambah={(kunci) => setBanding((lama) => aturPakai(lama, kunci, true))}
                 onHapus={(kunci) => setBanding((lama) => aturPakai(lama, kunci, false))}
                 tanpaBeda={tanpaBeda}
-                aksiBaris={{ sekolah: aksiSekolah }}
+                aksiBaris={{ sekolah: aksiSekolah, tempatKerja: aksiKerja }}
                 catatanTitikAcuan={catatanKerja}
                 agama={agama}
                 onUbahAgama={setAgama}
@@ -719,7 +774,7 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
                 onHapusTambahan={(kunci) => setUrut((lama) => lepasKriteria(lama, kunci, true))}
                 onSetelUlang={() => setUrut(PILIHAN_AWAL)}
                 tanpaBeda={tanpaBeda}
-                aksiBaris={{ sekolah: aksiSekolah }}
+                aksiBaris={{ sekolah: aksiSekolah, tempatKerja: aksiKerja }}
                 titikAcuanSiap={kerjaSiap}
                 agama={agama}
                 onUbahAgama={(a) => {

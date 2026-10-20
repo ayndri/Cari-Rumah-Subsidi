@@ -151,7 +151,7 @@ export const KRITERIA: Kriteria[] = [
     inti: false,
     butuhTitikAcuan: true,
     kelompok: "akses",
-    keterangan: "Cari lokasinya dulu, lalu pilih seberapa penting",
+    keterangan: "Waktu tempuh ke lokasi tempat kerja yang kamu pilih",
   },
   // Dua kriteria berikut berasal dari pertimbangan lain responden kuesioner (Tabel 4.14 naskah):
   // masing-masing dipilih 8 dari 11 responden, dan baru bisa dipakai setelah datanya ditemukan.

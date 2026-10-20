@@ -254,10 +254,13 @@ export default function BandingPasangan({
             Rasio konsistensi (CR) <b className="font-semibold tabular-nums">{tiga.format(hasil.cr)}</b>
             {tidakKonsisten ? (
               <>
-                , di atas batas 0,1. Ada jawaban yang saling bertentangan
+                , di atas batas 0,1. Artinya sebagian jawabanmu tidak searah satu sama lain. Contohnya, kalau
+                rumah luas lebih penting dari pasar dan pasar lebih penting dari sekolah, mestinya rumah luas juga
+                lebih penting dari sekolah, bukan sebaliknya.
                 {hasil.palingMenyimpang && (
                   <>
-                    , terutama antara <b className="font-semibold">{cari(hasil.palingMenyimpang[0]).nama.toLowerCase()}</b> dan{" "}
+                    {" "}Yang paling tidak searah dengan jawaban lainnya adalah pasanganmu{" "}
+                    <b className="font-semibold">{cari(hasil.palingMenyimpang[0]).nama.toLowerCase()}</b> dan{" "}
                     <b className="font-semibold">{cari(hasil.palingMenyimpang[1]).nama.toLowerCase()}</b>.{" "}
                     <button
                       type="button"
@@ -272,7 +275,7 @@ export default function BandingPasangan({
                     </button>
                   </>
                 )}
-                . Kalau memang begitu penilaianmu, rekomendasinya tetap bisa dipakai.
+                {" "}Kalau memang begitu penilaianmu, boleh dibiarkan; rekomendasinya tetap dihitung dari jawabanmu.
               </>
             ) : terjawab === total ? (
               ", di bawah batas 0,1. Jawabanmu konsisten."
