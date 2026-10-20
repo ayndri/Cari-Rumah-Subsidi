@@ -1,7 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { AMBANG_CR, daftarPasangan, INTENSITAS, kunciPasangan, type HasilAHP, type JawabanBanding } from "@/lib/ahp";
+import { useMemo, useState } from "react";
+import {
+  AMBANG_CR,
+  daftarPasangan,
+  INTENSITAS,
+  kunciPasangan,
+  saranPerbaikan,
+  type HasilAHP,
+  type JawabanBanding,
+} from "@/lib/ahp";
 import type { Kriteria } from "@/lib/tipe";
 
 const persen = new Intl.NumberFormat("id-ID", { style: "percent", maximumFractionDigits: 1 });
@@ -88,6 +96,11 @@ export default function BandingPasangan({
   const total = pasangan.length;
   const cukup = kriteria.length >= 3;
   const tidakKonsisten = cukup && terjawab === total && hasil.cr > AMBANG_CR;
+  // Menunjuk pasangan saja tidak cukup: pengguna perlu tahu jawaban mana yang membuatnya searah.
+  const saran = useMemo(
+    () => (tidakKonsisten ? saranPerbaikan(kriteria.map((k) => k.kunci), jawaban) : null),
+    [tidakKonsisten, kriteria, jawaban],
+  );
   const urutBobot = kriteria.map((k, i) => ({ k, w: hasil.bobot[i] ?? 0 })).sort((x, y) => y.w - x.w);
 
   return (
@@ -257,23 +270,35 @@ export default function BandingPasangan({
                 , di atas batas 0,1. Artinya sebagian jawabanmu tidak searah satu sama lain. Contohnya, kalau
                 rumah luas lebih penting dari pasar dan pasar lebih penting dari sekolah, mestinya rumah luas juga
                 lebih penting dari sekolah, bukan sebaliknya.
-                {hasil.palingMenyimpang && (
-                  <>
-                    {" "}Yang paling tidak searah dengan jawaban lainnya adalah pasanganmu{" "}
-                    <b className="font-semibold">{cari(hasil.palingMenyimpang[0]).nama.toLowerCase()}</b> dan{" "}
-                    <b className="font-semibold">{cari(hasil.palingMenyimpang[1]).nama.toLowerCase()}</b>.{" "}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const [x, y] = hasil.palingMenyimpang!;
-                        setPilihan(pasangan.findIndex(([p, q]) => p === x && q === y));
-                        document.getElementById("judul-banding")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                      }}
-                      className="font-semibold underline underline-offset-2"
-                    >
-                      Tinjau pasangan ini
-                    </button>
-                  </>
+                {saran && (
+                  <span className="mt-2 block rounded-[var(--radius-kecil)] bg-permukaan px-3 py-2 text-teks">
+                    <b className="font-semibold">Saran:</b> pada pasangan{" "}
+                    <b className="font-semibold">{cari(saran.a).nama.toLowerCase()}</b> dan{" "}
+                    <b className="font-semibold">{cari(saran.b).nama.toLowerCase()}</b>, jawab{" "}
+                    <b className="font-semibold">&ldquo;{kalimat(cari(saran.a), cari(saran.b), saran.nilai).toLowerCase()}&rdquo;</b>
+                    {" "}(sekarang: {kalimat(cari(saran.a), cari(saran.b), jawabanUntuk(jawaban, saran.a, saran.b)).toLowerCase()}).
+                    CR akan turun ke {tiga.format(saran.crBaru)}
+                    {saran.crBaru > AMBANG_CR ? "; sesudah itu akan ada saran berikutnya." : ", jadi jawabanmu konsisten."}
+                    <span className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
+                      <button
+                        type="button"
+                        onClick={() => onJawab(saran.a, saran.b, saran.nilai)}
+                        className="inline-flex min-h-11 items-center font-semibold text-daun underline underline-offset-2 sm:min-h-8"
+                      >
+                        Pakai saran ini
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPilihan(pasangan.findIndex(([p, q]) => p === saran.a && q === saran.b));
+                          document.getElementById("judul-banding")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }}
+                        className="inline-flex min-h-11 items-center text-daun underline underline-offset-2 sm:min-h-8"
+                      >
+                        Lihat pasangannya
+                      </button>
+                    </span>
+                  </span>
                 )}
                 {" "}Kalau memang begitu penilaianmu, boleh dibiarkan; rekomendasinya tetap dihitung dari jawabanmu.
               </>

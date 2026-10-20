@@ -93,3 +93,30 @@ export function hitungAHP(kunci: string[], jawaban: JawabanBanding): HasilAHP {
 export function jumlahTerjawab(kunci: string[], jawaban: JawabanBanding): number {
   return daftarPasangan(kunci).filter(([a, b]) => jawaban[kunciPasangan(a, b)] !== undefined).length;
 }
+
+/** Tujuh jawaban yang mungkin untuk satu pasangan, dari sudut pandang kriteria pertama. */
+const NILAI_SKALA = [7, 5, 3, 1, -3, -5, -7];
+
+export type SaranAHP = { a: string; b: string; nilai: number; crBaru: number };
+
+/**
+ * Perubahan satu jawaban yang paling menurunkan CR. Semua pasangan dicoba dengan ketujuh nilai
+ * skala, jadi sarannya pasti jawaban yang bisa dipilih pengguna. Dengan tujuh kriteria hanya 21 x 6
+ * perhitungan, ringan untuk peramban. Null bila tidak ada perubahan yang menurunkan CR.
+ */
+export function saranPerbaikan(kunci: string[], jawaban: JawabanBanding): SaranAHP | null {
+  const awal = hitungAHP(kunci, jawaban).cr;
+  let terbaik: SaranAHP | null = null;
+  for (const [a, b] of daftarPasangan(kunci)) {
+    const sekarang = jawaban[kunciPasangan(a, b)] ?? (jawaban[kunciPasangan(b, a)] === undefined ? undefined
+      : jawaban[kunciPasangan(b, a)] === 1 ? 1 : -jawaban[kunciPasangan(b, a)]);
+    for (const nilai of NILAI_SKALA) {
+      if (nilai === sekarang) continue;
+      const coba = { ...jawaban, [kunciPasangan(a, b)]: nilai };
+      delete coba[kunciPasangan(b, a)];
+      const cr = hitungAHP(kunci, coba).cr;
+      if (cr < awal - 1e-9 && (!terbaik || cr < terbaik.crBaru)) terbaik = { a, b, nilai, crBaru: cr };
+    }
+  }
+  return terbaik;
+}

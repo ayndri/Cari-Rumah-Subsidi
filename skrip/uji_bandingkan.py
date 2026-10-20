@@ -132,7 +132,19 @@ with sync_playwright() as p:
     jawab("Tanahnya luas", "Dekat sekolah", 7)
     teks_cr = hal.locator("section[aria-labelledby=judul-bobot-banding]").inner_text()
     cek("jawaban bertentangan: CR di atas 0,1", "di atas batas 0,1" in teks_cr, teks_cr[-160:].replace("\n", " "))
-    cek("pasangan paling bertentangan ditunjuk", hal.get_by_role("button", name="Tinjau pasangan ini").count() == 1)
+    cr_awal = float(re.search(r"\(CR\) (\d+,\d+)", teks_cr).group(1).replace(",", "."))
+    cek("saran jawaban tampil", "Saran:" in teks_cr and hal.get_by_role("button", name="Pakai saran ini").count() == 1)
+    hal.get_by_role("button", name="Pakai saran ini").click()
+    teks_cr = hal.locator("section[aria-labelledby=judul-bobot-banding]").inner_text()
+    cr_baru = float(re.search(r"\(CR\) (\d+,\d+)", teks_cr).group(1).replace(",", "."))
+    cek("pakai saran menurunkan CR", cr_baru < cr_awal, f"{cr_awal} -> {cr_baru}")
+    # kembalikan jawaban yang saling bertentangan untuk langkah berikutnya
+    kartu.get_by_role("button", name=re.compile("^Rumahnya luas vs Tanahnya luas")).click()
+    jawab("Rumahnya luas", "Tanahnya luas", 7)
+    kartu.get_by_role("button", name=re.compile("^Rumahnya luas vs Dekat sekolah")).click()
+    jawab("Rumahnya luas", "Dekat sekolah", -7)
+    kartu.get_by_role("button", name=re.compile("^Tanahnya luas vs Dekat sekolah")).click()
+    jawab("Tanahnya luas", "Dekat sekolah", 7)
     cek("tetap ada rekomendasi walau tidak konsisten", hal.locator("article").count() >= 3)
 
     # 6. Batas dua: kriteria terakhir tidak bisa dilepas
