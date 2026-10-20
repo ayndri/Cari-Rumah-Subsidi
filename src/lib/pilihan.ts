@@ -90,9 +90,9 @@ export function lepasKriteria(p: PilihanUrut, kunci: string, hapusDariDaftar = f
  * tidak mengulang pertanyaan.
  */
 export type PilihanBanding = {
-  /** Kriteria yang dibandingkan, selalu dalam urutan daftar KRITERIA. */
+  /** Kriteria di daftar pengguna, selalu dalam urutan daftar KRITERIA. Hal dasar pun bisa dihapus. */
   dipakai: string[];
-  /** Kriteria tambahan yang sudah dipilih dari daftar "Tambah kriteria lain". */
+  /** Tidak dipakai lagi; disimpan supaya simpanan lama tetap terbaca. */
   ditambah: string[];
   jawaban: JawabanBanding;
 };
@@ -106,7 +106,7 @@ export const BANDING_AWAL: PilihanBanding = {
 const URUTAN_DAFTAR = new Map(KRITERIA.map((k, i) => [k.kunci as string, i]));
 const menurutDaftar = (a: string, b: string) => (URUTAN_DAFTAR.get(a) ?? 99) - (URUTAN_DAFTAR.get(b) ?? 99);
 
-/** Memakai atau melepas satu kriteria. Paling banyak tujuh, paling sedikit dua. */
+/** Menambah atau menghapus satu kriteria dari daftar. Paling banyak tujuh, paling sedikit dua. */
 export function aturPakai(p: PilihanBanding, kunci: string, pakai: boolean): PilihanBanding {
   const ada = p.dipakai.includes(kunci);
   if (pakai === ada) return p;
@@ -114,22 +114,6 @@ export function aturPakai(p: PilihanBanding, kunci: string, pakai: boolean): Pil
   if (!pakai && p.dipakai.length <= 2) return p;
   const dipakai = pakai ? [...p.dipakai, kunci].sort(menurutDaftar) : p.dipakai.filter((k) => k !== kunci);
   return { ...p, dipakai };
-}
-
-/** Menambah kriteria tambahan dari daftar; langsung dipakai kalau datanya siap dan belum penuh. */
-export function tambahBanding(p: PilihanBanding, kunci: string, siap: boolean): PilihanBanding {
-  if (p.ditambah.includes(kunci)) return p;
-  const baru = { ...p, ditambah: [...p.ditambah, kunci] };
-  return siap ? aturPakai(baru, kunci, true) : baru;
-}
-
-/** Melepas kriteria, misalnya karena syaratnya (agama, tempat kerja) dihapus, tanpa batas minimal. */
-export function lepasBanding(p: PilihanBanding, kunci: string, hapusDariDaftar = false): PilihanBanding {
-  return {
-    ...p,
-    dipakai: p.dipakai.filter((k) => k !== kunci),
-    ditambah: hapusDariDaftar ? p.ditambah.filter((k) => k !== kunci) : p.ditambah,
-  };
 }
 
 export function nomorDari(p: PilihanUrut): NomorUrut {

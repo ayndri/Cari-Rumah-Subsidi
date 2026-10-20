@@ -22,12 +22,10 @@ import {
   KUNCI_ASAL,
   KUNCI_SIMPAN,
   KUNCI_UJI,
-  lepasBanding,
   lepasKriteria,
   nomorDari,
   PILIHAN_AWAL,
   SEMUA_KECAMATAN,
-  tambahBanding,
   tambahKriteria,
   TINGKAT_AWAL,
   type PilihanBanding,
@@ -405,8 +403,7 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
   function tambahDariDaftar(kunci: KunciKriteria) {
     const k = kriteria.find((x) => x.kunci === kunci);
     const siap = Boolean(k) && (!k!.butuhTitikAcuan || kerjaSiap) && (!k!.butuhAgama || agama !== null);
-    if (banding_) setBanding((lama) => tambahBanding(lama, kunci, siap));
-    else setUrut((lama) => tambahKriteria(lama, kunci, siap));
+    setUrut((lama) => tambahKriteria(lama, kunci, siap));
   }
 
   async function pilihTempatKerja(t: TempatKerja, dari: TempatTersimpan["dari"] = "cari") {
@@ -432,10 +429,7 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
         const p = tambahKriteria(lama, "tempatKerja", true);
         return p.tingkat.tempatKerja ? p : aturTingkat(p, "tempatKerja", "penting");
       });
-      setBanding((lama) => {
-        const p = tambahBanding(lama, "tempatKerja", true);
-        return aturPakai(p, "tempatKerja", true);
-      });
+      setBanding((lama) => aturPakai(lama, "tempatKerja", true));
     } catch (e) {
       if (nomor !== nomorPermintaan.current) return;
       setTempatKerja(null);
@@ -453,7 +447,6 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
     setGalatKerja("");
     setTingkat((lama) => ({ ...lama, tempatKerja: "abaikan" }));
     setUrut((lama) => lepasKriteria(lama, "tempatKerja"));
-    setBanding((lama) => lepasBanding(lama, "tempatKerja"));
   }
 
   const jumlahTakTerutekan = waktuKerjaModa
@@ -685,19 +678,14 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
               <PilihBanding
                 semuaKriteria={kriteria}
                 dipakai={banding.dipakai}
-                ditambah={banding.ditambah}
-                onPakai={(kunci, pakai) => setBanding((lama) => aturPakai(lama, kunci, pakai))}
-                onTambah={tambahDariDaftar}
-                onHapusTambahan={(kunci) => setBanding((lama) => lepasBanding(lama, kunci, true))}
+                siap={new Set(kriteriaBanding.map((k) => k.kunci))}
+                onTambah={(kunci) => setBanding((lama) => aturPakai(lama, kunci, true))}
+                onHapus={(kunci) => setBanding((lama) => aturPakai(lama, kunci, false))}
                 tanpaBeda={tanpaBeda}
                 aksiBaris={{ sekolah: aksiSekolah }}
-                titikAcuanSiap={kerjaSiap}
                 catatanTitikAcuan={catatanKerja}
                 agama={agama}
-                onUbahAgama={(a) => {
-                  setAgama(a);
-                  if (!a) setBanding((lama) => lepasBanding(lama, "ibadah"));
-                }}
+                onUbahAgama={setAgama}
               />
             ) : modeUji ? (
             <PilihKepentingan

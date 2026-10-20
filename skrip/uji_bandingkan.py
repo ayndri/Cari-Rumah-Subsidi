@@ -72,10 +72,11 @@ with sync_playwright() as p:
         return {m.group(1).strip(): int(m.group(2)) for m in re.finditer(r"([a-z ²]+?) (\d+)%", baris.split(":", 1)[1])}
 
     # 1. Keadaan awal: lima kriteria inti, sepuluh pertanyaan, daftar sudah tampil
-    cek("awal lima kriteria = 10 pertanyaan", progres() == ("0", "10") and "5 hal dipakai" in panel.inner_text(),
+    cek("awal lima kriteria = 10 pertanyaan", progres() == ("0", "10") and "5 hal = 10 pertanyaan" in panel.inner_text(),
         str(progres()))
     cek("daftar rekomendasi sudah tampil sebelum menjawab", hal.locator("article").count() >= 5)
     cek("tautan ke cara urutan", hal.get_by_role("link", name="Cukup urutkan saja →").count() == 1)
+    cek("arahan cara memakai tampil", "Cara memakai halaman ini" in panel.inner_text())
 
     # 2. Semua sama penting: bobot rata 20%, CR 0
     for i in range(5):
@@ -114,8 +115,10 @@ with sync_playwright() as p:
 
     # 5. Dinamis: lepas dua kriteria (3 tersisa), lalu jawaban saling bertentangan
     def pakai(nama, ya):
-        baris = panel.locator("li", has=hal.locator("p", has_text=re.compile(f"^{re.escape(nama)}$")))
-        baris.get_by_role("button", name="Dipakai" if ya else "Tidak dipakai", exact=True).click()
+        if ya:
+            panel.locator("select").last.select_option(label=nama)
+        else:
+            panel.get_by_role("button", name=f"Hapus {nama}", exact=True).click()
 
     pakai("Dekat pasar", False)
     pakai("Dekat fasilitas kesehatan", False)
@@ -134,22 +137,25 @@ with sync_playwright() as p:
 
     # 6. Batas dua: kriteria terakhir tidak bisa dilepas
     pakai("Dekat sekolah", False)
-    baris_tanah = panel.locator("li", has=hal.locator("p", has_text=re.compile("^Tanahnya luas$")))
-    cek("paling sedikit dua kriteria", baris_tanah.get_by_role("button", name="Tidak dipakai", exact=True).is_disabled())
+    cek("paling sedikit dua kriteria", panel.get_by_role("button", name="Hapus Tanahnya luas", exact=True).is_disabled())
 
     # 7. Tambah kriteria tambahan: pertanyaan bertambah, jawaban lama dipakai lagi
     pakai("Dekat sekolah", True)
-    panel.locator("select").last.select_option(label="Tidak rawan banjir")
+    pakai("Tidak rawan banjir", True)
     cek("kriteria tambahan menambah pertanyaan", progres() == ("3", "6"), str(progres()))
 
     # 8. Batas tujuh
     for nama in ("Dekat pasar", "Dekat fasilitas kesehatan"):
         pakai(nama, True)
-    panel.locator("select").last.select_option(label="Dekat jalan raya utama")
-    cek("tujuh kriteria = 21 pertanyaan", progres()[1] == "21" and "batasnya" in panel.inner_text(), str(progres()))
-    panel.locator("select").last.select_option(label="Dekat SPBU")
-    baris_spbu = panel.locator("li", has=hal.locator("p", has_text=re.compile("^Dekat SPBU$")))
-    cek("kriteria kedelapan tidak bisa dipakai", baris_spbu.get_by_role("button", name="Dipakai", exact=True).is_disabled())
+    pakai("Dekat jalan raya utama", True)
+    cek("tujuh kriteria = 21 pertanyaan", progres()[1] == "21", str(progres()))
+    cek("kriteria kedelapan tidak bisa ditambah", panel.locator("select").last.is_disabled())
+
+    # Hal dasar bisa dihapus lalu diganti hal lain
+    pakai("Rumahnya luas", False)
+    pakai("Dekat SPBU", True)
+    cek("hal dasar bisa diganti hal tambahan", "Rumahnya luas" not in panel.locator("ul").first.inner_text()
+        and "Dekat SPBU" in panel.locator("ul").first.inner_text() and progres()[1] == "21", str(progres()))
 
     # 9. Rincian kembali ke /bandingkan, dan /cari tetap memakai urutan
     hal.locator("article").first.get_by_role("link").first.click()
