@@ -16,7 +16,10 @@ import type { PerumahanLengkap } from "./data";
 export type WaktuIbadah = Partial<Record<Agama, number>> | null;
 export type WaktuModa = { sekolah: number; pasar: number; faskes: number; ibadah: WaktuIbadah };
 
-/** Bagian yang boleh diubah admin. Lokasi dan waktu tempuh hanya berubah bersama-sama. */
+/**
+ * Bagian yang boleh diubah admin. Lokasi, waktu tempuh, dan nilai yang bergantung pada lokasi
+ * (banjir, jalan raya, fasilitas besar sekitar) hanya berubah bersama-sama.
+ */
 export type UbahanPerumahan = {
   nama?: string;
   developer?: string;
@@ -29,6 +32,10 @@ export type UbahanPerumahan = {
   longitude?: number;
   jarakPusatKm?: number;
   waktu?: Record<Moda, WaktuModa>;
+  indeksBanjir?: number | null;
+  jarakJalanUtamaM?: number | null;
+  jalanUtama?: string | null;
+  sekitar?: PerumahanLengkap["sekitar"];
 };
 
 /** Perumahan yang ditambahkan admin. Bentuknya sama dengan satu baris data penelitian. */
@@ -94,6 +101,11 @@ export function terapkanKeBaris(p: PerumahanLengkap, pr: Perubahan): PerumahanLe
     longitude: u.longitude ?? p.longitude,
     jarakPusatKm: u.jarakPusatKm ?? p.jarakPusatKm,
     waktu: u.waktu ?? p.waktu,
+    // null di sini berarti "dihitung ulang tapi tidak didapat", jadi tidak boleh jatuh ke nilai lama.
+    indeksBanjir: "indeksBanjir" in u ? u.indeksBanjir : p.indeksBanjir,
+    jarakJalanUtamaM: "jarakJalanUtamaM" in u ? u.jarakJalanUtamaM : p.jarakJalanUtamaM,
+    jalanUtama: "jalanUtama" in u ? u.jalanUtama : p.jalanUtama,
+    sekitar: u.sekitar ?? p.sekitar,
   };
 }
 

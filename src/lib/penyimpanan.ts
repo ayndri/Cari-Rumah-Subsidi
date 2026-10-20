@@ -7,6 +7,7 @@ import {
   type UbahanPerumahan,
   type WaktuModa,
 } from "./perubahan";
+import type { NilaiLokasi } from "./nilaiLokasi";
 import type { KunciKriteria, Moda } from "./tipe";
 import type { JawabanUji } from "./uji";
 
@@ -33,6 +34,9 @@ type BarisDb = {
   id: string; nama: string; developer: string; kecamatan: string; desa: string; harga: string;
   luas_bangunan: string; luas_lahan: string; lat: number; lon: number; jarak_pusat_km: string | null;
   sumber: "penelitian" | "admin"; dihapus: boolean; dibuat_pada: string; diubah_pada: string | null;
+  /** Nilai kriteria tambahan dari lokasi, diisi saat admin menambah atau memindah. */
+  nilai_lokasi: NilaiLokasi | null;
+  unit_ditawarkan: number | null; jumlah_tipe: number | null;
 };
 type BarisWaktu = { perumahan_id: string; moda: Moda; fasilitas: string; detik: number | null };
 
@@ -61,7 +65,7 @@ export async function bacaPerubahan(): Promise<Perubahan> {
   const [rows, waktu, bobot, riwayat] = await Promise.all([
     q`SELECT id, nama, developer, kecamatan, desa, harga, luas_bangunan, luas_lahan,
              ST_Y(lokasi::geometry) AS lat, ST_X(lokasi::geometry) AS lon, jarak_pusat_km,
-             sumber, dihapus, dibuat_pada, diubah_pada
+             sumber, dihapus, dibuat_pada, diubah_pada, nilai_lokasi, unit_ditawarkan, jumlah_tipe
       FROM perumahan ORDER BY dibuat_pada, id`,
     q`SELECT perumahan_id, moda, fasilitas, detik FROM waktu_tempuh`,
     q`SELECT kunci, bobot FROM bobot_tambahan`,
@@ -78,17 +82,25 @@ export async function bacaPerubahan(): Promise<Perubahan> {
   };
 
   for (const r of rows as BarisDb[]) {
+    const nl = r.nilai_lokasi;
+    const waktuKini = w.get(r.id)!;
+    if (nl) for (const m of MODA) waktuKini[m].ibadah = nl.ibadah;
+    const dariLokasi = nl
+      ? { indeksBanjir: nl.indeksBanjir, jarakJalanUtamaM: nl.jarakJalanUtamaM, jalanUtama: nl.jalanUtama, sekitar: nl.sekitar }
+      : {};
     const kini = {
       nama: r.nama, developer: r.developer, kecamatan: r.kecamatan, desa: r.desa,
       harga: Number(r.harga), luasBangunan: Number(r.luas_bangunan), luasLahan: Number(r.luas_lahan),
       latitude: Number(r.lat), longitude: Number(r.lon),
       jarakPusatKm: r.jarak_pusat_km === null ? null : Number(r.jarak_pusat_km),
-      waktu: w.get(r.id)!,
+      waktu: waktuKini,
     };
     if (r.sumber === "admin") {
       if (r.dihapus) continue;
       const tambahan: PerumahanTambahan = {
-        id: r.id, ...kini,
+        id: r.id, ...kini, ...dariLokasi,
+        unitDitawarkan: r.unit_ditawarkan,
+        jumlahTipe: r.jumlah_tipe,
         rasioLahan: Math.round((kini.luasLahan / kini.luasBangunan) * 100) / 100,
         ditambahPada: new Date(r.dibuat_pada).toISOString(),
       };
@@ -104,7 +116,7 @@ export async function bacaPerubahan(): Promise<Perubahan> {
     if (!sama(kini.latitude, a.latitude) || !sama(kini.longitude, a.longitude)) {
       Object.assign(u, {
         latitude: kini.latitude, longitude: kini.longitude,
-        jarakPusatKm: kini.jarakPusatKm ?? undefined, waktu: kini.waktu,
+        jarakPusatKm: kini.jarakPusatKm ?? undefined, waktu: kini.waktu, ...dariLokasi,
       });
     }
     if (Object.keys(u).length) hasil.perumahan[r.id] = u;
@@ -116,10 +128,13 @@ export async function bacaPerubahan(): Promise<Perubahan> {
 export type IsianPerumahan = {
   nama: string; developer: string; kecamatan: string; desa: string;
   harga: number; luasBangunan: number; luasLahan: number;
+  /** Data tipe subsidi; hanya diisi untuk perumahan tambahan (data penelitian dari SiKumbang). */
+  unitDitawarkan: number | null; jumlahTipe: number | null;
 };
 export type LokasiBaru = {
   latitude: number; longitude: number; jarakPusatKm: number;
   waktu: { motor: WaktuModa; mobil: WaktuModa };
+  nilai: NilaiLokasi;
 };
 
 function sisipWaktu(id: string, waktu: { motor: WaktuModa; mobil: WaktuModa }) {
@@ -154,11 +169,12 @@ export async function tambahPerumahan(id: string, isi: IsianPerumahan, lokasi: L
   const q = sql();
   await q.transaction([
     q`INSERT INTO perumahan (id, nama, developer, kecamatan, desa, harga, luas_bangunan, luas_lahan,
-                             lokasi, jarak_pusat_km, sumber, diubah_pada)
+                             lokasi, jarak_pusat_km, sumber, diubah_pada, nilai_lokasi, unit_ditawarkan, jumlah_tipe)
       VALUES (${id}, ${isi.nama}, ${isi.developer}, ${isi.kecamatan}, ${isi.desa}, ${isi.harga},
               ${isi.luasBangunan}, ${isi.luasLahan},
               ST_SetSRID(ST_MakePoint(${lokasi.longitude}, ${lokasi.latitude}), 4326)::geography,
-              ${lokasi.jarakPusatKm}, 'admin', now())`,
+              ${lokasi.jarakPusatKm}, 'admin', now(), ${JSON.stringify(lokasi.nilai)}::jsonb,
+              ${isi.unitDitawarkan}, ${isi.jumlahTipe})`,
     ...sisipWaktu(id, lokasi.waktu),
     catatQ("Menambah perumahan", isi.nama),
   ]);
@@ -169,12 +185,13 @@ export async function ubahPerumahan(id: string, isi: IsianPerumahan, lokasi: Lok
   const perintah = [
     q`UPDATE perumahan SET nama = ${isi.nama}, developer = ${isi.developer}, kecamatan = ${isi.kecamatan},
         desa = ${isi.desa}, harga = ${isi.harga}, luas_bangunan = ${isi.luasBangunan},
-        luas_lahan = ${isi.luasLahan}, diubah_pada = now() WHERE id = ${id}`,
+        luas_lahan = ${isi.luasLahan}, unit_ditawarkan = ${isi.unitDitawarkan}, jumlah_tipe = ${isi.jumlahTipe},
+        diubah_pada = now() WHERE id = ${id}`,
   ];
   if (lokasi) {
     perintah.push(q`
       UPDATE perumahan SET lokasi = ST_SetSRID(ST_MakePoint(${lokasi.longitude}, ${lokasi.latitude}), 4326)::geography,
-        jarak_pusat_km = ${lokasi.jarakPusatKm} WHERE id = ${id}`);
+        jarak_pusat_km = ${lokasi.jarakPusatKm}, nilai_lokasi = ${JSON.stringify(lokasi.nilai)}::jsonb WHERE id = ${id}`);
     perintah.push(...sisipWaktu(id, lokasi.waktu));
   }
   perintah.push(catatQ(aksi, isi.nama));
@@ -188,7 +205,8 @@ export async function kembalikanPerumahan(a: PerumahanLengkap) {
     q`UPDATE perumahan SET nama = ${a.nama}, developer = ${a.developer}, kecamatan = ${a.kecamatan},
         desa = ${a.desa}, harga = ${a.harga}, luas_bangunan = ${a.luasBangunan}, luas_lahan = ${a.luasLahan},
         lokasi = ST_SetSRID(ST_MakePoint(${a.longitude}, ${a.latitude}), 4326)::geography,
-        jarak_pusat_km = ${a.jarakPusatKm}, diubah_pada = now() WHERE id = ${a.id}`,
+        jarak_pusat_km = ${a.jarakPusatKm}, nilai_lokasi = NULL, unit_ditawarkan = NULL, jumlah_tipe = NULL,
+        diubah_pada = now() WHERE id = ${a.id}`,
     ...sisipWaktu(a.id, a.waktu),
     catatQ("Mengembalikan ke data penelitian", a.nama),
   ]);

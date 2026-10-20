@@ -1683,7 +1683,7 @@
   },
   "sekitar": {
    "angkutan": {
-    "m": 11364.0,
+    "m": 11365.0,
     "nama": "Terminal Bus Mojosari"
    },
    "kampus": {
@@ -1821,7 +1821,7 @@
   },
   "sekitar": {
    "angkutan": {
-    "m": 2937.0,
+    "m": 2936.0,
     "nama": "Terminal Lespadangan"
    },
    "kampus": {
@@ -2308,8 +2308,8 @@
     "nama": "Terminal Bus Mojosari"
    },
    "kampus": {
-    "m": 12767.0,
-    "nama": "Sekolah Polisi Negara Polda Jatim"
+    "m": 11524.0,
+    "nama": "Pusdik Sabhara"
    },
    "spbu": {
     "m": 1025.0,
@@ -2442,12 +2442,12 @@
   },
   "sekitar": {
    "angkutan": {
-    "m": 3656.0,
+    "m": 3655.0,
     "nama": "Terminal Bus Mojosari"
    },
    "kampus": {
-    "m": 13351.0,
-    "nama": "Sekolah Polisi Negara Polda Jatim"
+    "m": 10331.0,
+    "nama": "Pusdik Sabhara"
    },
    "spbu": {
     "m": 1764.0,
@@ -3477,7 +3477,7 @@
   },
   "sekitar": {
    "angkutan": {
-    "m": 2937.0,
+    "m": 2936.0,
     "nama": "Terminal Lespadangan"
    },
    "kampus": {
@@ -5210,7 +5210,7 @@
     "nama": "Mayjen Sungkono University"
    },
    "spbu": {
-    "m": 10607.0,
+    "m": 10608.0,
     "nama": "Pertamina"
    }
   },

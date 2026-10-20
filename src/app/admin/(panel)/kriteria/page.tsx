@@ -94,6 +94,11 @@ export default async function KelolaKriteria() {
           oleh admin, antara 0,01 dan 0,5, lalu dinormalisasi ulang bersama kriteria yang
           sedang menyala sehingga jumlahnya tetap 1.
         </p>
+        <p className="mt-2 rounded-[var(--radius-kecil)] bg-permukaan-2 px-3 py-2 text-xs leading-relaxed">
+          Bobot ini hanya dipakai di halaman uji penerimaan (<code>/uji</code>), yang memakai tiga
+          tingkat kepentingan. Di halaman pencarian biasa, bobot dihitung dari urutan kepentingan
+          yang dipilih pengguna (Rank Order Centroid), jadi angka di sini tidak berpengaruh di sana.
+        </p>
         <EditorBobotTambahan awal={katalog} />
       </section>
     </div>

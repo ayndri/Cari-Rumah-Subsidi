@@ -54,6 +54,15 @@ await sql`
     dibuat_pada    timestamptz NOT NULL DEFAULT now(),
     diubah_pada    timestamptz
   )`;
+// Ditambahkan 20 Oktober 2026 untuk perumahan dari panel admin; tabel lama mendapatkannya lewat ALTER.
+//   nilai_lokasi     banjir, jalan raya, fasilitas besar, waktu ibadah per agama (src/lib/nilaiLokasi.ts)
+//   unit_ditawarkan  unit subsidi yang ditawarkan, isian admin
+//   jumlah_tipe      jumlah tipe subsidi, isian admin
+await sql`
+  ALTER TABLE perumahan
+    ADD COLUMN IF NOT EXISTS nilai_lokasi    jsonb,
+    ADD COLUMN IF NOT EXISTS unit_ditawarkan integer CHECK (unit_ditawarkan >= 0),
+    ADD COLUMN IF NOT EXISTS jumlah_tipe     integer CHECK (jumlah_tipe >= 1)`;
 await sql`CREATE INDEX IF NOT EXISTS perumahan_lokasi_idx ON perumahan USING gist (lokasi)`;
 await sql`
   CREATE TABLE IF NOT EXISTS waktu_tempuh (

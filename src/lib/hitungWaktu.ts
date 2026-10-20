@@ -1,5 +1,7 @@
+import titikSekitar from "@/data/titik-sekitar.json";
 import { kandidatTerdekat } from "./penyimpanan";
-import type { WaktuModa } from "./perubahan";
+import type { WaktuIbadah, WaktuModa } from "./perubahan";
+import type { Agama } from "./tipe";
 
 /**
  * Waktu tempuh untuk perumahan yang ditambahkan atau dipindah lokasinya oleh admin.
@@ -13,8 +15,7 @@ import type { WaktuModa } from "./perubahan";
  *      (TWO_WHEELER) dan mobil (DRIVE), pola lalu lintas Senin 07.00 WIB.
  * Satu perumahan memakai 24 permintaan TomTom dan 6 permintaan Google, sekitar 10–20 detik.
  *
- * Sarana peribadatan (kriteria tambahan) tidak dihitung; nilainya kosong, sehingga
- * perumahan baru tidak ikut diperingkatkan selama kriteria itu dinyalakan.
+ * Waktu ke tempat ibadah per agama (kriteria tambahan) dihitung terpisah oleh waktuIbadah().
  */
 const JENIS = ["sekolah", "pasar", "faskes"] as const;
 type Jenis = (typeof JENIS)[number];
@@ -44,7 +45,9 @@ export function haversineM(a: [number, number], b: [number, number]): number {
   return 2 * r * Math.asin(Math.sqrt(h));
 }
 
-async function tomtomLengang(asal: [number, number], tujuan: [number, number], kunci: string): Promise<number> {
+type RingkasanTomTom = { noTrafficTravelTimeInSeconds?: number; historicTrafficTravelTimeInSeconds?: number; travelTimeInSeconds: number };
+
+async function tomtomRingkasan(asal: [number, number], tujuan: [number, number], kunci: string): Promise<RingkasanTomTom> {
   const koordinat = `${asal[0]},${asal[1]}:${tujuan[0]},${tujuan[1]}`;
   const url = new URL(`https://api.tomtom.com/routing/1/calculateRoute/${koordinat}/json`);
   url.search = new URLSearchParams({
@@ -63,6 +66,11 @@ async function tomtomLengang(asal: [number, number], tujuan: [number, number], k
   if (!res.ok) throw new GalatHitung(`TomTom menjawab ${res.status}.`);
   const s = (await res.json()).routes?.[0]?.summary;
   if (!s) throw new GalatHitung("TomTom tidak menemukan rute.");
+  return s;
+}
+
+async function tomtomLengang(asal: [number, number], tujuan: [number, number], kunci: string): Promise<number> {
+  const s = await tomtomRingkasan(asal, tujuan, kunci);
   return Number(s.noTrafficTravelTimeInSeconds ?? s.travelTimeInSeconds);
 }
 
@@ -136,4 +144,49 @@ export async function hitungWaktuTempuh(lat: number, lon: number): Promise<{
     },
     jarakPusatKm: Math.round(haversineM(asal, PUSAT_KAB) / 10) / 100,
   };
+}
+
+type TitikIbadah = [number, number, string];
+const IBADAH = titikSekitar.ibadah as unknown as Record<Agama, TitikIbadah[]>;
+const KANDIDAT_IBADAH = titikSekitar.kandidatIbadah as Record<Agama, number>;
+
+/**
+ * Waktu tempuh ke tempat ibadah terdekat per agama, cara enrich_ibadah_agama.py: beberapa
+ * titik terdekat garis lurus per agama (4 untuk Islam dan Kristen, 3 untuk lainnya), dirutekan
+ * TomTom sepeda motor Senin 07.00, lalu diambil yang tercepat menurut pola lalu lintas historis.
+ * Mobil memakai nilai yang sama. Sekitar 20 permintaan TomTom.
+ *
+ * Tidak menggagalkan penyimpanan: kalau TomTom gagal, hasilnya null dan perumahan itu hanya
+ * tidak ikut diperingkatkan selama kriteria tempat ibadah dipakai.
+ */
+export async function waktuIbadah(lat: number, lon: number): Promise<WaktuIbadah> {
+  const kunci = process.env.TOMTOM_API_KEY;
+  if (!kunci) return null;
+  const asal: [number, number] = [lat, lon];
+  const agama = Object.keys(KANDIDAT_IBADAH) as Agama[];
+  try {
+    const calon = agama.map((a) =>
+      [...IBADAH[a]]
+        .sort((x, y) => haversineM(asal, [x[0], x[1]]) - haversineM(asal, [y[0], y[1]]))
+        .slice(0, KANDIDAT_IBADAH[a]),
+    );
+    const tugas = calon.flatMap((daftar) =>
+      daftar.map((t) => async () => {
+        const s = await tomtomRingkasan(asal, [t[0], t[1]], kunci);
+        return Number(s.historicTrafficTravelTimeInSeconds ?? s.travelTimeInSeconds);
+      }),
+    );
+    const detik = await bertahap(tugas, 2);
+    const hasil: Partial<Record<Agama, number>> = {};
+    let i = 0;
+    agama.forEach((a, j) => {
+      const bagian = detik.slice(i, i + calon[j].length);
+      i += calon[j].length;
+      if (bagian.length) hasil[a] = Math.round(Math.min(...bagian));
+    });
+    return hasil;
+  } catch (e) {
+    console.error("waktu ibadah:", e);
+    return null;
+  }
 }

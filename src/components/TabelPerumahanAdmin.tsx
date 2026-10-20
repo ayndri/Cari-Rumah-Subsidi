@@ -131,6 +131,9 @@ export default function TabelPerumahanAdmin({ baris }: { baris: BarisAdmin[] }) 
       luasLahan: Number(nilai.luasLahan.replace(",", ".")),
       latitude: Number(nilai.latitude.replace(",", ".")),
       longitude: Number(nilai.longitude.replace(",", ".")),
+      // kosong dikirim apa adanya; server menyimpannya sebagai tidak diketahui
+      unitDitawarkan: nilai.unitDitawarkan.replace(/\./g, "").trim(),
+      jumlahTipe: nilai.jumlahTipe.trim(),
     };
     const ok =
       form?.mode === "edit" ? await kirim("PUT", { id: form.baris.id, ...isi }) : await kirim("POST", isi);

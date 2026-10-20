@@ -292,6 +292,8 @@ try:
         catat("U11-a", "Kelola data (Admin)", "Menambah perumahan dengan koordinat di luar kabupaten",
               "Ditolak dengan pesan", "Tampil pesan pada kolom lintang" if ok else "Tidak ditolak", ok)
         pg.fill("#f-latitude", "-7.48600, 112.43500")   # tempel gaya Google Maps
+        pg.fill("#f-unitDitawarkan", "120")
+        pg.fill("#f-jumlahTipe", "2")
         foto(pg, "u11-form-tambah.png")
         pg.click("dialog[open] button[type=submit]")
         status_tampil(pg, "ditambahkan", batas=120000)
@@ -303,6 +305,19 @@ try:
         foto(pub, "u11-rincian-tambahan.png", penuh=True)
         catat("U11-b", "Kelola data (Admin)", "Menambah perumahan baru",
               "Waktu tempuh dihitung, tampil di peta dan rincian", "%d penanda, rincian kode %d" % (len(pn), r.status), ok)
+        t = next((x for x in pg.request.get(BASE + "/api/perubahan").json()["tambahan"]
+                  if x["id"] == "perumahan-uji-coba"), {})
+        kosong = [k for k, v in {
+            "banjir": t.get("indeksBanjir"), "jalan raya": t.get("jarakJalanUtamaM"),
+            "stasiun/terminal": (t.get("sekitar") or {}).get("angkutan", {}).get("m"),
+            "kampus": (t.get("sekitar") or {}).get("kampus", {}).get("m"),
+            "SPBU": (t.get("sekitar") or {}).get("spbu", {}).get("m"),
+            "ibadah": ((t.get("waktu") or {}).get("motor", {}).get("ibadah") or {}).get("islam"),
+            "unit": t.get("unitDitawarkan"), "tipe": t.get("jumlahTipe"),
+        }.items() if not isinstance(v, (int, float))]
+        catat("U11-d", "Kelola data (Admin)", "Nilai kriteria tambahan perumahan baru",
+              "Banjir, jalan raya, fasilitas besar, tempat ibadah, unit dan tipe terisi",
+              "Semua terisi" if not kosong else "Kosong: " + ", ".join(kosong), not kosong)
         pg.goto(BASE + "/admin/perumahan")
         pg.fill("#cari", "Uji Coba")
         baris(pg, "Perumahan Uji Coba").locator("button:has-text('Hapus')").click()
