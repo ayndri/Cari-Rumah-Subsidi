@@ -7,6 +7,22 @@ import type { Kriteria } from "@/lib/tipe";
 const persen = new Intl.NumberFormat("id-ID", { style: "percent", maximumFractionDigits: 1 });
 const tiga = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 
+/**
+ * Satu baris skala per pasangan: 4 3 2 1 2 3 4. Angka 1 di tengah berarti sama penting, makin ke
+ * pinggir makin penting sisi itu. Empat tingkat ini sama dengan kuesioner: 1 sama, 2 sedikit lebih,
+ * 3 lebih, 4 jauh lebih penting, yaitu nilai Saaty 1, 3, 5, 7 (Tabel L1.2 naskah). Nilai bertanda:
+ * positif berarti kriteria kiri yang lebih penting.
+ */
+const SKALA = [
+  { angka: 4, arti: "jauh", nilai: 7 },
+  { angka: 3, arti: "lebih", nilai: 5 },
+  { angka: 2, arti: "sedikit", nilai: 3 },
+  { angka: 1, arti: "sama", nilai: 1 },
+  { angka: 2, arti: "sedikit", nilai: -3 },
+  { angka: 3, arti: "lebih", nilai: -5 },
+  { angka: 4, arti: "jauh", nilai: -7 },
+];
+
 /** Jawaban tersimpan untuk pasangan a, b, dari sudut pandang a (positif = a lebih penting). */
 function jawabanUntuk(jawaban: JawabanBanding, a: string, b: string): number | undefined {
   const v = jawaban[kunciPasangan(a, b)];
@@ -26,9 +42,8 @@ function kalimat(a: Kriteria, b: Kriteria, v: number | undefined) {
 /**
  * Langkah 2 dan 3 halaman "Bandingkan sendiri".
  *
- * Satu pasangan tampil sekali waktu. Pengguna memilih mana yang lebih penting (atau sama penting),
- * lalu seberapa lebih penting, dengan empat tingkat yang sama dengan kuesioner: sama 1, sedikit 3,
- * lebih 5, jauh lebih 7. Setelah menjawab, pertanyaan berikutnya yang belum dijawab langsung tampil.
+ * Satu pasangan tampil sekali waktu dan dijawab dengan sekali klik pada baris skala (lihat SKALA).
+ * Setelah menjawab, pertanyaan berikutnya yang belum dijawab langsung tampil.
  * Pasangan yang belum dijawab dianggap sama penting, jadi daftar rekomendasi tetap ada sejak awal.
  *
  * Bila CR di atas 0,1, pasangan yang paling bertentangan dengan jawaban lainnya ditunjukkan agar
@@ -54,19 +69,15 @@ export default function BandingPasangan({
   const belumPertama = pasangan.findIndex(([a, b]) => jawabanUntuk(jawaban, a, b) === undefined);
 
   const [pilihan, setPilihan] = useState<number | null>(null);
-  // Arah sementara: sudah memilih kiri atau kanan, tapi belum memilih seberapa.
-  const [arah, setArah] = useState<{ indeks: number; ke: "a" | "b" } | null>(null);
   const indeks = Math.min(pilihan ?? (belumPertama >= 0 ? belumPertama : 0), Math.max(0, pasangan.length - 1));
   const [ka, kb] = pasangan[indeks] ?? [];
   const a = ka ? cari(ka) : null;
   const b = kb ? cari(kb) : null;
   const v = a && b ? jawabanUntuk(jawaban, a.kunci, b.kunci) : undefined;
-  const arahSekarang = arah?.indeks === indeks ? arah.ke : v === undefined || v === 1 ? null : v > 0 ? "a" : "b";
 
   function simpan(nilai: number) {
     if (!a || !b) return;
     onJawab(a.kunci, b.kunci, nilai);
-    setArah(null);
     // Lanjut ke pasangan belum dijawab berikutnya; kalau di belakang sudah habis, yang di depan.
     const belum = (i: number) => i !== indeks && jawabanUntuk(jawaban, ...pasangan[i]) === undefined;
     const berikut = pasangan.findIndex((_, i) => i > indeks && belum(i));
@@ -103,68 +114,50 @@ export default function BandingPasangan({
         {a && b && (
           <div className="mt-4">
             <p className="text-sm text-teks-redup">
-              Pertanyaan {indeks + 1} dari {total}. Mana yang lebih penting buatmu?
+              Pertanyaan {indeks + 1} dari {total}. Mana yang lebih penting buatmu, dan seberapa? Angka 1 di tengah berarti
+              sama penting; makin ke pinggir, makin penting sisi itu.
             </p>
-            <div className="mt-2 grid gap-2 sm:grid-cols-[1fr_auto_1fr]">
-              {[
-                { ke: "a" as const, k: a },
-                { ke: "sama" as const, k: null },
-                { ke: "b" as const, k: b },
-              ].map((p) => {
-                const dipilih = p.ke === "sama" ? v === 1 && arahSekarang === null : arahSekarang === p.ke;
-                return (
-                  <button
-                    key={p.ke}
-                    type="button"
-                    aria-pressed={dipilih}
-                    onClick={() => (p.ke === "sama" ? simpan(1) : setArah({ indeks, ke: p.ke }))}
-                    className={[
-                      "inline-flex min-h-12 items-center justify-center rounded-[var(--radius-kecil)] border px-3 py-2 text-center text-sm transition",
-                      dipilih
-                        ? "border-pilih bg-pilih font-semibold text-di-atas-pilih"
-                        : "border-garis-kuat bg-permukaan hover:border-pilih",
-                    ].join(" ")}
-                  >
-                    {p.k ? p.k.nama : "Sama penting"}
-                  </button>
-                );
-              })}
-            </div>
-
-            {arahSekarang && (
-              <fieldset className="mt-3">
-                <legend className="text-sm text-teks-redup">
-                  Seberapa lebih penting <b className="font-semibold text-teks">{(arahSekarang === "a" ? a : b).nama.toLowerCase()}</b>?
-                </legend>
-                <div className="mt-1.5 grid grid-cols-3 gap-1 rounded-[var(--radius-kecil)] bg-permukaan-2 p-1">
-                  {INTENSITAS.map((x) => {
-                    const nilai = arahSekarang === "a" ? x.nilai : -x.nilai;
-                    const dipilih = v === nilai;
-                    return (
-                      <button
-                        key={x.nilai}
-                        type="button"
-                        aria-pressed={dipilih}
-                        onClick={() => simpan(nilai)}
-                        className={[
-                          "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-kecil)] px-1 text-[13px] leading-tight transition sm:min-h-9",
-                          dipilih ? "bg-pilih font-semibold text-di-atas-pilih" : "text-teks-redup hover:bg-garis hover:text-teks",
-                        ].join(" ")}
-                      >
-                        {x.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
-            )}
+            <fieldset className="mt-3">
+              <legend className="sr-only">
+                {a.nama} dibanding {b.nama}
+              </legend>
+              <div className="flex items-end justify-between gap-3 text-sm font-semibold">
+                <span className="max-w-[45%]">{a.nama}</span>
+                <span className="max-w-[45%] text-right">{b.nama}</span>
+              </div>
+              <div className="mt-1.5 grid grid-cols-7 gap-1 rounded-[var(--radius-kecil)] bg-permukaan-2 p-1">
+                {SKALA.map((x) => {
+                  const dipilih = v === x.nilai;
+                  const unggul = x.nilai === 1 ? null : x.nilai > 0 ? a : b;
+                  return (
+                    <button
+                      key={x.nilai}
+                      type="button"
+                      aria-pressed={dipilih}
+                      aria-label={unggul ? `${unggul.nama} ${x.arti} lebih penting` : "Sama penting"}
+                      onClick={() => simpan(x.nilai)}
+                      className={[
+                        "flex min-h-12 flex-col items-center justify-center rounded-[var(--radius-kecil)] px-0.5 leading-none transition",
+                        dipilih ? "bg-pilih text-di-atas-pilih" : "text-teks hover:bg-garis",
+                      ].join(" ")}
+                    >
+                      <span className="text-base font-semibold tabular-nums">{x.angka}</span>
+                      <span className={["mt-1 text-[10px] sm:text-[11px]", dipilih ? "" : "text-teks-redup"].join(" ")}>{x.arti}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="mt-1 flex justify-between text-[11px] text-teks-redup" aria-hidden>
+                <span>← {a.nama.toLowerCase()} lebih penting</span>
+                <span>{b.nama.toLowerCase()} lebih penting →</span>
+              </div>
+            </fieldset>
 
             <div className="mt-3 flex items-center justify-between gap-2 text-sm">
               <button
                 type="button"
                 disabled={indeks === 0}
                 onClick={() => {
-                  setArah(null);
                   setPilihan(indeks - 1);
                 }}
                 className="inline-flex min-h-11 items-center text-daun underline underline-offset-2 disabled:opacity-40 disabled:no-underline sm:min-h-9"
@@ -175,7 +168,6 @@ export default function BandingPasangan({
                 type="button"
                 disabled={indeks >= total - 1}
                 onClick={() => {
-                  setArah(null);
                   setPilihan(indeks + 1);
                 }}
                 className="inline-flex min-h-11 items-center text-daun underline underline-offset-2 disabled:opacity-40 disabled:no-underline sm:min-h-9"
@@ -200,7 +192,6 @@ export default function BandingPasangan({
                   <button
                     type="button"
                     onClick={() => {
-                      setArah(null);
                       setPilihan(i);
                     }}
                     className={[
@@ -221,7 +212,6 @@ export default function BandingPasangan({
             <button
               type="button"
               onClick={() => {
-                setArah(null);
                 setPilihan(0);
                 onUlang();
               }}
@@ -273,7 +263,6 @@ export default function BandingPasangan({
                       type="button"
                       onClick={() => {
                         const [x, y] = hasil.palingMenyimpang!;
-                        setArah(null);
                         setPilihan(pasangan.findIndex(([p, q]) => p === x && q === y));
                         document.getElementById("judul-banding")?.scrollIntoView({ behavior: "smooth", block: "start" });
                       }}

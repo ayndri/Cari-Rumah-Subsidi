@@ -57,15 +57,15 @@ with sync_playwright() as p:
         return re.search(r"(\d+) dari (\d+) dijawab", kartu.inner_text()).groups()
 
     def jawab(a, b_, nilai):
-        """Menjawab pertanyaan yang sedang tampil (pasangan a, b_). nilai: 1, atau +-3/5/7."""
+        """Menjawab pertanyaan yang sedang tampil (pasangan a, b_) lewat baris skala 4-3-2-1-2-3-4.
+        nilai: 1, atau +-3/5/7 (positif = a lebih penting)."""
         teks = kartu.inner_text()
         assert a in teks and b_ in teks, (a, b_, teks[:200])
         if nilai == 1:
             kartu.get_by_role("button", name="Sama penting", exact=True).click()
             return
-        kartu.get_by_role("button", name=a if nilai > 0 else b_, exact=True).click()
-        label = {3: "Sedikit lebih penting", 5: "Lebih penting", 7: "Jauh lebih penting"}[abs(nilai)]
-        kartu.get_by_role("button", name=label, exact=True).click()
+        arti = {3: "sedikit", 5: "lebih", 7: "jauh"}[abs(nilai)]
+        kartu.get_by_role("button", name=f"{a if nilai > 0 else b_} {arti} lebih penting", exact=True).click()
 
     def ringkasan_bobot():
         baris = hal.locator("p", has_text="Bobot dari perbandinganmu").inner_text()
