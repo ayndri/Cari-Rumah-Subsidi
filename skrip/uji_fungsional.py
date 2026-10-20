@@ -292,8 +292,7 @@ try:
         catat("U11-a", "Kelola data (Admin)", "Menambah perumahan dengan koordinat di luar kabupaten",
               "Ditolak dengan pesan", "Tampil pesan pada kolom lintang" if ok else "Tidak ditolak", ok)
         pg.fill("#f-latitude", "-7.48600, 112.43500")   # tempel gaya Google Maps
-        pg.fill("#f-unitDitawarkan", "120")
-        pg.fill("#f-jumlahTipe", "2")
+        pg.fill("#f-kodeSikumbang", "MJK1320152021T001")   # Graha Bhinneka Central, untuk uji saja
         foto(pg, "u11-form-tambah.png")
         pg.click("dialog[open] button[type=submit]")
         status_tampil(pg, "ditambahkan", batas=120000)
@@ -314,9 +313,10 @@ try:
             "SPBU": (t.get("sekitar") or {}).get("spbu", {}).get("m"),
             "ibadah": ((t.get("waktu") or {}).get("motor", {}).get("ibadah") or {}).get("islam"),
             "unit": t.get("unitDitawarkan"), "tipe": t.get("jumlahTipe"),
+            "foto SiKumbang": len(t.get("foto") or []) or None,
         }.items() if not isinstance(v, (int, float))]
         catat("U11-d", "Kelola data (Admin)", "Nilai kriteria tambahan perumahan baru",
-              "Banjir, jalan raya, fasilitas besar, tempat ibadah, unit dan tipe terisi",
+              "Banjir, jalan raya, fasilitas besar, tempat ibadah; unit, tipe, foto dari kode SiKumbang",
               "Semua terisi" if not kosong else "Kosong: " + ", ".join(kosong), not kosong)
         pg.goto(BASE + "/admin/perumahan")
         pg.fill("#cari", "Uji Coba")

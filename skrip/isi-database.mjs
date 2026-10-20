@@ -62,7 +62,8 @@ await sql`
   ALTER TABLE perumahan
     ADD COLUMN IF NOT EXISTS nilai_lokasi    jsonb,
     ADD COLUMN IF NOT EXISTS unit_ditawarkan integer CHECK (unit_ditawarkan >= 0),
-    ADD COLUMN IF NOT EXISTS jumlah_tipe     integer CHECK (jumlah_tipe >= 1)`;
+    ADD COLUMN IF NOT EXISTS jumlah_tipe     integer CHECK (jumlah_tipe >= 1),
+    ADD COLUMN IF NOT EXISTS data_sikumbang  jsonb`;
 await sql`CREATE INDEX IF NOT EXISTS perumahan_lokasi_idx ON perumahan USING gist (lokasi)`;
 await sql`
   CREATE TABLE IF NOT EXISTS waktu_tempuh (

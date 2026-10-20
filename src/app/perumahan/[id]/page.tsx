@@ -117,7 +117,7 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
     .filter(Boolean)
     .join(", ");
   const koordinat = `${p.latitude.toFixed(5)}, ${p.longitude.toFixed(5)}`;
-  const foto = fotoPerumahan(id);
+  const foto = p.foto?.length ? p.foto : fotoPerumahan(id);
 
   return (
     <div className="flex min-h-screen flex-col">

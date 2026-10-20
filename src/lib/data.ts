@@ -42,8 +42,10 @@ type BarisMentah = {
   spesifikasi?: Partial<Record<"atap" | "dinding" | "lantai" | "pondasi", string | null>>;
   /** Tipe subsidi yang ditawarkan, satu per tipe SiKumbang (19 Oktober 2026). */
   tipeSubsidi?: { nama: string | null; lb: number; lt: number; harga: number | null; kamarTidur: number | null }[];
-  /** Kode lokasi SiKumbang; tidak ada untuk perumahan tambahan admin. */
+  /** Kode lokasi SiKumbang. Perumahan tambahan admin punya kalau admin mengisinya. */
   kodeSikumbang?: string | null;
+  /** Foto tipe subsidi perumahan tambahan admin (langsung dari SiKumbang). Data penelitian: foto.json. */
+  foto?: Foto[];
   /** Jarak garis lurus (m) ke fasilitas besar terdekat menurut OpenStreetMap, beserta namanya. */
   sekitar?: Partial<Record<"angkutan" | "kampus" | "spbu", { m: number | null; nama: string | null }>>;
   /**

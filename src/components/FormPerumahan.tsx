@@ -14,8 +14,7 @@ export type NilaiForm = {
   luasLahan: string;
   latitude: string;
   longitude: string;
-  unitDitawarkan: string;
-  jumlahTipe: string;
+  kodeSikumbang: string;
 };
 
 const koma = (n: number) => String(n).replace(".", ",");
@@ -37,10 +36,8 @@ function periksa(v: NilaiForm): Partial<Record<keyof NilaiForm, string>> {
   if (!(la >= BATAS.latitude.min && la <= BATAS.latitude.maks)) e.latitude = "Sekitar −7,3 sampai −7,85.";
   const lo = desimal(v.longitude);
   if (!(lo >= BATAS.longitude.min && lo <= BATAS.longitude.maks)) e.longitude = "Sekitar 112,3 sampai 112,8.";
-  const u = v.unitDitawarkan.replace(/\./g, "").trim();
-  if (u && !(Number.isInteger(Number(u)) && Number(u) >= 0 && Number(u) <= 10000)) e.unitDitawarkan = "Bilangan bulat, atau kosongkan.";
-  const t = v.jumlahTipe.trim();
-  if (t && !(Number.isInteger(Number(t)) && Number(t) >= 1 && Number(t) <= 50)) e.jumlahTipe = "Bilangan bulat 1–50, atau kosongkan.";
+  const kode = v.kodeSikumbang.trim().toUpperCase();
+  if (kode && !/^[A-Z]{3}\d{10}T\d{3}$/.test(kode)) e.kodeSikumbang = "Contoh: MJK1320152021T001.";
   return e;
 }
 
@@ -78,10 +75,9 @@ export default function FormPerumahan({
     luasLahan: awal ? koma(awal.luasLahan) : "",
     latitude: awal ? koma(awal.latitude) : "",
     longitude: awal ? koma(awal.longitude) : "",
-    unitDitawarkan: awal?.unitDitawarkan != null ? String(awal.unitDitawarkan) : "",
-    jumlahTipe: awal?.jumlahTipe != null ? String(awal.jumlahTipe) : "",
+    kodeSikumbang: awal?.kodeSikumbang ?? "",
   });
-  // Unit dan tipe perumahan penelitian berasal dari SiKumbang, jadi hanya perumahan tambahan yang mengisinya.
+  // Data SiKumbang perumahan penelitian sudah ada, jadi hanya perumahan tambahan yang mengisi kodenya.
   const dataTambahan = !awal || awal.status === "tambahan";
   const [salah, setSalah] = useState<Partial<Record<keyof NilaiForm, string>>>({});
   const [sudahKirim, setSudahKirim] = useState(false);
@@ -194,11 +190,13 @@ export default function FormPerumahan({
           {isian("longitude", "Bujur", { inputMode: "decimal", placeholder: "112,46006" })}
           {dataTambahan && (
             <>
-              {isian("unitDitawarkan", "Unit subsidi ditawarkan (tidak wajib)", { inputMode: "numeric" })}
-              {isian("jumlahTipe", "Jumlah tipe subsidi (tidak wajib)", { inputMode: "numeric" })}
+              <div className="sm:col-span-2">
+                {isian("kodeSikumbang", "Kode SiKumbang (tidak wajib)", { placeholder: "MJK1320152021T001", maxLength: 17 })}
+              </div>
               <p className="text-xs leading-relaxed text-teks-redup sm:col-span-2">
-                Lihat di halaman perumahan pada SiKumbang Tapera. Kalau dikosongkan, perumahan ini tidak
-                ikut diperingkatkan saat pengguna memilih kriteria unit atau tipe subsidi.
+                Salin dari akhir alamat halaman perumahannya di sikumbang.tapera.go.id/lokasi-perumahan/…
+                Tipe subsidi, jumlah unit, foto tipe, dan siteplan lalu diambil otomatis. Kalau dikosongkan,
+                perumahan ini tidak ikut diperingkatkan saat pengguna memilih kriteria unit atau tipe subsidi.
               </p>
             </>
           )}

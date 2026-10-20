@@ -23,6 +23,7 @@ export type BarisAdmin = {
   /** Isian admin untuk perumahan tambahan; data penelitian memakai data SiKumbang. */
   unitDitawarkan: number | null;
   jumlahTipe: number | null;
+  kodeSikumbang: string | null;
   /** Peringkat saat ini dengan bobot bawaan, moda sepeda motor. null bila dihapus. */
   peringkat: number | null;
   status: StatusBaris;
@@ -58,6 +59,7 @@ export function barisAdmin(pr: Perubahan): BarisAdmin[] {
     faskes: b.waktu.motor.faskes,
     unitDitawarkan: b.unitDitawarkan ?? null,
     jumlahTipe: b.jumlahTipe ?? null,
+    kodeSikumbang: b.kodeSikumbang ?? null,
     peringkat: rk.get(b.id) ?? null,
     status: mati.has(b.id) ? "dihapus" : tambahan.has(b.id) ? "tambahan" : pr.perumahan[b.id] ? "diubah" : "asli",
   }));

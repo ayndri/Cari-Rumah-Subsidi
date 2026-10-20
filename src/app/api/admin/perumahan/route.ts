@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { semuaBaris } from "@/lib/data";
 import { GalatHitung, hitungWaktuTempuh, waktuIbadah } from "@/lib/hitungWaktu";
 import { indeksBanjir, nilaiSekitar, type NilaiLokasi } from "@/lib/nilaiLokasi";
+import { ambilDataSikumbang, GalatSikumbang, POLA_KODE } from "@/lib/sikumbang";
 import {
   cariPerumahan,
   hapusPerumahan,
@@ -20,11 +21,12 @@ import { adaSesiAdmin } from "@/lib/sesi";
  * `waktu_tempuh` pada Neon (PostgreSQL + PostGIS).
  *
  *   POST   { nama, developer, kecamatan, desa, harga, luasBangunan, luasLahan, latitude, longitude,
- *            unitDitawarkan?, jumlahTipe? }
+ *            kodeSikumbang? }
  *          menambah perumahan; waktu tempuh dan nilai kriteria tambahan dari lokasi (banjir,
  *          jalan raya, fasilitas besar, tempat ibadah) dihitung saat itu juga
  *   PUT    { id, ...isian yang sama }   mengubah; bila lokasi berubah, semuanya dihitung ulang.
- *          unitDitawarkan dan jumlahTipe hanya disimpan untuk perumahan tambahan.
+ *          kodeSikumbang hanya untuk perumahan tambahan: tipe subsidi, jumlah unit, foto tipe, dan
+ *          siteplan diambil dari SiKumbang dengan kode itu.
  *   PUT    { id, kembalikan: true }     kembali ke nilai data penelitian
  *   DELETE { id }                       menghapus (data penelitian dapat dipulihkan)
  *   PATCH  { id }                       memulihkan perumahan data penelitian yang dihapus
@@ -33,7 +35,9 @@ export const maxDuration = 60;
 
 const ASLI = new Map(semuaBaris().map((p) => [p.id, p]));
 
-type Isian = IsianPerumahan & { latitude: number; longitude: number };
+type Isian = Omit<IsianPerumahan, "dataSikumbang" | "unitDitawarkan" | "jumlahTipe"> & {
+  latitude: number; longitude: number; kodeSikumbang: string | null;
+};
 
 function tolak(pesan: string, status = 400) {
   return NextResponse.json({ pesan }, { status });
@@ -52,14 +56,12 @@ function periksa(isi: Record<string, unknown>): string | Isian {
   const t = (k: string) => (typeof isi[k] === "string" ? (isi[k] as string).trim() : "");
   const n = (k: string) => (typeof isi[k] === "number" ? (isi[k] as number) : Number(isi[k]));
   const dalam = (v: number, b: { min: number; maks: number }) => Number.isFinite(v) && v >= b.min && v <= b.maks;
-  // isian tidak wajib: kosong berarti tidak diketahui
-  const bulat = (k: string) => (isi[k] === undefined || isi[k] === null || isi[k] === "" ? null : n(k));
 
   const hasil: Isian = {
     nama: t("nama"), developer: t("developer") || "Tidak tercatat", kecamatan: t("kecamatan"), desa: t("desa"),
     harga: Math.round(n("harga")), luasBangunan: n("luasBangunan"), luasLahan: n("luasLahan"),
     latitude: n("latitude"), longitude: n("longitude"),
-    unitDitawarkan: bulat("unitDitawarkan"), jumlahTipe: bulat("jumlahTipe"),
+    kodeSikumbang: t("kodeSikumbang").toUpperCase() || null,
   };
   if (hasil.nama.length < 3 || hasil.nama.length > 80) return "Nama perumahan harus 3–80 karakter.";
   if (hasil.developer.length > 80) return "Nama pengembang paling banyak 80 karakter.";
@@ -68,16 +70,30 @@ function periksa(isi: Record<string, unknown>): string | Isian {
   if (!dalam(hasil.harga, BATAS.harga)) return "Harga harus lebih dari nol.";
   if (!dalam(hasil.luasBangunan, BATAS.luasBangunan)) return "Luas bangunan harus 1–500 m².";
   if (!dalam(hasil.luasLahan, BATAS.luasLahan)) return "Luas lahan harus 1–2.000 m².";
-  if (hasil.unitDitawarkan !== null && !(Number.isInteger(hasil.unitDitawarkan) && hasil.unitDitawarkan >= 0 && hasil.unitDitawarkan <= 10000)) {
-    return "Unit subsidi ditawarkan harus bilangan bulat 0–10.000, atau dikosongkan.";
-  }
-  if (hasil.jumlahTipe !== null && !(Number.isInteger(hasil.jumlahTipe) && hasil.jumlahTipe >= 1 && hasil.jumlahTipe <= 50)) {
-    return "Jumlah tipe subsidi harus bilangan bulat 1–50, atau dikosongkan.";
+  if (hasil.kodeSikumbang && !POLA_KODE.test(hasil.kodeSikumbang)) {
+    return "Kode SiKumbang berbentuk seperti MJK1320152021T001 (bagian akhir alamat halaman perumahannya).";
   }
   if (!dalam(hasil.latitude, BATAS.latitude) || !dalam(hasil.longitude, BATAS.longitude)) {
     return "Koordinat berada di luar Kabupaten Mojokerto. Periksa lintang (sekitar −7,5) dan bujur (sekitar 112,5).";
   }
   return hasil;
+}
+
+/** Melengkapi isian dengan data SiKumbang (bila kodenya ada). Mengembalikan pesan galat atau isian. */
+async function denganSikumbang(isi: Isian): Promise<string | IsianPerumahan> {
+  const { kodeSikumbang, ...dasar } = isi;
+  if (!kodeSikumbang) return { ...dasar, unitDitawarkan: null, jumlahTipe: null, dataSikumbang: null };
+  try {
+    const d = await ambilDataSikumbang(kodeSikumbang);
+    return {
+      ...dasar,
+      unitDitawarkan: d.unitDitawarkan,
+      jumlahTipe: d.tipeSubsidi.length || null,
+      dataSikumbang: d,
+    };
+  } catch (e) {
+    return e instanceof GalatSikumbang ? e.message : "Data SiKumbang gagal diambil.";
+  }
 }
 
 function slug(teks: string) {
@@ -118,7 +134,8 @@ export async function POST(request: Request) {
   const hasil = periksa(isi);
   if (typeof hasil === "string") return tolak(hasil);
 
-  const h = await hitung(hasil.latitude, hasil.longitude);
+  const [h, lengkap] = await Promise.all([hitung(hasil.latitude, hasil.longitude), denganSikumbang(hasil)]);
+  if (typeof lengkap === "string") return tolak(lengkap);
   if (typeof h === "string") return tolak(h, 502);
 
   const terpakai = await idTerpakai();
@@ -126,7 +143,7 @@ export async function POST(request: Request) {
   let id = dasar;
   for (let i = 2; terpakai.has(id); i++) id = `${dasar}-${i}`;
 
-  await tambahPerumahan(id, hasil, { latitude: hasil.latitude, longitude: hasil.longitude, ...h });
+  await tambahPerumahan(id, lengkap, { latitude: hasil.latitude, longitude: hasil.longitude, ...h });
   return NextResponse.json({
     pesan: "Perumahan ditambahkan; waktu tempuh dan nilai kriteria tambahannya sudah dihitung." + catatanKosong(h.nilai),
     id,
@@ -149,8 +166,10 @@ export async function PUT(request: Request) {
 
   const hasil = periksa(isi);
   if (typeof hasil === "string") return tolak(hasil);
-  // Unit dan tipe perumahan penelitian berasal dari SiKumbang dan tidak diubah lewat formulir.
-  if (info.sumber === "penelitian") Object.assign(hasil, { unitDitawarkan: null, jumlahTipe: null });
+  // Data SiKumbang perumahan penelitian sudah ada di dataset dan tidak diubah lewat formulir.
+  if (info.sumber === "penelitian") hasil.kodeSikumbang = null;
+  const lengkap = await denganSikumbang(hasil);
+  if (typeof lengkap === "string") return tolak(lengkap);
 
   const pindah = Math.abs(hasil.latitude - info.lat) > 1e-6 || Math.abs(hasil.longitude - info.lon) > 1e-6;
   let lokasi = null;
@@ -159,7 +178,7 @@ export async function PUT(request: Request) {
     if (typeof h === "string") return tolak(h, 502);
     lokasi = { latitude: hasil.latitude, longitude: hasil.longitude, ...h };
   }
-  await ubahPerumahan(id, hasil, lokasi, pindah ? "Mengubah data dan lokasi" : "Mengubah data");
+  await ubahPerumahan(id, lengkap, lokasi, pindah ? "Mengubah data dan lokasi" : "Mengubah data");
   return NextResponse.json({
     pesan: lokasi
       ? "Tersimpan. Lokasi berubah, waktu tempuh dan nilai kriteria tambahan sudah dihitung ulang." + catatanKosong(lokasi.nilai)

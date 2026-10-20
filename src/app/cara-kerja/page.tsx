@@ -48,9 +48,10 @@ const SUMBER = [
     catatan: "Jarak garis lurus ke yang terdekat, bukan waktu tempuh",
   },
   {
-    apa: "Unit dan tipe subsidi, harga, foto",
+    apa: "Tipe dan unit subsidi, harga, foto tipe, siteplan",
     dari: "SiKumbang Tapera",
-    catatan: "Diambil 19 Oktober 2026; tipe dan unit komersil tidak dihitung",
+    catatan:
+      "Tipe, unit, dan foto diambil 19 Oktober 2026, hanya yang subsidi; siteplan dimuat langsung dari SiKumbang saat rincian dibuka",
   },
   {
     apa: "Lokasi yang kamu cari dan waktu tempuh ke sana",
