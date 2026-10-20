@@ -90,9 +90,9 @@ export default async function KelolaKriteria() {
       <section className="rounded-[var(--radius-kartu)] border border-garis bg-permukaan p-4">
         <h2 className="text-sm font-semibold">Kriteria tambahan</h2>
         <p className="mt-0.5 text-xs leading-relaxed text-teks-redup">
-          Kriteria yang bisa dinyalakan pengguna di halaman pencarian. Bobotnya penilaian ahli
+          Kriteria yang bisa dipilih pengguna di halaman pencarian. Bobotnya penilaian ahli
           oleh admin, antara 0,01 dan 0,5, lalu dinormalisasi ulang bersama kriteria yang
-          sedang menyala sehingga jumlahnya tetap 1.
+          sedang dipakai sehingga jumlahnya tetap 1.
         </p>
         <p className="mt-2 rounded-[var(--radius-kecil)] bg-permukaan-2 px-3 py-2 text-xs leading-relaxed">
           Bobot ini hanya dipakai di halaman uji penerimaan (<code>/uji</code>), yang memakai tiga

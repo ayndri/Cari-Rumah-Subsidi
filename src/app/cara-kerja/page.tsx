@@ -15,8 +15,9 @@ import fotoRoster from "@/assets/image/Menambahkan-Dinding-Roster-pada-Bagian-De
  * sebenarnya dihitung. Keduanya perlu dijelaskan dengan jujur, termasuk
  * batasannya, tanpa menjejalkan istilah ke halaman pembuka.
  *
- * Foto di sini rumah subsidi sungguhan, bukan foto perumahan tertentu, dan
- * tidak dipasangkan dengan nama perumahan mana pun.
+ * Foto di bagian atas rumah subsidi sungguhan, bukan foto perumahan tertentu, dan
+ * tidak dipasangkan dengan nama perumahan mana pun. Foto tiap perumahan ada di halaman
+ * rinciannya, diambil dari SiKumbang.
  */
 
 const SUMBER = [
@@ -35,6 +36,26 @@ const SUMBER = [
     apa: "Penelusuran fasilitas terdekat",
     dari: "TomTom Routing",
     catatan: "Delapan kandidat terdekat per jenis fasilitas, dipilih yang tercepat",
+  },
+  {
+    apa: "Bahaya banjir",
+    dari: "InaRISK BNPB",
+    catatan: "Indeks Bahaya Banjir di titik perumahan; di luar zona bahaya dihitung 0",
+  },
+  {
+    apa: "Jalan raya utama, stasiun/terminal, kampus, SPBU",
+    dari: "OpenStreetMap",
+    catatan: "Jarak garis lurus ke yang terdekat, bukan waktu tempuh",
+  },
+  {
+    apa: "Unit dan tipe subsidi, harga, foto",
+    dari: "SiKumbang Tapera",
+    catatan: "Diambil 19 Oktober 2026; tipe dan unit komersil tidak dihitung",
+  },
+  {
+    apa: "Lokasi yang kamu cari dan waktu tempuh ke sana",
+    dari: "TomTom Search dan Matrix Routing",
+    catatan: "Tempat kerja, sekolah tertentu, dan tempat lain di halaman rincian",
   },
 ];
 
@@ -125,9 +146,10 @@ export default function CaraKerja() {
 
             <Muncul arah="kanan" jeda={110}>
               <div className="h-full rounded-[var(--radius-kartu)] border border-garis bg-permukaan p-5">
-                <h3 className="font-medium">Kriteria tambahan yang bisa kamu nyalakan</h3>
+                <h3 className="font-medium">Kriteria tambahan yang bisa kamu pilih</h3>
                 <p className="mt-1 text-sm leading-relaxed text-teks-redup">
-                  Tidak menyala sejak awal. Nyalakan kalau memang penting buat keluargamu.
+                  Tidak dipakai sejak awal. Pilih dari daftar &ldquo;Tambah kriteria lain&rdquo;
+                  kalau memang penting buat keluargamu.
                 </p>
                 <ul className="mt-4 divide-y divide-garis border-y border-garis">
                   {tambahan.map((k) => (
@@ -146,7 +168,7 @@ export default function CaraKerja() {
                   ))}
                 </ul>
                 <p className="mt-4 text-sm leading-relaxed text-teks-redup">
-                  Kriteria yang menyala dibatasi paling banyak tujuh. Lebih dari itu, yang
+                  Kriteria yang dipakai dibatasi paling banyak tujuh. Lebih dari itu, yang
                   ada di urutan bawah hampir tidak mengubah hasil, jadi menambahnya tidak
                   banyak menolong.
                 </p>
@@ -173,8 +195,8 @@ export default function CaraKerja() {
                   isi: "Calon pembeli dan orang yang bekerja di bidang perumahan subsidi mengisi kuesioner perbandingan. Jawaban mereka diolah jadi bobot bawaan dengan metode AHP, dan penilaian yang tidak konsisten dibuang.",
                 },
                 {
-                  judul: "Kamu boleh menggeser bobotnya",
-                  isi: "Begitu kamu menandai sesuatu sebagai paling penting, bobotnya dihitung ulang dari pilihanmu. Hal yang kamu tandai sama pentingnya akan mendapat bobot yang sama persis.",
+                  judul: "Kamu boleh menentukan urutannya",
+                  isi: "Begitu kamu memilih kriteria dan mengurutkannya 1, 2, 3, bobotnya dihitung dari urutan itu: nomor 1 mendapat bobot terbesar, lalu makin kecil ke bawah. Yang paling penting selalu di depan yang penting. Selama belum ada yang kamu pilih, atau semuanya tidak penting, dipakai bobot bawaan dari kuesioner.",
                 },
                 {
                   judul: "Perumahan diurutkan dengan TOPSIS",
@@ -274,9 +296,12 @@ export default function CaraKerja() {
                     tidak mencantumkan denominasi dianggap gereja Kristen.
                   </li>
                   <li>
-                    Foto di situs ini rumah subsidi sungguhan, tapi bukan foto perumahan
-                    tertentu di Kabupaten Mojokerto. Karena itu tidak ada foto yang
-                    dipasangkan dengan nama perumahan mana pun.
+                    Foto perumahan diambil dari SiKumbang, jadi kelengkapannya tergantung yang
+                    diunggah pengembang. Perumahan tanpa foto ditampilkan dengan peta.
+                  </li>
+                  <li>
+                    Jalan raya, stasiun, kampus, dan SPBU diukur dengan jarak garis lurus,
+                    bukan waktu tempuh lewat jalan seperti kelima kriteria dasar.
                   </li>
                   <li>
                     Waktu ke tempat kerja untuk sepeda motor memakai rute mobil TomTom,

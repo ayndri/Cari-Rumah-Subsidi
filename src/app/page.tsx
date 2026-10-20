@@ -254,8 +254,8 @@ export default async function Beranda() {
               </h2>
               <p className="mt-3 max-w-2xl leading-relaxed text-teks-redup">
                 Kelimanya dipakai sejak awal karena berlaku untuk hampir semua rumah
-                tangga. Tapi kebutuhan orang berbeda, jadi kamu boleh mematikan yang tidak
-                penting buatmu dan menyalakan yang lain.
+                tangga. Tapi kebutuhan orang berbeda, jadi kamu boleh menandai yang tidak
+                penting buatmu, mengurutkan sisanya, dan menambah yang lain.
               </p>
             </Muncul>
 
@@ -285,7 +285,7 @@ export default async function Beranda() {
                 <div className="h-full rounded-[var(--radius-kartu)] border border-garis bg-latar p-5">
                   <h3 className="font-medium">Bisa kamu tambah sendiri</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-teks-redup">
-                    Tidak menyala sejak awal. Nyalakan kalau memang penting buat
+                    Tidak dipakai sejak awal. Pilih dari daftar kalau memang penting buat
                     keluargamu.
                   </p>
                   <ul className="mt-4 flex flex-col gap-2">

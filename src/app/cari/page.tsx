@@ -424,7 +424,7 @@ export default function CariRumah() {
         ? "Dihitung dengan rute mobil TomTom, karena layanan hitung massalnya tidak punya profil sepeda motor."
         : "Dihitung dengan rute mobil TomTom.") +
       (jumlahTakTerutekan > 0
-        ? ` ${jumlahTakTerutekan} perumahan tidak bisa dirutekan ke sana dan tidak ikut diurutkan selama kriteria ini menyala.`
+        ? ` ${jumlahTakTerutekan} perumahan tidak bisa dirutekan ke sana dan tidak ikut diurutkan selama kriteria ini dipakai.`
         : "");
 
   return (
