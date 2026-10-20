@@ -40,8 +40,10 @@ type BarisMentah = {
   kamarTidur?: number | null;
   kamarMandi?: number | null;
   spesifikasi?: Partial<Record<"atap" | "dinding" | "lantai" | "pondasi", string | null>>;
-  /** Tipe subsidi yang ditawarkan, satu per ukuran (luas bangunan/luas tanah), SiKumbang 19 Oktober 2026. */
-  tipeSubsidi?: { lb: number; lt: number; harga: number | null; kamarTidur: number | null }[];
+  /** Tipe subsidi yang ditawarkan, satu per tipe SiKumbang (19 Oktober 2026). */
+  tipeSubsidi?: { nama: string | null; lb: number; lt: number; harga: number | null; kamarTidur: number | null }[];
+  /** Kode lokasi SiKumbang; tidak ada untuk perumahan tambahan admin. */
+  kodeSikumbang?: string | null;
   /** Jarak garis lurus (m) ke fasilitas besar terdekat menurut OpenStreetMap, beserta namanya. */
   sekitar?: Partial<Record<"angkutan" | "kampus" | "spbu", { m: number | null; nama: string | null }>>;
   /**
@@ -347,10 +349,10 @@ export function ibadahTujuan(
 }
 
 /**
- * Foto perumahan dari SiKumbang Tapera, diunduh `skrip/ambil-foto.py`: foto kawasan dari
- * pengembang, lalu tampak depan dan denah tipe rumah subsidinya.
+ * Foto perumahan dari SiKumbang Tapera, diunduh `skrip/ambil-foto.py`: tampak depan dan denah
+ * semua tipe rumah subsidinya. Foto kawasan tidak dipakai karena sering memotret rumah komersil.
  */
-export type Foto = { src: string; jenis: "kawasan" | "tampak" | "denah" };
+export type Foto = { src: string; jenis: "kawasan" | "tampak" | "denah"; /** Nama dan ukuran tipe subsidinya. */ tipe?: string };
 const FOTO = fotoMentah as Record<string, Foto[]>;
 
 export function fotoPerumahan(id: string): Foto[] {
@@ -371,12 +373,14 @@ export function posisiDiAntaraSemua(
   ambil: (p: PerumahanLengkap) => number | null,
   benefit: boolean,
   daftar: PerumahanLengkap[] = BARIS,
-): { urutan: number; dari: number; rata: number; terbaik: number } {
+): { urutan: number; dari: number; lebihBuruk: number; rata: number; terbaik: number } {
   const semua = daftar.map(ambil).filter((v): v is number => typeof v === "number");
   const lebihBaik = semua.filter((v) => (benefit ? v > nilai : v < nilai)).length;
   return {
     urutan: lebihBaik + 1,
     dari: semua.length,
+    // Yang nilainya sama tidak dihitung lebih buruk, supaya "lebih baik dari N perumahan" tetap benar.
+    lebihBuruk: semua.filter((v) => (benefit ? v < nilai : v > nilai)).length,
     rata: semua.reduce((a, b) => a + b, 0) / semua.length,
     terbaik: benefit ? Math.max(...semua) : Math.min(...semua),
   };

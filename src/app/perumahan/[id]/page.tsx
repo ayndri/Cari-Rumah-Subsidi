@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import { jutaDibaca } from "@/lib/alasan";
 import TautanKembali from "@/components/TautanKembali";
+import Siteplan from "@/components/Siteplan";
 import {
   AGAMA,
   detailPerumahan,
@@ -44,6 +45,16 @@ const rupiah = new Intl.NumberFormat("id-ID", {
 });
 const angka = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 1 });
 
+/** Nilai dalam bahasa sehari-hari; indeks banjir InaRISK (0 sampai 1) diberi tingkat. */
+function nilaiDibaca(label: string, n: number, satuan: string): string {
+  if (label === "Bahaya banjir") {
+    if (n === 0) return "di luar zona bahaya";
+    const tingkat = n < 0.34 ? "rendah" : n < 0.67 ? "sedang" : "tinggi";
+    return `${tingkat} (indeks ${angka.format(n)} dari skala 0–1)`;
+  }
+  return `${angka.format(n)} ${satuan}`.trim();
+}
+
 /** Kolom yang dibandingkan terhadap seluruh perumahan lain pada bagian kelebihan. */
 const PEMBANDING: {
   label: string;
@@ -58,7 +69,7 @@ const PEMBANDING: {
   { label: "Waktu ke fasilitas kesehatan", satuan: "menit", benefit: false, ambil: (p) => p.waktu.motor.faskes / 60 },
   { label: "Jarak ke pusat kabupaten", satuan: "km", benefit: false, ambil: (p) => p.jarakPusatKm },
   { label: "Jarak ke jalan raya utama", satuan: "m", benefit: false, ambil: (p) => p.jarakJalanUtamaM ?? null },
-  { label: "Indeks bahaya banjir", satuan: "", benefit: false, ambil: (p) => p.indeksBanjir ?? null },
+  { label: "Bahaya banjir", satuan: "", benefit: false, ambil: (p) => p.indeksBanjir ?? null },
 ];
 
 const SEKITAR = [
@@ -96,8 +107,10 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
   }).filter((x): x is NonNullable<typeof x> => x !== null);
 
   // Sepertiga teratas dianggap menonjol, sepertiga terbawah dianggap perlu dipertimbangkan.
-  const unggul = banding.filter((b) => b.posisi.urutan <= b.posisi.dari / 3);
-  const lemah = banding.filter((b) => b.posisi.urutan > (b.posisi.dari * 2) / 3);
+  // Nilai yang sama dengan kebanyakan perumahan (misalnya rumah 30 m²) tidak disebut menonjol
+  // maupun kurang, walaupun urutannya di sepertiga atas atau bawah.
+  const unggul = banding.filter((b) => b.posisi.urutan <= b.posisi.dari / 3 && b.posisi.lebihBuruk > 0);
+  const lemah = banding.filter((b) => b.posisi.urutan > (b.posisi.dari * 2) / 3 && b.posisi.urutan > 1);
 
   const hargaPerM2 = p.luasBangunan > 0 ? p.harga / p.luasBangunan : 0;
   const alamat = [p.desa && `Desa ${p.desa}`, `Kecamatan ${p.kecamatan}`, "Kabupaten Mojokerto"]
@@ -185,13 +198,14 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
                 </span>
               </h2>
               <ul className="mt-2 flex flex-wrap gap-2">
-                {p.tipeSubsidi.map((t) => (
+                {p.tipeSubsidi.map((t, i) => (
                   <li
-                    key={`${t.lb}/${t.lt}`}
+                    key={i}
                     className="rounded-[var(--radius-kecil)] border border-garis bg-permukaan-2 px-3 py-2 text-sm"
                   >
+                    {t.nama && <span className="font-semibold">{t.nama} · </span>}
                     <span className="font-semibold tabular-nums">
-                      {t.lb}/{t.lt}
+                      {angka.format(t.lb)}/{angka.format(t.lt)}
                     </span>
                     <span className="text-teks-redup">
                       {t.harga ? ` · ${jutaDibaca(t.harga)}` : ""}
@@ -210,6 +224,8 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
 
           {foto.length > 0 && <GaleriFoto foto={foto} nama={p.nama} />}
         </div>
+
+        {p.kodeSikumbang && <Siteplan kode={p.kodeSikumbang} nama={p.nama} />}
 
         <div className="mt-4 grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
           <div className="flex flex-col gap-4">
@@ -231,12 +247,9 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
                       >
                         <span className="font-medium">{b.label}</span>
                         <span className="text-sm text-teks-redup">
-                          <span className="font-semibold tabular-nums text-teks">
-                            {angka.format(b.nilai)} {b.satuan}
-                          </span>{" "}
-                          · peringkat {b.posisi.urutan} dari {b.posisi.dari} · rata-rata{" "}
-                          {angka.format(b.posisi.rata)} {b.satuan}
-                          {b.label === "Indeks bahaya banjir" && b.nilai === 0 && " · di luar zona bahaya"}
+                          <span className="font-semibold tabular-nums text-teks">{nilaiDibaca(b.label, b.nilai, b.satuan)}</span>
+                          {" · "}lebih baik dari {b.posisi.lebihBuruk} perumahan lain
+                          {b.label !== "Bahaya banjir" && <> (rata-rata {nilaiDibaca(b.label, b.posisi.rata, b.satuan)})</>}
                         </span>
                       </li>
                     ))}
@@ -257,11 +270,10 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
                       >
                         <span className="font-medium">{b.label}</span>
                         <span className="text-sm text-teks-redup">
-                          <span className="font-semibold tabular-nums text-teks">
-                            {angka.format(b.nilai)} {b.satuan}
-                          </span>{" "}
-                          · peringkat {b.posisi.urutan} dari {b.posisi.dari} · terbaik{" "}
-                          {angka.format(b.posisi.terbaik)} {b.satuan}
+                          <span className="font-semibold tabular-nums text-teks">{nilaiDibaca(b.label, b.nilai, b.satuan)}</span>
+                          {" · "}
+                          {b.posisi.urutan - 1} perumahan lain lebih baik; yang terbaik{" "}
+                          {nilaiDibaca(b.label, b.posisi.terbaik, b.satuan)}
                         </span>
                       </li>
                     ))}

@@ -91,17 +91,15 @@ KOLOM = {
 
 
 def tipe_subsidi(item: dict) -> list[dict]:
-    """Tipe rumah subsidi per ukuran (luas bangunan/luas tanah), dengan harga termurah ukuran itu."""
-    per: dict[tuple[int, int], dict] = {}
+    """Semua tipe rumah subsidi, satu per tipe SiKumbang (Graha Bhinneka Central: Deluxe 1, 2, 3)."""
+    hasil = []
     for t in item.get("tipeRumah") or []:
         if t.get("status") != "subsidi" or not t.get("luasBangunan") or not t.get("luasTanah"):
             continue
-        k = (int(t["luasBangunan"]), int(t["luasTanah"]))
         harga = int(t["harga"]) if str(t.get("harga") or "").isdigit() and int(t["harga"]) >= 1_000_000 else None
-        lama = per.get(k)
-        if lama is None or (harga is not None and (lama["harga"] is None or harga < lama["harga"])):
-            per[k] = {"lb": k[0], "lt": k[1], "harga": harga, "kamarTidur": t.get("kamarTidur")}
-    return sorted(per.values(), key=lambda x: (x["lb"], x["lt"]))
+        hasil.append({"nama": (t.get("nama") or "").strip() or None, "lb": float(t["luasBangunan"]),
+                      "lt": float(t["luasTanah"]), "harga": harga, "kamarTidur": t.get("kamarTidur")})
+    return sorted(hasil, key=lambda x: (x["lb"], x["lt"], x["harga"] or 0))
 
 
 def slug(teks: str) -> str:
@@ -204,6 +202,8 @@ def jalankan() -> None:
         hasil.append(
             {
                 "id": id_,
+                # Untuk tautan dan siteplan di SiKumbang (sikumbang.tapera.go.id/lokasi-perumahan/<kode>).
+                "kodeSikumbang": (r.get("kode_sikumbang") or "").strip() or None,
                 "nama": rapikan(nama),
                 "developer": rapikan(r.get("developer") or "") or "Tidak tercatat",
                 "kecamatan": rapikan(r.get("kecamatan") or "") or "Tidak tercatat",

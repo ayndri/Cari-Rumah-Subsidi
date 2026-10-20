@@ -1,6 +1,7 @@
 [
  {
   "id": "green-puri-residence",
+  "kodeSikumbang": "MJK1120142026T001",
   "nama": "Green Puri Residence",
   "developer": "PT Irfai Berkah Sejahtera",
   "kecamatan": "Puri",
@@ -27,8 +28,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 36,
-    "lt": 60,
+    "nama": "36",
+    "lb": 36.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -78,6 +80,7 @@
  },
  {
   "id": "griya-sooko-asri-tahap-3b",
+  "kodeSikumbang": "MJK1320142024T001",
   "nama": "Griya Sooko Asri Tahap 3B",
   "developer": "PT Jokam Griya Barokah",
   "kecamatan": "Sooko",
@@ -104,8 +107,16 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 66,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 66.0,
+    "harga": 166000000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "SAKINAH 30/66",
+    "lb": 30.0,
+    "lt": 66.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -155,6 +166,7 @@
  },
  {
   "id": "harmoni-residence",
+  "kodeSikumbang": "MJK1120092025T001",
   "nama": "Harmoni Residence",
   "developer": "PT Agung Petera Jaya",
   "kecamatan": "Puri",
@@ -181,8 +193,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -232,6 +245,7 @@
  },
  {
   "id": "griya-dahayu-canggu",
+  "kodeSikumbang": "MJK1620032025T001",
   "nama": "Griya Dahayu Canggu",
   "developer": "PT Kemas Jaya Mulia",
   "kecamatan": "Jetis",
@@ -258,8 +272,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 66,
+    "nama": "SUBSIDI",
+    "lb": 30.0,
+    "lt": 66.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -309,6 +324,7 @@
  },
  {
   "id": "mojo-indah-land",
+  "kodeSikumbang": "MJK1520182025T001",
   "nama": "Mojo Indah Land",
   "developer": "PT Diryan Putra Group",
   "kecamatan": "Kemlagi",
@@ -335,14 +351,23 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60 ( 6X5)",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    },
    {
-    "lb": 36,
-    "lt": 66,
+    "nama": "30/60 ( 5X6 )",
+    "lb": 30.0,
+    "lt": 60.0,
+    "harga": 166000000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "36/66",
+    "lb": 36.0,
+    "lt": 66.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -392,6 +417,7 @@
  },
  {
   "id": "pesanggrahan-safa-marwah",
+  "kodeSikumbang": "MJK0720052025T001",
   "nama": "Pesanggrahan Safa Marwah",
   "developer": "PT Ken Citra Propertindo",
   "kecamatan": "Kutorejo",
@@ -418,8 +444,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -469,6 +496,7 @@
  },
  {
   "id": "griya-modopuro-perkasa-2",
+  "kodeSikumbang": "MJK0820152025T001",
   "nama": "Griya Modopuro Perkasa 2",
   "developer": "PT Persada Bangun Perkasa",
   "kecamatan": "Mojosari",
@@ -495,8 +523,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "Blok",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -546,6 +575,7 @@
  },
  {
   "id": "garden-mansion",
+  "kodeSikumbang": "MJK1320152025T001",
   "nama": "Garden Mansion",
   "developer": "PT Bumi Mentari Megah",
   "kecamatan": "Sooko",
@@ -572,14 +602,16 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 36,
-    "lt": 66,
+    "nama": "36",
+    "lb": 36.0,
+    "lt": 66.0,
     "harga": 164800000,
     "kamarTidur": 2
    },
    {
-    "lb": 36,
-    "lt": 72,
+    "nama": "36",
+    "lb": 36.0,
+    "lt": 72.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -629,6 +661,7 @@
  },
  {
   "id": "new-rezan-na-garden",
+  "kodeSikumbang": "MJK1620052025T001",
   "nama": "New REZAN'NA Garden",
   "developer": "PT Rezanna Bangun Anugerah",
   "kecamatan": "Jetis",
@@ -655,8 +688,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 36,
-    "lt": 60,
+    "nama": "KENARI",
+    "lb": 36.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -706,6 +740,7 @@
  },
  {
   "id": "castury-residence",
+  "kodeSikumbang": "SGM1210052025T003",
   "nama": "Castury Residence",
   "developer": "PT Castury Alta Terra",
   "kecamatan": "Mojosari",
@@ -732,8 +767,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 66,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 66.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -783,6 +819,7 @@
  },
  {
   "id": "sabda-alam-regency2",
+  "kodeSikumbang": "MJK1420092025T001",
   "nama": "Sabda Alam REGENCY2",
   "developer": "PT Condro Bimo Prakoso",
   "kecamatan": "Gedeg",
@@ -809,8 +846,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -860,6 +898,7 @@
  },
  {
   "id": "grand-zam-zam-regency-medali-tahap-2",
+  "kodeSikumbang": "MJK1120112025T001",
   "nama": "Grand Zam Zam Regency Medali Tahap 2",
   "developer": "PT Bakti Luhur Abadi",
   "kecamatan": "Puri",
@@ -886,8 +925,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 36,
-    "lt": 66,
+    "nama": "Olayan",
+    "lb": 36.0,
+    "lt": 66.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -937,6 +977,7 @@
  },
  {
   "id": "green-star-2-residence",
+  "kodeSikumbang": "MJK1120082025T001",
   "nama": "Green Star 2 Residence",
   "developer": "PT Aksan Karya Guna Mandiri Jaya",
   "kecamatan": "Puri",
@@ -963,8 +1004,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -1014,6 +1056,7 @@
  },
  {
   "id": "militer-regency-tahap-2",
+  "kodeSikumbang": "MJK1620042025T001",
   "nama": "Militer Regency Tahap 2",
   "developer": "PT Putra Barokah Properti",
   "kecamatan": "Jetis",
@@ -1040,8 +1083,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 36,
-    "lt": 60,
+    "nama": "36",
+    "lb": 36.0,
+    "lt": 60.5,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -1091,6 +1135,7 @@
  },
  {
   "id": "perumahan-graha-mentari-ngabar-2",
+  "kodeSikumbang": "MJK1620042026T001",
   "nama": "Perumahan Graha Mentari Ngabar 2",
   "developer": "PT Karya Athar Mentari",
   "kecamatan": "Jetis",
@@ -1117,8 +1162,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -1168,6 +1214,7 @@
  },
  {
   "id": "grand-kencana-mojokerto-tahap-6",
+  "kodeSikumbang": "MJK1320042026T001",
   "nama": "Grand Kencana Mojokerto Tahap 6",
   "developer": "PT Bangun Griya Insani Sejahtera",
   "kecamatan": "Sooko",
@@ -1194,8 +1241,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 63,
+    "nama": "30/63",
+    "lb": 30.0,
+    "lt": 63.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -1245,6 +1293,7 @@
  },
  {
   "id": "anggrek-mas-regency-3",
+  "kodeSikumbang": "MJK0620132026T001",
   "nama": "Anggrek Mas Regency 3",
   "developer": "PT Mahardika Berkah Niaga",
   "kecamatan": "Pungging",
@@ -1271,8 +1320,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -1322,6 +1372,7 @@
  },
  {
   "id": "grand-zam-zam-regency-mojokerto",
+  "kodeSikumbang": "MJK1120112023T001",
   "nama": "Grand Zam Zam Regency Mojokerto",
   "developer": "PT Bakti Luhur Abadi",
   "kecamatan": "Puri",
@@ -1348,8 +1399,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 66,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 66.0,
     "harga": 162000000,
     "kamarTidur": 2
    }
@@ -1399,6 +1451,7 @@
  },
  {
   "id": "grand-kencana-mojokerto-tahap-5",
+  "kodeSikumbang": "MJK1320042024T001",
   "nama": "Grand Kencana Mojokerto Tahap 5",
   "developer": "PT Bangun Griya Insani Sejahtera",
   "kecamatan": "Sooko",
@@ -1425,8 +1478,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60 (2024)",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -1476,6 +1530,7 @@
  },
  {
   "id": "griya-puri-permata",
+  "kodeSikumbang": "MJK1120032024T001",
   "nama": "Griya Puri Permata",
   "developer": "PT Putra Bumi Airlangga",
   "kecamatan": "Puri",
@@ -1502,8 +1557,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "SAFIR 30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -1553,6 +1609,7 @@
  },
  {
   "id": "militer-regency",
+  "kodeSikumbang": "MJK1620042024T001",
   "nama": "Militer Regency",
   "developer": "PT Putra Barokah Properti",
   "kecamatan": "Jetis",
@@ -1579,8 +1636,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 36,
-    "lt": 60,
+    "nama": "36/60",
+    "lb": 36.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -1630,6 +1688,7 @@
  },
  {
   "id": "the-valley-residence",
+  "kodeSikumbang": "MJK0620062024T001",
   "nama": "The Valley Residence",
   "developer": "Kawan Langgeng Makmur",
   "kecamatan": "Pungging",
@@ -1656,8 +1715,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -1707,6 +1767,7 @@
  },
  {
   "id": "graha-millenia-indah",
+  "kodeSikumbang": "MJK1120042024T001",
   "nama": "Graha Millenia Indah",
   "developer": "Graha Berkah Utami",
   "kecamatan": "Puri",
@@ -1733,8 +1794,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.5,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -1784,6 +1846,7 @@
  },
  {
   "id": "griya-tegal-arum",
+  "kodeSikumbang": "MJK1320152024T001",
   "nama": "Griya Tegal Arum",
   "developer": "PT Griya Mapan Sentosa Bersama",
   "kecamatan": "Sooko",
@@ -1810,8 +1873,16 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
+    "harga": 166000000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -1861,6 +1932,7 @@
  },
  {
   "id": "bhatara-village-tahap-2",
+  "kodeSikumbang": "MJK0220182024T001",
   "nama": "Bhatara Village Tahap 2",
   "developer": "Bhatara Bumi Berkah",
   "kecamatan": "Gondang",
@@ -1887,8 +1959,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -1938,6 +2011,7 @@
  },
  {
   "id": "grand-elzaya-residence",
+  "kodeSikumbang": "MJK0920132024T001",
   "nama": "Grand Elzaya Residence",
   "developer": "PT Elzaya Permata Java",
   "kecamatan": "Dlanggu",
@@ -1964,14 +2038,16 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "SUBSIDI",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    },
    {
-    "lb": 30,
-    "lt": 70,
+    "nama": "SUBSIDI 30/70",
+    "lb": 30.0,
+    "lt": 70.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -2021,6 +2097,7 @@
  },
  {
   "id": "abadi-megah-regency-3-tahap-4",
+  "kodeSikumbang": "MJK1620012024T001",
   "nama": "Abadi Megah Regency 3 Tahap 4",
   "developer": "PT Abadi Megah Jaya",
   "kecamatan": "Jetis",
@@ -2047,8 +2124,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -2098,6 +2176,7 @@
  },
  {
   "id": "abadi-megah-regency-3-thp-4",
+  "kodeSikumbang": "MJK1620012024T002",
   "nama": "Abadi Megah Regency 3 Thp 4",
   "developer": "PT Abadi Megah Jaya",
   "kecamatan": "Jetis",
@@ -2124,8 +2203,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -2175,6 +2255,7 @@
  },
  {
   "id": "bumi-mentari-sooko-tahap-2",
+  "kodeSikumbang": "MJK1320032024T001",
   "nama": "Bumi Mentari Sooko Tahap 2",
   "developer": "PT Bumi Graha Agung",
   "kecamatan": "Sooko",
@@ -2201,8 +2282,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 61,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 61.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -2252,6 +2334,7 @@
  },
  {
   "id": "griya-tegal-madu-2",
+  "kodeSikumbang": "MJK1420062024T002",
   "nama": "Griya Tegal Madu 2",
   "developer": "PT Griya Mapan Sentosa Bersama",
   "kecamatan": "Gedeg",
@@ -2278,8 +2361,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -2329,6 +2413,7 @@
  },
  {
   "id": "grand-kencana-mojokerto-tahap-4",
+  "kodeSikumbang": "MJK1320042023T001",
   "nama": "Grand Kencana Mojokerto Tahap 4",
   "developer": "PT Bangun Griya Insani Sejahtera",
   "kecamatan": "Sooko",
@@ -2355,8 +2440,23 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 61,
+    "nama": "30/61 (2023)",
+    "lb": 30.0,
+    "lt": 61.0,
+    "harga": 162000000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "30/61 (2024)",
+    "lb": 30.0,
+    "lt": 61.0,
+    "harga": 166000000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 61.1,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -2406,6 +2506,7 @@
  },
  {
   "id": "griya-dahayu",
+  "kodeSikumbang": "MJK1320072023T001",
   "nama": "Griya Dahayu",
   "developer": "PT Kemas Jaya Mulia",
   "kecamatan": "Sooko",
@@ -2432,8 +2533,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -2483,6 +2585,7 @@
  },
  {
   "id": "star-residence-4-sambiroto",
+  "kodeSikumbang": "MJK1320072023T002",
   "nama": "Star Residence 4 Sambiroto",
   "developer": "PT Aksan Karya Guna Mandiri Jaya",
   "kecamatan": "Sooko",
@@ -2509,8 +2612,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -2560,6 +2664,7 @@
  },
  {
   "id": "bumi-rejo-permai",
+  "kodeSikumbang": "MJK0520122023T002",
   "nama": "Bumi Rejo Permai",
   "developer": "PT Duta Malika Perkasa",
   "kecamatan": "Ngoro",
@@ -2586,9 +2691,17 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 162000000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "Subsidi",
+    "lb": 30.0,
+    "lt": 60.0,
+    "harga": 166000000,
     "kamarTidur": 2
    }
   ],
@@ -2637,6 +2750,7 @@
  },
  {
   "id": "bumi-mojopahit-asri-2",
+  "kodeSikumbang": "MJK1020052023T001",
   "nama": "Bumi Mojopahit Asri 2",
   "developer": "PT Tia Cahaya Griya",
   "kecamatan": "Bangsal",
@@ -2663,8 +2777,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 162000000,
     "kamarTidur": 2
    }
@@ -2714,6 +2829,7 @@
  },
  {
   "id": "bale-bolo-nagari",
+  "kodeSikumbang": "MJK0520122023T001",
   "nama": "Bale Bolo Nagari",
   "developer": "PT Bale Bolo Nusantara",
   "kecamatan": "Ngoro",
@@ -2740,8 +2856,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -2791,6 +2908,7 @@
  },
  {
   "id": "mutiara-garden-2",
+  "kodeSikumbang": "MJK0620132023T002",
   "nama": "Mutiara Garden 2",
   "developer": "Rekadaya Prima Mandiri",
   "kecamatan": "Pungging",
@@ -2817,8 +2935,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 130000000,
     "kamarTidur": 2
    }
@@ -2868,6 +2987,7 @@
  },
  {
   "id": "permata-pesanggrahan-3",
+  "kodeSikumbang": "MJK0720052023T001",
   "nama": "Permata Pesanggrahan 3",
   "developer": "Graha Ruby Kastara",
   "kecamatan": "Kutorejo",
@@ -2894,20 +3014,23 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 32,
-    "lt": 60,
+    "nama": "32/60",
+    "lb": 32.0,
+    "lt": 60.0,
     "harga": 162000000,
     "kamarTidur": 2
    },
    {
-    "lb": 32,
-    "lt": 75,
+    "nama": "32/75",
+    "lb": 32.0,
+    "lt": 75.0,
     "harga": 162000000,
     "kamarTidur": 2
    },
    {
-    "lb": 32,
-    "lt": 84,
+    "nama": "32/84",
+    "lb": 32.0,
+    "lt": 84.0,
     "harga": 162000000,
     "kamarTidur": 2
    }
@@ -2957,6 +3080,7 @@
  },
  {
   "id": "abadi-megah-regency-3-thp-3",
+  "kodeSikumbang": "MJK1620012023T001",
   "nama": "Abadi Megah Regency 3 Thp 3",
   "developer": "PT Abadi Megah Jaya",
   "kecamatan": "Jetis",
@@ -2983,8 +3107,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 162000000,
     "kamarTidur": 2
    }
@@ -3034,6 +3159,7 @@
  },
  {
   "id": "graha-kutorejo",
+  "kodeSikumbang": "MJK0720092023T001",
   "nama": "Graha Kutorejo",
   "developer": "PT Grha Persada Makmur",
   "kecamatan": "Kutorejo",
@@ -3060,14 +3186,16 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 162000000,
     "kamarTidur": 2
    },
    {
-    "lb": 36,
-    "lt": 72,
+    "nama": "36/72",
+    "lb": 36.0,
+    "lt": 72.0,
     "harga": 162000000,
     "kamarTidur": 2
    }
@@ -3117,6 +3245,7 @@
  },
  {
   "id": "bendung-regency-cluster-puri-kertajaya",
+  "kodeSikumbang": "MJK1620102023T001",
   "nama": "Bendung Regency Cluster Puri Kertajaya",
   "developer": "Sumber Mas Indonesia",
   "kecamatan": "Jetis",
@@ -3143,8 +3272,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "Subsidi",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 162000000,
     "kamarTidur": 2
    }
@@ -3194,6 +3324,7 @@
  },
  {
   "id": "anggrek-mas-regency-2",
+  "kodeSikumbang": "MJK0620132023T003",
   "nama": "Anggrek Mas Regency 2",
   "developer": "PT Mahardika Berkah Niaga",
   "kecamatan": "Pungging",
@@ -3220,8 +3351,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 36,
-    "lt": 60,
+    "nama": "36/60",
+    "lb": 36.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -3271,6 +3403,7 @@
  },
  {
   "id": "tanjungan-indah-3",
+  "kodeSikumbang": "MJK1520142023T001",
   "nama": "Tanjungan Indah 3",
   "developer": "PT Diryan Putra Group",
   "kecamatan": "Kemlagi",
@@ -3297,14 +3430,23 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 162000000,
     "kamarTidur": 2
    },
    {
-    "lb": 30,
-    "lt": 72,
+    "nama": "30/60.5",
+    "lb": 30.0,
+    "lt": 60.5,
+    "harga": 162000000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "30/72",
+    "lb": 30.0,
+    "lt": 72.0,
     "harga": 162000000,
     "kamarTidur": 2
    }
@@ -3354,6 +3496,7 @@
  },
  {
   "id": "puspamaya-residence",
+  "kodeSikumbang": "MJK1320032023T001",
   "nama": "Puspamaya Residence",
   "developer": "PT Seduluran Cipta Graha",
   "kecamatan": "Sooko",
@@ -3380,8 +3523,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 32,
-    "lt": 63,
+    "nama": "Subsidi",
+    "lb": 32.0,
+    "lt": 63.0,
     "harga": 162000000,
     "kamarTidur": 2
    }
@@ -3431,6 +3575,7 @@
  },
  {
   "id": "grand-kencana-mojokerto-tahap-3",
+  "kodeSikumbang": "MJK1320042021T001",
   "nama": "Grand Kencana Mojokerto Tahap 3",
   "developer": "PT Bangun Griya Insani Sejahtera",
   "kecamatan": "Sooko",
@@ -3457,8 +3602,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60,5",
+    "lb": 30.0,
+    "lt": 60.5,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -3508,6 +3654,7 @@
  },
  {
   "id": "bhatara-village",
+  "kodeSikumbang": "MJK0220182022T001",
   "nama": "Bhatara Village",
   "developer": "Bhatara Bumi Berkah",
   "kecamatan": "Gondang",
@@ -3534,8 +3681,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -3585,6 +3733,7 @@
  },
  {
   "id": "bumi-mentari-sooko",
+  "kodeSikumbang": "MJK1320032021T001",
   "nama": "Bumi Mentari Sooko",
   "developer": "PT Bumi Graha Agung",
   "kecamatan": "Sooko",
@@ -3611,8 +3760,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 61,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 61.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -3662,6 +3812,7 @@
  },
  {
   "id": "grand-bangsal-residence",
+  "kodeSikumbang": "MJK1020082021T001",
   "nama": "Grand Bangsal Residence",
   "developer": "PT Wiss Bangun Persada",
   "kecamatan": "Bangsal",
@@ -3688,8 +3839,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -3739,6 +3891,7 @@
  },
  {
   "id": "sativa-green-hill",
+  "kodeSikumbang": "MJK0720032021T001",
   "nama": "Sativa Green Hill",
   "developer": "PT Graha Sativa Indonesia",
   "kecamatan": "Kutorejo",
@@ -3765,8 +3918,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "Melati",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -3816,6 +3970,7 @@
  },
  {
   "id": "amares-residence",
+  "kodeSikumbang": "MJK0920132022T001",
   "nama": "Amares Residence",
   "developer": "Solusindo Pratama Indonesia",
   "kecamatan": "Dlanggu",
@@ -3842,8 +3997,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 33,
-    "lt": 60,
+    "nama": "33/60",
+    "lb": 33.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -3893,6 +4049,7 @@
  },
  {
   "id": "abadi-megah-regency-3-tahap-2",
+  "kodeSikumbang": "MJK1620012022T001",
   "nama": "Abadi Megah Regency 3 Tahap 2",
   "developer": "PT Abadi Megah Jaya",
   "kecamatan": "Jetis",
@@ -3919,8 +4076,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -3970,6 +4128,7 @@
  },
  {
   "id": "graha-bhinneka-fortuna-2",
+  "kodeSikumbang": "MJK1020052022T001",
   "nama": "Graha Bhinneka Fortuna 2",
   "developer": "Persada Bhinneka Timur",
   "kecamatan": "Bangsal",
@@ -3996,8 +4155,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "Subsidi",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -4047,6 +4207,7 @@
  },
  {
   "id": "tanjungan-indah",
+  "kodeSikumbang": "MJK1520142021T001",
   "nama": "Tanjungan Indah",
   "developer": "PT Diryan Putra Group",
   "kecamatan": "Kemlagi",
@@ -4073,8 +4234,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -4124,6 +4286,7 @@
  },
  {
   "id": "tanjungan-indah-2",
+  "kodeSikumbang": "MJK1520142021T002",
   "nama": "Tanjungan Indah 2",
   "developer": "PT Diryan Putra Group",
   "kecamatan": "Kemlagi",
@@ -4150,8 +4313,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -4201,6 +4365,7 @@
  },
  {
   "id": "japanan-indah-3",
+  "kodeSikumbang": "MJK1520122021T001",
   "nama": "Japanan Indah 3",
   "developer": "PT Diryan Putra Group",
   "kecamatan": "Kemlagi",
@@ -4227,8 +4392,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -4278,6 +4444,7 @@
  },
  {
   "id": "graha-bhinneka-central",
+  "kodeSikumbang": "MJK1320152021T001",
   "nama": "Graha Bhinneka Central",
   "developer": "Persada Bhinneka Timur",
   "kecamatan": "Sooko",
@@ -4304,9 +4471,24 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "Deluxe 1",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 130000000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "Deluxe 2",
+    "lb": 30.0,
+    "lt": 60.0,
+    "harga": 140000000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "Deluxe 3",
+    "lb": 30.0,
+    "lt": 60.0,
+    "harga": 150500000,
     "kamarTidur": 2
    }
   ],
@@ -4355,6 +4537,7 @@
  },
  {
   "id": "grand-bhinneka-regency",
+  "kodeSikumbang": "MJK1620012021T001",
   "nama": "Grand Bhinneka Regency",
   "developer": "Persada Mulia Timur",
   "kecamatan": "Jetis",
@@ -4381,8 +4564,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "Celosia",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -4432,6 +4616,7 @@
  },
  {
   "id": "mojokerto-regency",
+  "kodeSikumbang": "MJK1420052021T001",
   "nama": "Mojokerto Regency",
   "developer": "PT Griya Anugerah Mulia",
   "kecamatan": "Gedeg",
@@ -4458,9 +4643,24 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 66,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 66.0,
     "harga": 150500000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "30 SUBSIDI 2023",
+    "lb": 30.0,
+    "lt": 66.0,
+    "harga": 162000000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "30 SUBSIDI 2024",
+    "lb": 30.0,
+    "lt": 66.0,
+    "harga": 166000000,
     "kamarTidur": 2
    }
   ],
@@ -4509,6 +4709,7 @@
  },
  {
   "id": "green-jayanegara-residence",
+  "kodeSikumbang": "MJK1820052020T001",
   "nama": "Green Jayanegara Residence",
   "developer": "Artha Mahesa Bumi Indah",
   "kecamatan": "Mojoanyar",
@@ -4535,8 +4736,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -4586,6 +4788,7 @@
  },
  {
   "id": "bumi-mojopahit-asri",
+  "kodeSikumbang": "MJK1020052021T001",
   "nama": "Bumi Mojopahit Asri",
   "developer": "PT Tia Cahaya Griya",
   "kecamatan": "Bangsal",
@@ -4612,8 +4815,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -4663,6 +4867,7 @@
  },
  {
   "id": "grand-emerald-puri-tahap-2",
+  "kodeSikumbang": "MJK1120062021T001",
   "nama": "Grand Emerald Puri Tahap 2",
   "developer": "PT Sinar Surya Perkasa Jaya",
   "kecamatan": "Puri",
@@ -4689,20 +4894,23 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    },
    {
-    "lb": 33,
-    "lt": 61,
+    "nama": "33",
+    "lb": 33.0,
+    "lt": 61.0,
     "harga": 166000000,
     "kamarTidur": 2
    },
    {
-    "lb": 33,
-    "lt": 63,
+    "nama": "33",
+    "lb": 33.0,
+    "lt": 63.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -4752,6 +4960,7 @@
  },
  {
   "id": "griya-permata-karang-kedawang",
+  "kodeSikumbang": "MJK1320122021T001",
   "nama": "Griya Permata Karang Kedawang",
   "developer": "PT Graha Sejahtera Anugrahland",
   "kecamatan": "Sooko",
@@ -4778,8 +4987,16 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "Kristal 30/60",
+    "lb": 30.0,
+    "lt": 60.0,
+    "harga": 150500000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "Mutiara 30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -4829,6 +5046,7 @@
  },
  {
   "id": "harmony-alam-sooko",
+  "kodeSikumbang": "MJK1320142021T001",
   "nama": "Harmony Alam Sooko",
   "developer": "Harmony Alam Jaya",
   "kecamatan": "Sooko",
@@ -4855,8 +5073,16 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "A 30",
+    "lb": 30.0,
+    "lt": 60.0,
+    "harga": 150500000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "B 30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -4906,6 +5132,7 @@
  },
  {
   "id": "star-residence-3-sambiroto",
+  "kodeSikumbang": "MJK1320072021T001",
   "nama": "Star Residence 3 Sambiroto",
   "developer": "PT Aksan Karya Guna Mandiri Jaya",
   "kecamatan": "Sooko",
@@ -4932,8 +5159,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 66,
+    "nama": "SUBSIDI",
+    "lb": 30.0,
+    "lt": 66.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -4983,6 +5211,7 @@
  },
  {
   "id": "perumahan-de-puri-kanigraha",
+  "kodeSikumbang": "MJK1120082021T001",
   "nama": "Perumahan De Puri Kanigraha",
   "developer": "PT Karya Athar Mentari",
   "kecamatan": "Puri",
@@ -5009,8 +5238,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/72",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -5060,6 +5290,7 @@
  },
  {
   "id": "mojo-hills",
+  "kodeSikumbang": "MJK1620052021T001",
   "nama": "Mojo Hills",
   "developer": "PT Maja Graha Mandiri",
   "kecamatan": "Jetis",
@@ -5086,8 +5317,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -5137,6 +5369,7 @@
  },
  {
   "id": "griya-tegal-asri",
+  "kodeSikumbang": "MJK1320152021T002",
   "nama": "Griya Tegal Asri",
   "developer": "PT Griya Mapan Sentosa Bersama",
   "kecamatan": "Sooko",
@@ -5163,8 +5396,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -5214,6 +5448,7 @@
  },
  {
   "id": "perumahan-sumberejo-asri",
+  "kodeSikumbang": "MJK0820012020T001",
   "nama": "Perumahan Sumberejo Asri",
   "developer": "Duta Wulyo",
   "kecamatan": "Mojosari",
@@ -5240,8 +5475,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "RST",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 1
    }
@@ -5291,6 +5527,7 @@
  },
  {
   "id": "grand-kencana-mojokerto",
+  "kodeSikumbang": "MJK1320042020T001",
   "nama": "Grand Kencana Mojokerto",
   "developer": "PT Bangun Griya Insani Sejahtera",
   "kecamatan": "Sooko",
@@ -5317,8 +5554,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 66,
+    "nama": "30/66",
+    "lb": 30.0,
+    "lt": 66.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -5368,6 +5606,7 @@
  },
  {
   "id": "perum-japanan-indah-2",
+  "kodeSikumbang": "MJK1520122020T001",
   "nama": "Perum Japanan Indah 2",
   "developer": "PT Diryan Putra Group",
   "kecamatan": "Kemlagi",
@@ -5394,8 +5633,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -5445,6 +5685,7 @@
  },
  {
   "id": "perum-japanan-indah-1",
+  "kodeSikumbang": "MJK1520122020T002",
   "nama": "Perum Japanan Indah 1",
   "developer": "PT Diryan Putra Group",
   "kecamatan": "Kemlagi",
@@ -5471,8 +5712,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -5522,6 +5764,7 @@
  },
  {
   "id": "perum-mojogebang-indah",
+  "kodeSikumbang": "MJK1520092020T001",
   "nama": "Perum Mojogebang Indah",
   "developer": "PT Diryan Putra Group",
   "kecamatan": "Kemlagi",
@@ -5548,8 +5791,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 72,
+    "nama": "30/72",
+    "lb": 30.0,
+    "lt": 72.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -5599,6 +5843,7 @@
  },
  {
   "id": "abadi-megah-regency-3",
+  "kodeSikumbang": "MJK1620012020T001",
   "nama": "Abadi Megah Regency 3",
   "developer": "PT Abadi Megah Jaya",
   "kecamatan": "Jetis",
@@ -5625,8 +5870,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -5676,6 +5922,7 @@
  },
  {
   "id": "djawakarya-residence",
+  "kodeSikumbang": "MJK1420042020T001",
   "nama": "Djawakarya Residence",
   "developer": "PT Djawa Karya Abadi",
   "kecamatan": "Gedeg",
@@ -5702,8 +5949,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -5753,6 +6001,7 @@
  },
  {
   "id": "griya-sooko-asri",
+  "kodeSikumbang": "MJK1320142020T001",
   "nama": "Griya Sooko Asri",
   "developer": "PT Jokam Griya Barokah",
   "kecamatan": "Sooko",
@@ -5779,8 +6028,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 66,
+    "nama": "30/66",
+    "lb": 30.0,
+    "lt": 66.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -5830,6 +6080,7 @@
  },
  {
   "id": "perum-pucuk-indah",
+  "kodeSikumbang": "MJK1720122020T001",
   "nama": "Perum Pucuk Indah",
   "developer": "PT Diryan Putra Group",
   "kecamatan": "Dawarblandong",
@@ -5856,8 +6107,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -5907,6 +6159,7 @@
  },
  {
   "id": "grand-emerald-puri",
+  "kodeSikumbang": "MJK1120062020T004",
   "nama": "Grand Emerald Puri",
   "developer": "PT Sinar Surya Perkasa Jaya",
   "kecamatan": "Puri",
@@ -5933,26 +6186,37 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 24,
-    "lt": 66,
+    "nama": "24/66 (Subsidi)",
+    "lb": 24.0,
+    "lt": 66.0,
     "harga": 166000000,
     "kamarTidur": 1
    },
    {
-    "lb": 24,
-    "lt": 76,
+    "nama": "24/76 (subsidi)",
+    "lb": 24.0,
+    "lt": 76.0,
     "harga": 166000000,
     "kamarTidur": 1
    },
    {
-    "lb": 24,
-    "lt": 77,
+    "nama": "24/77",
+    "lb": 24.0,
+    "lt": 77.0,
     "harga": 166000000,
     "kamarTidur": 1
    },
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30",
+    "lb": 30.0,
+    "lt": 60.0,
+    "harga": null,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -6002,6 +6266,7 @@
  },
  {
   "id": "green-star-residence-brangkal",
+  "kodeSikumbang": "MJK1320032020T001",
   "nama": "Green Star Residence Brangkal",
   "developer": "PT Aksan Karya Guna Mandiri Jaya",
   "kecamatan": "Sooko",
@@ -6028,8 +6293,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 66,
+    "nama": "SUBSIDI",
+    "lb": 30.0,
+    "lt": 66.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -6079,6 +6345,7 @@
  },
  {
   "id": "griya-tegal-indah",
+  "kodeSikumbang": "MJK1420092020T001",
   "nama": "Griya Tegal Indah",
   "developer": "PT Griya Mapan Sentosa Bersama",
   "kecamatan": "Gedeg",
@@ -6105,8 +6372,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -6156,6 +6424,7 @@
  },
  {
   "id": "griya-permata-insani-mojokerto",
+  "kodeSikumbang": "MJK1320152020T001",
   "nama": "Griya Permata Insani Mojokerto",
   "developer": "PT Cipta Griya Insani",
   "kecamatan": "Sooko",
@@ -6182,8 +6451,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 66,
+    "nama": "30/66",
+    "lb": 30.0,
+    "lt": 66.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -6233,6 +6503,7 @@
  },
  {
   "id": "banjarsari-indah",
+  "kodeSikumbang": "MJK1620052020T001",
   "nama": "Banjarsari Indah",
   "developer": "PT Diryan Putra Group",
   "kecamatan": "Jetis",
@@ -6259,8 +6530,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 72,
+    "nama": "30/72",
+    "lb": 30.0,
+    "lt": 72.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -6310,6 +6582,7 @@
  },
  {
   "id": "perumahan-mentari-ngabar",
+  "kodeSikumbang": "MJK1620042020T001",
   "nama": "Perumahan Mentari Ngabar",
   "developer": "PT Karya Athar Mentari",
   "kecamatan": "Jetis",
@@ -6336,8 +6609,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "30/60",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }
@@ -6387,6 +6661,7 @@
  },
  {
   "id": "griya-madureso-asri",
+  "kodeSikumbang": "MJK1720162020T001",
   "nama": "Griya Madureso Asri",
   "developer": "PT Jokam Griya Barokah",
   "kecamatan": "Dawarblandong",
@@ -6413,14 +6688,30 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 66,
+    "nama": "30/66",
+    "lb": 30.0,
+    "lt": 66.0,
     "harga": 150500000,
     "kamarTidur": 2
    },
    {
-    "lb": 32,
-    "lt": 66,
+    "nama": "Sadia 30/66",
+    "lb": 30.0,
+    "lt": 66.0,
+    "harga": 166000000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "EMIRATES",
+    "lb": 30.0,
+    "lt": 66.0,
+    "harga": 166000000,
+    "kamarTidur": 2
+   },
+   {
+    "nama": "Sadia+",
+    "lb": 32.0,
+    "lt": 66.0,
     "harga": 166000000,
     "kamarTidur": 2
    }
@@ -6470,6 +6761,7 @@
  },
  {
   "id": "sabda-alam-regency",
+  "kodeSikumbang": "MJK1420092020T002",
   "nama": "Sabda Alam Regency",
   "developer": "PT Condro Bimo Prakoso",
   "kecamatan": "Gedeg",
@@ -6496,8 +6788,9 @@
   },
   "tipeSubsidi": [
    {
-    "lb": 30,
-    "lt": 60,
+    "nama": "A",
+    "lb": 30.0,
+    "lt": 60.0,
     "harga": 150500000,
     "kamarTidur": 2
    }

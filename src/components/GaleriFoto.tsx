@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Foto } from "@/lib/data";
 
 const LABEL = { kawasan: "Foto kawasan", tampak: "Tampak depan tipe subsidi", denah: "Denah tipe subsidi" } as const;
+/** Label satu foto, dengan nama tipe subsidinya kalau ada (misalnya "Deluxe 1 30/60"). */
+const label = (f: { jenis: keyof typeof LABEL; tipe?: string }) => (f.tipe ? `${LABEL[f.jenis]} ${f.tipe}` : LABEL[f.jenis]);
 
 /**
  * Galeri foto perumahan dengan tombol panah kiri dan kanan. Batang gulir disembunyikan; di ponsel
@@ -76,7 +78,7 @@ export default function GaleriFoto({ foto, nama }: { foto: Foto[]; nama: string 
               <button
                 type="button"
                 onClick={() => setBesar(i)}
-                aria-label={`Perbesar ${LABEL[f.jenis].toLowerCase()} ${i + 1} dari ${foto.length}`}
+                aria-label={`Perbesar ${label(f).toLowerCase()} ${i + 1} dari ${foto.length}`}
                 className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-[var(--radius-kecil)] bg-permukaan-2"
               >
                 <span
@@ -87,14 +89,14 @@ export default function GaleriFoto({ foto, nama }: { foto: Foto[]; nama: string 
                 </span>
                 <Image
                   src={f.src}
-                  alt={`${LABEL[f.jenis]} ${nama}`}
+                  alt={`${label(f)} ${nama}`}
                   fill
                   sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
                   className={f.jenis === "denah" ? "object-contain p-2" : "object-cover"}
                   priority={i === 0}
                 />
               </button>
-              <p className="mt-1 text-xs text-teks-redup">{LABEL[f.jenis]}</p>
+              <p className="mt-1 text-xs text-teks-redup">{label(f)}</p>
             </li>
           ))}
         </ul>
@@ -102,7 +104,7 @@ export default function GaleriFoto({ foto, nama }: { foto: Foto[]; nama: string 
         {panah(1, ujung.kanan)}
       </div>
       <figcaption className="mt-1 text-xs text-teks-redup">
-        {foto.length} foto dari SiKumbang Tapera, diunggah pengembang. Ketuk foto untuk memperbesar. Bisa
+        {foto.length} foto tipe subsidi dari SiKumbang Tapera, diunggah pengembang. Ketuk foto untuk memperbesar. Bisa
         berbeda dengan keadaan sekarang.
       </figcaption>
 
@@ -121,7 +123,7 @@ export default function GaleriFoto({ foto, nama }: { foto: Foto[]; nama: string 
           <div className="flex h-full flex-col">
             <div className="flex items-center justify-between gap-3 px-4 py-3">
               <p className="min-w-0 truncate text-sm">
-                <span className="font-semibold">{LABEL[foto[besar].jenis]}</span> · {nama}
+                <span className="font-semibold">{label(foto[besar])}</span> · {nama}
                 <span className="text-white/70"> · {besar + 1} dari {foto.length}</span>
               </p>
               <button
@@ -140,7 +142,7 @@ export default function GaleriFoto({ foto, nama }: { foto: Foto[]; nama: string 
               <Image
                 key={foto[besar].src}
                 src={foto[besar].src}
-                alt={`${LABEL[foto[besar].jenis]} ${nama}`}
+                alt={`${label(foto[besar])} ${nama}`}
                 fill
                 sizes="100vw"
                 className={["object-contain", foto[besar].jenis === "denah" ? "bg-white" : ""].join(" ")}

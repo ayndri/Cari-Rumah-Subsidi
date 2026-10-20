@@ -4,8 +4,10 @@ ambil-foto.py — Mengambil foto perumahan dari SiKumbang Tapera untuk halaman w
 
 Sumbernya endpoint yang sama dengan scraper dataset (ajax/lokasi/search, kode wilayah 3516).
 Tiap lokasi punya `foto` (foto kawasan dari pengembang) dan tiap tipe rumah punya `fotoTampak`
-dan `fotoDenah`. Yang diambil: sampai 4 foto kawasan, lalu tampak dan denah tipe subsidi
-yang dipakai sebagai acuan luas di dataset.
+dan `fotoDenah`. Yang diambil hanya tampak dan denah SEMUA tipe subsidi, berikut nama tipenya.
+Foto kawasan tidak dipakai lagi (20 Oktober 2026): isinya bebas diunggah pengembang dan sering
+memotret rumah komersil di kawasan yang sama, misalnya rumah dua lantai, sehingga menyesatkan
+di situs rumah subsidi.
 
 Foto diperkecil ke lebar 1200 px dan disimpan sebagai WebP di public/foto/<id>/, daftarnya di
 src/data/foto.json. Perumahan dicocokkan lewat kode_sikumbang (= idLokasi SiKumbang).
@@ -30,7 +32,6 @@ PERUMAHAN = AKAR / "src" / "data" / "perumahan.json"
 KELUAR_FOTO = AKAR / "public" / "foto"
 KELUAR_JSON = AKAR / "src" / "data" / "foto.json"
 BASE = "https://sikumbang.tapera.go.id"
-MAKS_KAWASAN = 4
 LEBAR = 1200
 
 SESI = requests.Session()
@@ -93,21 +94,20 @@ def main() -> None:
         if not item:
             tanpa.append(w["nama"])
             continue
-        calon = [("kawasan", u) for u in (item.get("foto") or [])[:MAKS_KAWASAN]]
-        # Tampak dan denah dari tipe subsidi yang luasnya sama dengan acuan dataset; beberapa
-        # perumahan punya lebih dari satu tipe subsidi (Garden Mansion: 36/72 dan 36/66).
+        # Semua tipe subsidi (Graha Bhinneka Central: Deluxe 1, 2, 3). Tampak lebih dulu supaya foto
+        # pertama, yang dipakai kartu rekomendasi, selalu rumah subsidinya.
         tipe = [t for t in (item.get("tipeRumah") or []) if t.get("status") == "subsidi"]
-        acuan = next((t for t in tipe if t.get("luasBangunan") == float(b["luas_bangunan_m2"])
-                      and t.get("luasTanah") == float(b["luas_lahan_m2"])), tipe[0] if tipe else None)
-        if acuan:
-            calon += [("tampak", acuan.get("fotoTampak")), ("denah", acuan.get("fotoDenah"))]
-        foto = []
-        for jenis, url in calon:
-            if not url:
+        nama_tipe = lambda t: f"{(t.get('nama') or '').strip()} {t.get('luasBangunan', 0):g}/{t.get('luasTanah', 0):g}".strip()
+        calon = [("tampak", t.get("fotoTampak"), nama_tipe(t)) for t in tipe]
+        calon += [("denah", t.get("fotoDenah"), nama_tipe(t)) for t in tipe]
+        foto, sudah = [], set()
+        for jenis, url, nama in calon:
+            if not url or url in sudah:
                 continue
+            sudah.add(url)
             berkas = KELUAR_FOTO / w["id"] / f"{len(foto) + 1}-{jenis}.webp"
             if simpan_foto(url, berkas):
-                foto.append({"src": f"/foto/{w['id']}/{berkas.name}", "jenis": jenis})
+                foto.append({"src": f"/foto/{w['id']}/{berkas.name}", "jenis": jenis, "tipe": nama})
         daftar[w["id"]] = foto
         print(f"{w['nama'][:40]:40s} {len(foto)} foto")
     KELUAR_JSON.write_text(json.dumps(daftar, indent=1, ensure_ascii=False), encoding="utf-8")
