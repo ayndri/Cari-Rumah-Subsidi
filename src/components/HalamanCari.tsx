@@ -771,6 +771,19 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
                 siap={new Set(kriteriaBanding.map((k) => k.kunci))}
                 onTambah={(kunci) => setBanding((lama) => aturPakai(lama, kunci, true))}
                 onHapus={(kunci) => setBanding((lama) => aturPakai(lama, kunci, false))}
+                adaPerubahan={
+                  Object.keys(banding.jawaban).length > 0 ||
+                  banding.dipakai.join() !== BANDING_AWAL.dipakai.join()
+                }
+                onSetelUlang={() => {
+                  if (
+                    Object.keys(banding.jawaban).length > 0 &&
+                    !window.confirm("Kembali ke lima hal dasar dan hapus semua jawaban perbandingan?")
+                  ) {
+                    return;
+                  }
+                  setBanding(BANDING_AWAL);
+                }}
                 tanpaBeda={tanpaBeda}
                 aksiBaris={{ sekolah: aksiSekolah, tempatKerja: aksiKerja, tipeCari: aksiTipe }}
                 catatanTitikAcuan={catatanKerja}

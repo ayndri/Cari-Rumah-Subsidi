@@ -116,8 +116,23 @@ export default function BandingPasangan({
               Bandingkan dua-dua
             </h2>
           </div>
-          <p className="text-sm text-teks-redup tabular-nums" aria-live="polite">
-            {terjawab} dari {total} dijawab
+          <p className="flex items-baseline gap-3 text-sm text-teks-redup tabular-nums">
+            <span aria-live="polite">
+              {terjawab} dari {total} dijawab
+            </span>
+            {terjawab > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (!window.confirm("Hapus semua jawaban perbandingan? Daftar hal yang dibandingkan tetap.")) return;
+                  setPilihan(0);
+                  onUlang();
+                }}
+                className="inline-flex min-h-11 items-center text-daun underline underline-offset-2 sm:min-h-8"
+              >
+                Hapus semua jawaban
+              </button>
+            )}
           </p>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-permukaan-2" aria-hidden>
@@ -221,18 +236,6 @@ export default function BandingPasangan({
               );
             })}
           </ol>
-          {terjawab > 0 && (
-            <button
-              type="button"
-              onClick={() => {
-                setPilihan(0);
-                onUlang();
-              }}
-              className="mt-2 inline-flex min-h-11 items-center text-sm text-teks-redup underline underline-offset-2 sm:min-h-9"
-            >
-              Hapus semua jawaban
-            </button>
-          )}
         </details>
       </section>
 

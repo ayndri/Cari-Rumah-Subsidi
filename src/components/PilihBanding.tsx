@@ -23,6 +23,8 @@ export default function PilihBanding({
   siap,
   onTambah,
   onHapus,
+  onSetelUlang,
+  adaPerubahan = false,
   catatanTitikAcuan,
   agama,
   onUbahAgama,
@@ -36,6 +38,10 @@ export default function PilihBanding({
   siap: Set<string>;
   onTambah: (kunci: KunciKriteria) => void;
   onHapus: (kunci: KunciKriteria) => void;
+  /** Kembali ke lima hal dasar tanpa jawaban. */
+  onSetelUlang: () => void;
+  /** Daftar atau jawaban sudah berbeda dari keadaan awal. */
+  adaPerubahan?: boolean;
   catatanTitikAcuan?: string;
   agama?: Agama | null;
   onUbahAgama?: (agama: Agama | null) => void;
@@ -69,9 +75,20 @@ export default function PilihBanding({
       <h2 id="judul-pilih-banding" className="judul text-lg font-semibold">
         Hal yang kamu bandingkan
       </h2>
-      <p className="mt-1 text-xs text-teks-redup" aria-live="polite">
-        <b className="font-semibold text-teks">{n} hal</b> = {(n * (n - 1)) / 2} pertanyaan. Paling sedikit 2, paling
-        banyak {BATAS_DIPAKAI}.
+      <p className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 text-xs text-teks-redup">
+        <span aria-live="polite">
+          <b className="font-semibold text-teks">{n} hal</b> = {(n * (n - 1)) / 2} pertanyaan. Paling sedikit 2, paling
+          banyak {BATAS_DIPAKAI}.
+        </span>
+        {adaPerubahan && (
+          <button
+            type="button"
+            onClick={onSetelUlang}
+            className="inline-flex min-h-11 items-center text-sm text-daun underline underline-offset-2 sm:min-h-9"
+          >
+            Ulangi dari awal
+          </button>
+        )}
       </p>
 
       <ul className="mt-2 divide-y divide-garis border-y border-garis">

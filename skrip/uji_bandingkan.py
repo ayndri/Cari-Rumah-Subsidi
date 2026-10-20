@@ -41,6 +41,7 @@ def ahp(n, jawaban):
 with sync_playwright() as p:
     b = p.chromium.launch(channel="msedge")
     hal = b.new_page(viewport={"width": 1440, "height": 1000})
+    hal.on("dialog", lambda d: d.accept())  # konfirmasi hapus jawaban / ulangi dari awal
     for _ in range(30):
         try:
             hal.goto(f"{URL}/bandingkan", timeout=5000)
@@ -181,7 +182,16 @@ with sync_playwright() as p:
         hal.get_by_role("link", name="Bandingkan sendiri tiap hal dua-dua (AHP) →").count() == 1)
     cek("/cari tetap memakai urutan", hal.get_by_text("Apa yang penting buat kamu?").count() == 1)
 
+    # 9a. Ulangi dari awal: kembali ke lima hal dasar tanpa jawaban
+    hal.goto(f"{URL}/bandingkan")
+    hal.wait_for_selector("text=Rumah yang cocok")
+    panel.get_by_role("button", name="Ulangi dari awal").click()
+    cek("ulangi dari awal: lima hal, belum dijawab", progres() == ("0", "10") and "5 hal = 10 pertanyaan" in panel.inner_text(),
+        str(progres()))
+    cek("tombol ulangi hilang di keadaan awal", panel.get_by_role("button", name="Ulangi dari awal").count() == 0)
+
     # 9b. Kriteria tipe yang dicari (di /cari) dan daftar tipe di rincian
+    hal.goto(f"{URL}/cari")
     hal.evaluate("() => sessionStorage.clear()")
     hal.reload()
     hal.wait_for_selector("text=Rumah yang cocok")
