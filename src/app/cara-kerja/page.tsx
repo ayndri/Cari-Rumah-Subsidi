@@ -51,7 +51,7 @@ const SUMBER = [
     apa: "Tipe dan unit subsidi, harga, foto tipe, siteplan",
     dari: "SiKumbang Tapera",
     catatan:
-      "Tipe, unit, dan foto diambil 19 Oktober 2026, hanya yang subsidi; siteplan dimuat langsung dari SiKumbang saat rincian dibuka",
+      "Tipe, unit, dan foto diambil 19 Oktober 2026 dan dapat diperbarui admin dari SiKumbang, hanya yang subsidi; siteplan dimuat langsung dari SiKumbang saat rincian dibuka",
   },
   {
     apa: "Lokasi yang kamu cari dan waktu tempuh ke sana",

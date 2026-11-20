@@ -1,0 +1,84 @@
+import { NextResponse } from "next/server";
+import { semuaBaris } from "@/lib/data";
+import { bacaPerubahan, simpanSikumbang } from "@/lib/penyimpanan";
+import { gabungBaris } from "@/lib/perubahan";
+import { adaSesiAdmin } from "@/lib/sesi";
+import { ambilSemuaSikumbang, GalatSikumbang, type DataSikumbang } from "@/lib/sikumbang";
+
+/**
+ * Memperbarui tipe subsidi, harga per tipe, dan jumlah unit semua perumahan dari SiKumbang
+ * (permintaan dosen pembimbing, 20 November 2026).
+ *
+ *   POST { coba: true }   hanya menghitung apa yang akan berubah, tidak menyimpan apa pun
+ *   POST {}               mengambil lagi dan menyimpan
+ *
+ * Yang disimpan hanya kolom data SiKumbang. Lima kriteria inti (luas bangunan, luas tanah, waktu
+ * ke sekolah, pasar, faskes) tidak tersentuh, jadi peringkat bawaan tetap sama dengan naskah.
+ * Perumahan yang tidak ditemukan lagi di SiKumbang dibiarkan memakai data terakhirnya.
+ */
+export const maxDuration = 60;
+
+export type RingkasanSikumbang = {
+  disimpan: boolean;
+  diperiksa: number;
+  ditemukan: number;
+  berubah: { nama: string; sebelum: string; sesudah: string }[];
+  tidakDitemukan: string[];
+  tanpaKode: string[];
+};
+
+const rupiah = (h: number | null) => (h === null ? "harga ?" : `Rp${Math.round(h / 1e6)} jt`);
+
+function ringkas(unit: number | null | undefined, tipe: DataSikumbang["tipeSubsidi"] | undefined) {
+  const t = (tipe ?? []).map((x) => `${x.lb}/${x.lt} ${rupiah(x.harga)}`).join(", ");
+  return `${typeof unit === "number" ? unit : "?"} unit · ${tipe?.length ?? 0} tipe${t ? ` (${t})` : ""}`;
+}
+
+export async function POST(request: Request) {
+  if (!(await adaSesiAdmin())) return NextResponse.json({ pesan: "Sesi admin tidak ada." }, { status: 401 });
+  let coba = false;
+  try {
+    coba = Boolean(((await request.json()) as { coba?: unknown }).coba);
+  } catch {
+    // Badan kosong berarti simpan.
+  }
+
+  let sk: Map<string, DataSikumbang>;
+  try {
+    sk = await ambilSemuaSikumbang();
+  } catch (e) {
+    const pesan = e instanceof GalatSikumbang ? e.message : "Data SiKumbang gagal diambil.";
+    return NextResponse.json({ pesan }, { status: 502 });
+  }
+
+  const pr = await bacaPerubahan();
+  const hasil: RingkasanSikumbang = {
+    disimpan: false, diperiksa: 0, ditemukan: 0, berubah: [], tidakDitemukan: [], tanpaKode: [],
+  };
+  const simpan: { id: string; data: DataSikumbang }[] = [];
+  for (const p of gabungBaris(semuaBaris(), pr)) {
+    hasil.diperiksa++;
+    if (!p.kodeSikumbang) {
+      hasil.tanpaKode.push(p.nama);
+      continue;
+    }
+    const d = sk.get(p.kodeSikumbang);
+    if (!d) {
+      hasil.tidakDitemukan.push(p.nama);
+      continue;
+    }
+    hasil.ditemukan++;
+    // Foto perumahan penelitian tetap dari arsip lokal yang sudah dipilah; hanya tambahan admin
+    // yang memakai foto SiKumbang, seperti saat kodenya pertama diisi.
+    simpan.push({ id: p.id, data: d });
+    const sebelum = ringkas(p.unitDitawarkan, p.tipeSubsidi);
+    const sesudah = ringkas(d.unitDitawarkan, d.tipeSubsidi);
+    if (sebelum !== sesudah) hasil.berubah.push({ nama: p.nama, sebelum, sesudah });
+  }
+
+  if (!coba && simpan.length > 0) {
+    await simpanSikumbang(simpan, `${simpan.length} perumahan, ${hasil.berubah.length} berubah`);
+    hasil.disimpan = true;
+  }
+  return NextResponse.json(hasil);
+}

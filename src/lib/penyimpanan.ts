@@ -80,6 +80,7 @@ export async function bacaPerubahan(): Promise<Perubahan> {
     nonaktif: [],
     tambahan: [],
     bobotTambahan: Object.fromEntries(bobot.map((b) => [b.kunci, Number(b.bobot)])) as Partial<Record<KunciKriteria, number>>,
+    sikumbang: {},
     riwayat: riwayat.map((r) => ({ waktu: new Date(r.waktu).toISOString(), aksi: r.aksi, nama: r.nama })),
     diubahPada: riwayat[0] ? new Date(riwayat[0].waktu).toISOString() : null,
   };
@@ -116,6 +117,10 @@ export async function bacaPerubahan(): Promise<Perubahan> {
     const a = ASLI.get(r.id);
     if (!a) continue;
     if (r.dihapus) hasil.nonaktif.push(r.id);
+    if (r.data_sikumbang) {
+      const d = r.data_sikumbang;
+      hasil.sikumbang[r.id] = { unitDitawarkan: d.unitDitawarkan, tipeSubsidi: d.tipeSubsidi, diambil: d.diambil };
+    }
     const u: UbahanPerumahan = {};
     for (const f of ["nama", "developer", "kecamatan", "desa"] as const) if (kini[f] !== a[f]) u[f] = kini[f];
     for (const f of ["harga", "luasBangunan", "luasLahan"] as const) if (!sama(kini[f], a[f])) u[f] = kini[f];
@@ -207,6 +212,21 @@ export async function ubahPerumahan(id: string, isi: IsianPerumahan, lokasi: Lok
   }
   perintah.push(catatQ(aksi, isi.nama));
   await q.transaction(perintah);
+}
+
+/**
+ * Menyimpan hasil "Perbarui dari SiKumbang" untuk banyak perumahan sekaligus. Hanya kolom data
+ * SiKumbang yang disentuh; nama, luas, harga, lokasi, dan waktu tempuh tidak berubah.
+ */
+export async function simpanSikumbang(daftar: { id: string; data: DataSikumbang }[], catatan: string) {
+  const q = sql();
+  await q.transaction([
+    ...daftar.map(({ id, data }) => q`
+      UPDATE perumahan SET data_sikumbang = ${JSON.stringify(data)}::jsonb,
+        unit_ditawarkan = ${data.unitDitawarkan}, jumlah_tipe = ${data.tipeSubsidi.length}
+      WHERE id = ${id}`),
+    catatQ("Memperbarui data dari SiKumbang", catatan),
+  ]);
 }
 
 /** Menyalin ulang nilai data penelitian ke baris perumahan dan waktu tempuhnya. */

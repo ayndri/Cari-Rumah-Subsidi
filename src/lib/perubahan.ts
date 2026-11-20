@@ -1,5 +1,6 @@
 import type { Agama, Kriteria, KunciKriteria, Moda, Perumahan } from "./tipe";
 import type { PerumahanLengkap } from "./data";
+import type { TipeSubsidi } from "./sikumbang";
 
 /**
  * Perubahan yang disimpan admin di atas data penelitian.
@@ -43,6 +44,9 @@ export type PerumahanTambahan = PerumahanLengkap & { ditambahPada: string };
 
 export type Riwayat = { waktu: string; aksi: string; nama: string };
 
+/** Tipe dan unit subsidi terbaru dari tombol "Perbarui dari SiKumbang" untuk perumahan penelitian. */
+export type SikumbangTerbaru = { unitDitawarkan: number | null; tipeSubsidi: TipeSubsidi[]; diambil: string };
+
 export type Perubahan = {
   perumahan: Record<string, UbahanPerumahan>;
   /** id perumahan data penelitian yang dihapus admin; dapat dipulihkan. */
@@ -50,6 +54,11 @@ export type Perubahan = {
   tambahan: PerumahanTambahan[];
   /** Bobot dasar kriteria tambahan yang diubah admin. Kriteria inti tidak bisa diubah. */
   bobotTambahan: Partial<Record<KunciKriteria, number>>;
+  /**
+   * Tipe dan unit subsidi perumahan penelitian yang diperbarui admin dari SiKumbang. Lima kriteria
+   * inti tidak tersentuh, jadi peringkat bawaan (Tabel 4.7) tetap sama dengan naskah.
+   */
+  sikumbang: Record<string, SikumbangTerbaru>;
   riwayat: Riwayat[];
   diubahPada: string | null;
 };
@@ -59,6 +68,7 @@ export const PERUBAHAN_KOSONG: Perubahan = {
   nonaktif: [],
   tambahan: [],
   bobotTambahan: {},
+  sikumbang: {},
   riwayat: [],
   diubahPada: null,
 };
@@ -82,7 +92,12 @@ export const BATAS = {
 } as const;
 
 /** Satu baris lengkap setelah perubahan admin diterapkan. */
-export function terapkanKeBaris(p: PerumahanLengkap, pr: Perubahan): PerumahanLengkap {
+export function terapkanKeBaris(asal: PerumahanLengkap, pr: Perubahan): PerumahanLengkap {
+  // ?. karena peramban bisa menerima /api/perubahan versi lama yang belum punya kolom ini.
+  const s = pr.sikumbang?.[asal.id];
+  const p: PerumahanLengkap = s
+    ? { ...asal, unitDitawarkan: s.unitDitawarkan, jumlahTipe: s.tipeSubsidi.length, tipeSubsidi: s.tipeSubsidi }
+    : asal;
   const u = pr.perumahan[p.id];
   if (!u) return p;
   const lb = u.luasBangunan ?? p.luasBangunan;

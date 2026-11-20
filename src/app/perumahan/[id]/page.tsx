@@ -218,7 +218,13 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
           )}
           {p.spesifikasi && (
             <p className="mt-2 text-xs text-teks-redup">
-              Data tipe rumah subsidi dan jumlah unit dari SiKumbang Tapera, diambil 19 Oktober 2026.
+              Data tipe rumah subsidi dan jumlah unit dari SiKumbang Tapera, diambil{" "}
+              {pr.sikumbang[id]
+                ? new Date(pr.sikumbang[id].diambil).toLocaleDateString("id-ID", {
+                    day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta",
+                  })
+                : "19 Oktober 2026"}
+              .
             </p>
           )}
 
