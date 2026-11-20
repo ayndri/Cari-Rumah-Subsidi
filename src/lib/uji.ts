@@ -97,19 +97,24 @@ export type JawabanUji = KirimanUji & HasilSistem & { id: number; waktu: string 
  * tanpa tempat kerja. Aturan bobotnya sama dengan halaman cari: bobot AHP selama tidak ada
  * yang ditandai paling penting, bobot ROC berjenjang begitu ada.
  */
-export function peringkatUntuk(
-  moda: Moda,
-  tingkat: Record<string, TingkatPenting>,
-  pr: Perubahan,
-  agama: Agama | null = null,
-): BarisPeringkat[] {
-  const aktif = kriteriaBerlaku(KRITERIA, pr).filter(
+/** Kriteria yang dihitung untuk pengaturan responden ini, urutannya sama dengan daftar kriteria. */
+export function kriteriaAktifUji(tingkat: Record<string, TingkatPenting>, pr: Perubahan, agama: Agama | null) {
+  return kriteriaBerlaku(KRITERIA, pr).filter(
     (k) =>
       (tingkat[k.kunci] ?? "abaikan") !== "abaikan" &&
       !k.butuhTitikAcuan &&
       !k.bukanUji &&
       (!k.butuhAgama || agama !== null),
   );
+}
+
+export function peringkatUntuk(
+  moda: Moda,
+  tingkat: Record<string, TingkatPenting>,
+  pr: Perubahan,
+  agama: Agama | null = null,
+): BarisPeringkat[] {
+  const aktif = kriteriaAktifUji(tingkat, pr, agama);
   const adaPaling = aktif.some((k) => tingkat[k.kunci] === "paling");
   const bobot = adaPaling ? bobotDariKepentingan(aktif, tingkat) : bobotDariAHP(aktif);
   const semua = gabungBaris(semuaBaris(), pr).map((b) => barisKePerumahan(b, moda, null, agama));

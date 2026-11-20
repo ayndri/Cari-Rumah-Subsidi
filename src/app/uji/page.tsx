@@ -1,12 +1,14 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import Header from "@/components/Header";
-import { AGAMA, keMenit, MODA, semuaBaris } from "@/lib/data";
-import { gabungBaris, PERUBAHAN_KOSONG, type Perubahan } from "@/lib/perubahan";
-import { KUNCI_SIMPAN, KUNCI_UJI, SEMUA_KECAMATAN, SIMPANAN_AWAL, type Simpanan } from "@/lib/pilihan";
-import type { Agama, Moda, TingkatPenting } from "@/lib/tipe";
+import HasilRekomendasi from "@/components/HasilRekomendasi";
+import PilihKepentingan from "@/components/PilihKepentingan";
+import { keMenit, KRITERIA, MODA, semuaBaris } from "@/lib/data";
+import { gabungBaris, kriteriaBerlaku, PERUBAHAN_KOSONG, type Perubahan } from "@/lib/perubahan";
+import { KUNCI_UJI, SEMUA_KECAMATAN, TINGKAT_AWAL } from "@/lib/pilihan";
+import type { Agama, KunciKriteria, Moda, TingkatPenting } from "@/lib/tipe";
 import {
   HARGA_SETARA,
   KANDIDAT,
@@ -14,20 +16,33 @@ import {
   PERCAYA,
   PILIHAN,
   SUS,
+  kriteriaAktifUji,
   peringkatUntuk,
   type Identitas,
   type KirimanUji,
 } from "@/lib/uji";
 
+/** Leaflet membaca `window` saat dimuat, jadi peta hanya dirender di peramban. */
+const PetaLeaflet = dynamic(() => import("@/components/PetaLeaflet"), {
+  ssr: false,
+  loading: () => (
+    <div className="grid h-full place-items-center rounded-[var(--radius-kartu)] border border-garis bg-permukaan-2">
+      <p className="text-sm text-teks-redup">Memuat peta…</p>
+    </div>
+  ),
+});
+
 /**
  * Uji penerimaan, satu responden per tab. Urutannya dikunci:
- *   pembuka -> urutkan (Bagian A) -> pengaturan (Bagian B, di halaman cari) -> cek -> nilai (Bagian C) -> selesai
+ *   pembuka -> urutkan (Bagian A) -> pakai (Bagian B) -> nilai (Bagian C) -> selesai
  *
- * Bagian A harus selesai sebelum halaman cari dibuka, supaya urutan responden tidak terpengaruh
- * rekomendasi sistem. Pengaturan Bagian B dibaca langsung dari simpanan halaman cari, jadi tidak
- * ada yang perlu disalin dengan tangan.
+ * Bagian A harus selesai sebelum rekomendasi tampil, supaya urutan responden tidak terpengaruh
+ * sistem. Sejak 20 November 2026 (permintaan dosen pembimbing) Bagian B tampil langsung di halaman
+ * ini dengan panel kepentingan, hasil, dan peta yang sama dengan halaman cari, tanpa pindah ke
+ * /cari lalu kembali ke layar "Ini pengaturan terakhirmu?". Perhitungannya tidak berubah:
+ * peringkatUntuk() yang sama dipakai di layar dan di server.
  */
-type Tahap = "pembuka" | "urutkan" | "pengaturan" | "cek" | "nilai" | "selesai";
+type Tahap = "pembuka" | "urutkan" | "pakai" | "nilai" | "selesai";
 
 type Keadaan = {
   tahap: Tahap;
@@ -37,8 +52,8 @@ type Keadaan = {
   urutan: string[];
   alasan: string;
   mulai: number;
-  moda: Moda | null;
-  tingkat: Record<string, TingkatPenting> | null;
+  moda: Moda;
+  tingkat: Record<string, TingkatPenting>;
   agama: Agama | null;
   limaDilihat: string[];
   sus: (number | null)[];
@@ -54,8 +69,8 @@ const AWAL: Keadaan = {
   urutan: [],
   alasan: "",
   mulai: 0,
-  moda: null,
-  tingkat: null,
+  moda: "motor",
+  tingkat: Object.fromEntries(KRITERIA_UJI.map((k) => [k.kunci, TINGKAT_AWAL[k.kunci] ?? "abaikan"])),
   agama: null,
   limaDilihat: [],
   sus: SUS.map(() => null),
@@ -67,14 +82,6 @@ const AWAL: Keadaan = {
 const juta = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 1 });
 const km = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 1 });
 
-function bacaCari(): Simpanan | null {
-  try {
-    return JSON.parse(sessionStorage.getItem(KUNCI_SIMPAN) ?? "null") as Simpanan | null;
-  } catch {
-    return null;
-  }
-}
-
 const kotak = "rounded-[var(--radius-kartu)] border border-garis bg-permukaan p-4 sm:p-5";
 const tombolUtama =
   "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-kecil)] bg-hutan px-5 text-sm font-semibold text-di-atas-hutan transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40";
@@ -82,11 +89,9 @@ const tombolKedua =
   "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-kecil)] border border-garis-kuat px-4 text-sm transition hover:bg-permukaan-2";
 
 export default function UjiPenerimaan() {
-  const router = useRouter();
   const [k, setK] = useState<Keadaan>(AWAL);
   const [siap, setSiap] = useState(false);
   const [perubahan, setPerubahan] = useState<Perubahan>(PERUBAHAN_KOSONG);
-  const [cari, setCari] = useState<Simpanan | null>(null);
   const [mengirim, setMengirim] = useState(false);
   const [galat, setGalat] = useState("");
 
@@ -97,16 +102,25 @@ export default function UjiPenerimaan() {
       .catch(() => {});
   }, []);
 
-  // Dipulihkan setelah hidrasi. Kembali dari halaman cari berarti Bagian B selesai.
+  // Dipulihkan setelah hidrasi, misalnya sesudah responden membuka rincian perumahan lalu kembali.
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- sessionStorage hanya ada di peramban */
     try {
-      const s = JSON.parse(sessionStorage.getItem(KUNCI_UJI) ?? "null") as Keadaan | null;
-      if (s) setK({ ...AWAL, ...s, tahap: s.tahap === "pengaturan" ? "cek" : s.tahap });
+      const s = JSON.parse(sessionStorage.getItem(KUNCI_UJI) ?? "null") as
+        | (Omit<Keadaan, "tahap" | "moda" | "tingkat"> & {
+            tahap: string;
+            moda: Moda | null;
+            tingkat: Keadaan["tingkat"] | null;
+          })
+        | null;
+      if (s) {
+        // Tahap lama (sebelum 20 Nov): "pengaturan" dan "cek" sekarang satu tahap "pakai".
+        const tahap = (s.tahap === "pengaturan" || s.tahap === "cek" ? "pakai" : s.tahap) as Tahap;
+        setK({ ...AWAL, ...s, tahap, moda: s.moda ?? AWAL.moda, tingkat: s.tingkat ?? AWAL.tingkat });
+      }
     } catch {
       // Simpanan rusak: mulai dari awal.
     }
-    setCari(bacaCari());
     setSiap(true);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
@@ -134,24 +148,17 @@ export default function UjiPenerimaan() {
   function mulaiBaru() {
     try {
       sessionStorage.removeItem(KUNCI_UJI);
-      sessionStorage.removeItem(KUNCI_SIMPAN);
     } catch {}
-    setCari(null);
     setGalat("");
     setK(AWAL);
   }
 
   function keBagianB() {
-    // Halaman cari dimulai dari pengaturan bawaan untuk setiap responden.
-    try {
-      sessionStorage.setItem(KUNCI_SIMPAN, JSON.stringify(SIMPANAN_AWAL));
-      sessionStorage.setItem(KUNCI_UJI, JSON.stringify({ ...k, tahap: "pengaturan" }));
-    } catch {}
-    router.push("/cari");
+    // Setiap responden mulai dari pengaturan bawaan yang sama.
+    ubah({ tahap: "pakai", moda: AWAL.moda, tingkat: AWAL.tingkat, agama: null, limaDilihat: [] });
   }
 
   async function kirim() {
-    if (!k.moda || !k.tingkat) return;
     setMengirim(true);
     setGalat("");
     const isi: KirimanUji = {
@@ -176,9 +183,6 @@ export default function UjiPenerimaan() {
       });
       const d = (await r.json()) as { id?: number; pesan?: string };
       if (!r.ok || !d.id) throw new Error(d.pesan ?? "Jawaban belum tersimpan.");
-      try {
-        sessionStorage.removeItem(KUNCI_SIMPAN);
-      } catch {}
       ubah({ tahap: "selesai", idTersimpan: d.id });
     } catch (e) {
       setGalat((e as Error).message || "Jawaban belum tersimpan. Periksa internet lalu coba lagi.");
@@ -198,22 +202,24 @@ export default function UjiPenerimaan() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header jejak="Uji coba" />
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6 sm:px-6">
+      <main
+        className={[
+          "mx-auto w-full flex-1 px-4 py-6 sm:px-6",
+          k.tahap === "pakai" ? "max-w-[1500px]" : "max-w-4xl",
+        ].join(" ")}
+      >
         <Langkah tahap={k.tahap} />
 
         {k.tahap === "pembuka" && <Pembuka k={k} ubah={ubah} />}
         {k.tahap === "urutkan" && <Urutkan k={k} ubah={ubah} baris={baris} lanjut={keBagianB} />}
-        {k.tahap === "cek" && (
-          <Cek
-            cari={cari}
+        {k.tahap === "pakai" && (
+          <Pakai
+            k={k}
+            ubah={ubah}
             perubahan={perubahan}
-            kembali={() => {
-              try {
-                sessionStorage.setItem(KUNCI_UJI, JSON.stringify({ ...k, tahap: "pengaturan" }));
-              } catch {}
-              router.push("/cari");
-            }}
-            benar={(moda, tingkat, agama, lima) => ubah({ tahap: "nilai", moda, tingkat, agama, limaDilihat: lima })}
+            lanjut={(lima) =>
+              ubah({ tahap: "nilai", limaDilihat: lima, agama: k.tingkat.ibadah === "abaikan" ? null : k.agama })
+            }
           />
         )}
         {k.tahap === "nilai" && <Nilai k={k} ubah={ubah} kirim={kirim} mengirim={mengirim} galat={galat} />}
@@ -253,7 +259,7 @@ function Langkah({ tahap }: { tahap: Tahap }) {
   const daftar: { t: Tahap[]; label: string }[] = [
     { t: ["pembuka"], label: "Data diri" },
     { t: ["urutkan"], label: "A. Urutkan" },
-    { t: ["pengaturan", "cek"], label: "B. Pakai website" },
+    { t: ["pakai"], label: "B. Pakai website" },
     { t: ["nilai"], label: "C. Penilaian" },
   ];
   const aktif = daftar.findIndex((d) => d.t.includes(tahap));
@@ -376,6 +382,13 @@ function Pembuka({ k, ubah }: { k: Keadaan; ubah: (b: Partial<Keadaan>) => void 
 
 // ------------------------------------------------------------------ Bagian A
 type Baris = { kode: string; p: ReturnType<typeof semuaBaris>[number] | undefined };
+type Fasilitas = "sekolah" | "pasar" | "faskes" | "ibadah";
+const FASILITAS: [Fasilitas, string][] = [
+  ["sekolah", "Sekolah"],
+  ["pasar", "Pasar / pertokoan"],
+  ["faskes", "Fasilitas kesehatan"],
+  ["ibadah", "Tempat ibadah"],
+];
 
 function Kartu({ b, nomor, onKetuk }: { b: Baris; nomor: number | null; onKetuk: () => void }) {
   const p = b.p;
@@ -386,13 +399,25 @@ function Kartu({ b, nomor, onKetuk }: { b: Baris; nomor: number | null; onKetuk:
       </div>
     );
   }
-  const waktu = (m: Moda, f: "sekolah" | "pasar" | "faskes" | "ibadah") => {
+  const detik = (m: Moda, f: Fasilitas) => {
     // Kartu tidak tahu agama responden, jadi tempat ibadah ditampilkan yang terdekat dari
     // agama apa pun, sama dengan kartu yang dipakai responden sebelum 1 Oktober 2026.
     const w = p.waktu[m];
     const d = f === "ibadah" ? Math.min(...Object.values(w.ibadah ?? {})) : w[f];
-    return Number.isFinite(d) ? `${keMenit(d)} menit` : "–";
+    return typeof d === "number" && Number.isFinite(d) ? d : null;
   };
+  const waktu = (m: Moda, f: Fasilitas) => {
+    const d = detik(m, f);
+    return d === null ? "–" : `${keMenit(d)} menit`;
+  };
+  // Permintaan dosen pembimbing (20 Nov 2026): fasilitas yang paling cepat dicapai di atas.
+  // Patokannya sepeda motor, mobil sebagai pemecah seri; yang tidak ada datanya paling bawah.
+  const urutFasilitas = [...FASILITAS].sort(([a], [b]) => {
+    const x = detik("motor", a) ?? Infinity;
+    const y = detik("motor", b) ?? Infinity;
+    if (x !== y) return x - y;
+    return (detik("mobil", a) ?? Infinity) - (detik("mobil", b) ?? Infinity);
+  });
   const desa = p.desa.toLowerCase().replace(/\b\w/g, (h) => h.toUpperCase());
   const peta = `https://www.google.com/maps/search/?api=1&query=${p.latitude},${p.longitude}`;
   return (
@@ -432,10 +457,10 @@ function Kartu({ b, nomor, onKetuk }: { b: Baris; nomor: number | null; onKetuk:
         </span>
       </span>
       <span className="mt-3 grid grid-cols-[1fr_auto_auto] gap-x-4 border-t border-garis pt-2 text-xs">
-        <span className="text-teks-redup">Waktu tempuh ke</span>
+        <span className="text-teks-redup">Waktu tempuh ke (tercepat di atas)</span>
         <span className="text-teks-redup">Motor</span>
         <span className="text-teks-redup">Mobil</span>
-        {([["sekolah", "Sekolah"], ["pasar", "Pasar / pertokoan"], ["faskes", "Fasilitas kesehatan"], ["ibadah", "Tempat ibadah"]] as const).map(
+        {urutFasilitas.map(
           ([f, nama]) => (
             <span key={f} className="contents">
               <span>{nama}</span>
@@ -525,90 +550,169 @@ function Urutkan({
           className="mt-1 w-full rounded-[var(--radius-kecil)] border border-garis-kuat bg-permukaan px-3 py-2 text-sm" />
 
         <button type="button" disabled={u.length !== baris.length || !semuaAda} onClick={lanjut} className={`${tombolUtama} mt-4`}>
-          Urutan sudah pas, buka website (Bagian B)
+          Urutan sudah pas, lanjut ke Bagian B
         </button>
         <Kurang judul="Belum bisa lanjut. Perumahan yang belum diberi nomor:" isi={belum} />
         <p className="mt-2 text-xs text-teks-redup">
-          Setelah ini urutan tidak bisa diubah lagi. Di website, pilih kendaraan dan atur seberapa penting tiap hal
-          sesukamu. Pilihanmu tersimpan otomatis. Kalau sudah, tekan tombol kuning <b>Selesai</b> di
-          bagian atas.
+          Setelah ini urutan tidak bisa diubah lagi. Rekomendasi website langsung tampil di halaman ini: pilih
+          kendaraan dan atur seberapa penting tiap hal sesukamu, hasilnya ikut berubah. Kalau sudah, tekan
+          <b> Selesai, lanjut ke Bagian C</b>.
         </p>
       </div>
     </section>
   );
 }
 
-// ------------------------------------------------------------------ Bagian B: memeriksa pengaturan
-const LABEL_TINGKAT: Record<TingkatPenting, string> = {
-  abaikan: "Tidak dinilai",
-  penting: "Penting",
-  paling: "Paling penting",
-};
+// ------------------------------------------------------------------ Bagian B: memakai website
+const BATAS_KRITERIA = 7;
 
-function Cek({
-  cari, perubahan, kembali, benar,
+function Pakai({
+  k, ubah, perubahan, lanjut,
 }: {
-  cari: Simpanan | null;
+  k: Keadaan;
+  ubah: (b: Partial<Keadaan>) => void;
   perubahan: Perubahan;
-  kembali: () => void;
-  benar: (moda: Moda, tingkat: Record<string, TingkatPenting>, agama: Agama | null, lima: string[]) => void;
+  lanjut: (lima: string[]) => void;
 }) {
-  const s = cari ?? SIMPANAN_AWAL;
-  const agama = s.agama ?? null;
-  // Sama dengan halaman cari: tempat ibadah tidak dihitung selama agama belum dipilih.
-  const tingkat = Object.fromEntries(
-    KRITERIA_UJI.map((k) => [
-      k.kunci,
-      (k.butuhAgama && !agama ? "abaikan" : (s.tingkat[k.kunci] ?? "abaikan")) as TingkatPenting,
-    ]),
+  const [idTerpilih, setIdTerpilih] = useState<string | null>(null);
+  // Tempat kerja dan kriteria di luar uji tidak ditawarkan: kartu Bagian A tidak memuatnya.
+  const kriteria = useMemo(
+    () => kriteriaBerlaku(KRITERIA, perubahan).filter((x) => !x.butuhTitikAcuan && !x.bukanUji),
+    [perubahan],
   );
-  const lima = peringkatUntuk(s.moda, tingkat, perubahan, agama).slice(0, 5).map((b) => b.perumahan.nama);
-  const namaAgama = AGAMA.find((a) => a.nilai === agama)?.label;
-  const masalah: string[] = [];
-  if (s.kecamatan !== SEMUA_KECAMATAN) masalah.push(`Kecamatan masih ${s.kecamatan}. Kembalikan ke Semua Kecamatan.`);
-  if (s.tempatKerja) masalah.push("Tempat kerja masih terisi. Hapus dulu tempat kerjanya.");
-  const namaModa = MODA.find((m) => m.nilai === s.moda)?.label ?? s.moda;
+  const aktif = useMemo(() => kriteriaAktifUji(k.tingkat, perubahan, k.agama), [k.tingkat, perubahan, k.agama]);
+  const peringkat = useMemo(
+    () => peringkatUntuk(k.moda, k.tingkat, perubahan, k.agama),
+    [k.moda, k.tingkat, perubahan, k.agama],
+  );
+  const paling = aktif.filter((x) => k.tingkat[x.kunci] === "paling");
+  const namaModa = MODA.find((m) => m.nilai === k.moda)?.label ?? k.moda;
+  const adaPerubahan = KRITERIA_UJI.some((x) => k.tingkat[x.kunci] !== AWAL.tingkat[x.kunci]);
+
+  // Aturan sama dengan halaman cari: 2 sampai 7 hal yang dinilai.
+  function ubahTingkat(kunci: KunciKriteria, nilai: TingkatPenting) {
+    const sekarang = k.tingkat[kunci] ?? "abaikan";
+    if (sekarang === nilai) return;
+    const jumlah = Object.values(k.tingkat).filter((t) => t !== "abaikan").length;
+    if (sekarang === "abaikan" && jumlah >= BATAS_KRITERIA) return;
+    if (nilai === "abaikan" && jumlah <= 2) return;
+    ubah({ tingkat: { ...k.tingkat, [kunci]: nilai } });
+  }
 
   return (
-    <section className={kotak}>
-      <h1 className="judul text-2xl font-semibold">Bagian B. Ini pengaturan terakhirmu?</h1>
-      <p className="mt-2 text-sm text-teks-redup">
-        Pengaturan ini dibaca langsung dari halaman pencarian yang barusan kamu pakai. Kalau sudah sesuai, tekan
-        <b className="text-teks"> Benar, lanjut ke Bagian C</b>. Kalau mau mengubah, tekan <b className="text-teks">Kembali
-        ke pencarian</b>.
-      </p>
+    <section>
+      <div className={kotak}>
+        <h1 className="judul text-2xl font-semibold">Bagian B. Coba websitenya</h1>
+        <ol className="mt-2 flex flex-col gap-1 text-sm text-teks-redup">
+          <li><b className="text-teks">1.</b> Pilih kendaraan yang sehari-hari kamu pakai.</li>
+          <li><b className="text-teks">2.</b> Atur seberapa penting tiap hal di kolom kiri. Rekomendasinya langsung berubah.</li>
+          <li>
+            <b className="text-teks">3.</b> Kalau sudah cocok, tekan <b className="text-teks">Selesai, lanjut ke Bagian C</b> di
+            paling bawah.
+          </li>
+        </ol>
+      </div>
 
-      <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm">
-        <dt className="text-teks-redup">Kendaraan</dt>
-        <dd className="font-medium">{namaModa}</dd>
-        {KRITERIA_UJI.map((k) => (
-          <div key={k.kunci} className="contents">
-            <dt className="text-teks-redup">{k.nama}</dt>
-            <dd className={tingkat[k.kunci] === "abaikan" ? "text-teks-redup" : "font-medium"}>
-              {LABEL_TINGKAT[tingkat[k.kunci]]}
-              {k.butuhAgama && tingkat[k.kunci] !== "abaikan" && namaAgama && ` (${namaAgama})`}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <h2 className="mt-5 text-sm font-semibold">Lima rekomendasi yang tampil untukmu</h2>
-      <ol className="mt-1 list-decimal pl-5 text-sm">
-        {lima.map((n) => <li key={n}>{n}</li>)}
-      </ol>
-
-      {masalah.length > 0 && (
-        <div role="alert" className="mt-4 rounded-[var(--radius-kecil)] border border-amber/40 bg-amber-latar p-3 text-sm">
-          {masalah.map((m) => <p key={m}>{m}</p>)}
+      <fieldset className="mt-4 max-w-sm">
+        <legend className="text-sm font-medium">Sehari-hari pergi naik</legend>
+        <div className="mt-1 flex gap-1 rounded-[var(--radius-kecil)] bg-permukaan-2 p-1">
+          {MODA.map((m) => (
+            <button
+              key={m.nilai}
+              type="button"
+              onClick={() => ubah({ moda: m.nilai })}
+              aria-pressed={k.moda === m.nilai}
+              title={m.keterangan}
+              className={[
+                "inline-flex min-h-11 flex-1 items-center justify-center rounded-[var(--radius-kecil)] px-3 text-sm whitespace-nowrap transition sm:min-h-9",
+                k.moda === m.nilai
+                  ? "bg-pilih font-semibold text-di-atas-pilih"
+                  : "text-teks-redup hover:bg-garis hover:text-teks",
+              ].join(" ")}
+            >
+              {m.label}
+            </button>
+          ))}
         </div>
-      )}
+      </fieldset>
 
-      <div className="mt-5 flex flex-wrap gap-3">
-        <button type="button" disabled={masalah.length > 0} className={tombolUtama} onClick={() => benar(s.moda, tingkat, tingkat.ibadah === "abaikan" ? null : agama, lima)}>
-          Benar, lanjut ke Bagian C
-        </button>
-        <button type="button" className={tombolKedua} onClick={kembali}>
-          Kembali ke pencarian
+      <a
+        href="#judul-hasil"
+        className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-daun underline underline-offset-4 lg:hidden"
+      >
+        Lihat hasilnya
+      </a>
+
+      <div className="mt-4 grid items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)_minmax(0,1fr)]">
+        <aside className="lg:sticky lg:top-4 lg:row-span-2 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:[scrollbar-width:thin] xl:row-span-1">
+          <PilihKepentingan
+            semuaKriteria={kriteria}
+            tingkat={k.tingkat}
+            adaPerubahan={adaPerubahan}
+            onUbah={ubahTingkat}
+            onSetelUlang={() => ubah({ tingkat: AWAL.tingkat })}
+            agama={k.agama}
+            onUbahAgama={(a: Agama | null) =>
+              // Tanpa agama kriteria ini tidak bisa dihitung, jadi dimatikan sekalian.
+              ubah(a ? { agama: a } : { agama: null, tingkat: { ...k.tingkat, ibadah: "abaikan" } })
+            }
+          />
+        </aside>
+
+        <section
+          aria-labelledby="judul-hasil"
+          className="flex flex-col gap-3 lg:col-start-2 lg:row-start-2 xl:row-start-1"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <h2 id="judul-hasil" className="judul scroll-mt-4 text-lg font-semibold">
+              Rumah yang cocok
+            </h2>
+            <p className="text-sm text-teks-redup">Lima teratas dari {peringkat.length} perumahan</p>
+          </div>
+          <p className="-mt-2 text-sm text-teks-redup">
+            {paling.length > 0 ? (
+              <>
+                Paling penting buatmu:{" "}
+                <span className="font-medium text-teks">{paling.map((x) => x.nama.toLowerCase()).join(", ")}</span>
+              </>
+            ) : (
+              "Mengikuti penilaian calon pembeli yang mengisi kuesioner"
+            )}
+            {" · "}
+            {aktif.length} hal dinilai · {namaModa}
+          </p>
+          <HasilRekomendasi
+            status="siap"
+            peringkat={peringkat}
+            kriteriaAktif={aktif}
+            idTerpilih={idTerpilih}
+            kecamatan={SEMUA_KECAMATAN}
+            onPilih={setIdTerpilih}
+            onSetelUlangKecamatan={() => {}}
+            onCobaLagi={() => {}}
+            agama={k.agama}
+          />
+        </section>
+
+        <section
+          aria-label="Peta sebaran perumahan"
+          className="h-[55vh] min-h-[320px] lg:col-start-2 lg:row-start-1 lg:h-[380px] xl:sticky xl:top-4 xl:col-start-3 xl:h-[calc(100vh-2rem)]"
+        >
+          <PetaLeaflet peringkat={peringkat} idTerpilih={idTerpilih} onPilih={setIdTerpilih} tempatKerja={null} />
+        </section>
+      </div>
+
+      <div className={`${kotak} mt-6`}>
+        <p className="text-sm">
+          Sudah cocok? Pengaturan yang tampil di atas saat kamu menekan tombol ini yang dicatat sebagai jawaban
+          Bagian B.
+        </p>
+        <button
+          type="button"
+          className={`${tombolUtama} mt-3`}
+          onClick={() => lanjut(peringkat.slice(0, 5).map((b) => b.perumahan.nama))}
+        >
+          Selesai, lanjut ke Bagian C
         </button>
       </div>
     </section>

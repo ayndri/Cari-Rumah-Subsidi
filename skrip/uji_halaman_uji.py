@@ -2,9 +2,10 @@
 """
 uji_halaman_uji.py — pengujian menyeluruh halaman uji penerimaan (/uji) lewat peramban sungguhan.
 
-Tiga responden buatan menjalani seluruh alur dengan pengaturan berbeda, ditambah satu kasus
-salah (kecamatan disaring). Untuk tiap responden diperiksa:
-  1. Lima teratas di halaman cari (dibaca dari penanda peta) sama dengan yang ditampilkan /uji.
+Tiga responden buatan menjalani seluruh alur dengan pengaturan berbeda, ditambah satu responden
+di layar ponsel. Sejak 20 November 2026 Bagian B tampil di dalam /uji (tidak pindah ke /cari).
+Untuk tiap responden diperiksa:
+  1. Lima teratas di Bagian B (dibaca dari penanda peta) sama dengan hitungan Python.
   2. Urutan sistem yang disimpan server sama dengan hitungan Python yang terpisah
      (fix/07-uji-penerimaan/perangkingan_web.py), bukan disalin dari keluaran website.
   3. Ekspor CSV admin dapat diolah olah_uat.py tanpa baris [PERIKSA] atau [DILEWATI].
@@ -28,7 +29,7 @@ AKAR = Path(__file__).resolve().parent.parent
 INDUK = AKAR.parent
 UAT = INDUK / "fix" / "07-uji-penerimaan"
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3123"
-GAMBAR = INDUK / "fix" / "05-gambar-naskah" / "tangkapan-2026-09-29-uji"
+GAMBAR = INDUK / "fix" / "05-gambar-naskah" / "tangkapan-2026-11-20-uji"
 sys.path.insert(0, str(UAT))
 from perangkingan_web import peringkat  # noqa: E402
 
@@ -85,12 +86,23 @@ def urutkan(pg, urutan):
     for kode in urutan:
         pg.locator(f"button[aria-label^='Perumahan {kode},']").click()
     pg.click("button:has-text('Urutan sudah pas')")
-    pg.wait_for_url("**/cari")
+    pg.wait_for_selector("text=Bagian B. Coba websitenya")
+
+
+def baris_tercepat_dulu(pg) -> bool:
+    """Di setiap kartu Bagian A, waktu motor tidak pernah turun dari baris ke baris."""
+    for kartu in pg.locator("button[aria-label^='Perumahan ']").all():
+        teks = kartu.inner_text()
+        bagian = teks.split("tercepat di atas)", 1)[1]
+        menit = [int(m) for m in re.findall(r"(\d+) menit\s+(?:\d+ menit|–)", bagian)]
+        if menit != sorted(menit):
+            print("   kartu tidak urut:", menit)
+            return False
+    return True
 
 
 def atur_cari(pg, r):
-    pg.wait_for_selector("text=Pilihanmu tersimpan otomatis, tidak perlu menekan simpan")
-    pg.click(f"button:has-text('{r['moda']}')")
+    pg.click(f"button[aria-pressed]:has-text('{r['moda']}')")
     if any(k in r["ubah"] for k in ("Dekat pusat kabupaten", "Halamannya lega", "Dekat tempat ibadah")):
         pg.click("summary:has-text('Tambah hal lain')")
     if r.get("agama"):
@@ -131,43 +143,36 @@ with sync_playwright() as pw:
         isi_identitas(pg, r["nama"])
         if n == 0:
             pg.screenshot(path=str(GAMBAR / "uji-bagian-a.png"), full_page=False)
+            catat("Bagian A: waktu tempuh di kartu urut dari tercepat", baris_tercepat_dulu(pg))
         urutkan(pg, urutan)
+        catat(f"{r['nama']} Bagian B tetap di /uji", pg.url.rstrip("/").endswith("/uji"), pg.url)
         atur_cari(pg, r)
         dilihat = lima_peta(pg)
         if n == 1:
-            pg.screenshot(path=str(GAMBAR / "uji-bagian-b-cari.png"))
-        pg.click("a[href='/uji']:has-text('Selesai')")
-        pg.wait_for_selector("text=Ini pengaturan terakhirmu?")
-        cek = pg.locator("ol.list-decimal li").all_inner_texts()
-        catat(f"{r['nama']} lima teratas /cari = /uji", cek == dilihat, f"{dilihat}")
+            pg.screenshot(path=str(GAMBAR / "uji-bagian-b.png"))
+            # Muat ulang di tengah Bagian B: pengaturan tidak boleh hilang.
+            pg.reload()
+            pg.wait_for_selector("text=Bagian B. Coba websitenya")
+            catat("Muat ulang di Bagian B tidak mengulang", lima_peta(pg) == dilihat)
 
         py = peringkat("motor" if r["moda"] == "Sepeda motor" else "mobil", tingkat_dari(r), agama=r.get("agama"))
         nama_py = [p["nama"] for p in py[:5]]
-        catat(f"{r['nama']} lima teratas /cari = Python", [x.lower() for x in dilihat] == [x.lower() for x in nama_py],
+        catat(f"{r['nama']} lima teratas Bagian B = Python", [x.lower() for x in dilihat] == [x.lower() for x in nama_py],
               f"{nama_py}")
-        pg.click("button:has-text('Benar, lanjut ke Bagian C')")
+        pg.click("button:has-text('Selesai, lanjut ke Bagian C')")
         nilai_c(pg)
         id_uji.append(int(re.search(r"Nomor jawaban: (\d+)", pg.inner_text("main")).group(1)))
         ctx.close()
 
-    # Kasus salah: kecamatan disaring, Bagian B tidak boleh diteruskan.
+    # Responden di ponsel, pengaturan bawaan.
     ctx = br.new_context(viewport={"width": 390, "height": 844}, locale="id-ID", is_mobile=True, has_touch=True)
     pg = ctx.new_page()
-    isi_identitas(pg, "UJI-OTOMATIS-SALAH")
+    isi_identitas(pg, "UJI-OTOMATIS-HP")
     urutkan(pg, list(ID))
-    pg.select_option("#kecamatan", "Sooko")
-    pg.click("a[href='/uji']:has-text('Selesai')")
-    pg.wait_for_selector("text=Ini pengaturan terakhirmu?")
-    pg.screenshot(path=str(GAMBAR / "uji-bagian-b-salah-hp.png"), full_page=True)
-    tombol = pg.locator("button:has-text('Benar, lanjut ke Bagian C')")
-    catat("Kecamatan disaring ditolak", tombol.is_disabled() and pg.locator("text=Kecamatan masih Sooko").count() == 1)
-    pg.click("button:has-text('Kembali ke pencarian')")
-    pg.wait_for_url("**/cari")
-    pg.select_option("#kecamatan", "Semua Kecamatan")
-    pg.click("a[href='/uji']:has-text('Selesai')")
-    pg.wait_for_selector("text=Ini pengaturan terakhirmu?")
-    catat("Setelah dibetulkan boleh lanjut", pg.locator("button:has-text('Benar, lanjut ke Bagian C')").is_enabled())
-    pg.click("button:has-text('Benar, lanjut ke Bagian C')")
+    lima_peta(pg)
+    pg.screenshot(path=str(GAMBAR / "uji-bagian-b-hp.png"), full_page=True)
+    pg.click("button:has-text('Selesai, lanjut ke Bagian C')")
+    pg.wait_for_selector("text=Bagian C. Penilaian website")
     pg.screenshot(path=str(GAMBAR / "uji-bagian-c-hp.png"))
     nilai_c(pg)
     id_uji.append(int(re.search(r"Nomor jawaban: (\d+)", pg.inner_text("main")).group(1)))
