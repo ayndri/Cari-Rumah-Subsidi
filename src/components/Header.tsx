@@ -13,19 +13,32 @@ const MENU = [
   { href: "/cari", label: "Cari rumah" },
 ];
 
-export default function Header({ jejak }: { jejak?: string }) {
+/**
+ * `tanpaMenu` dipakai halaman uji: responden yang mengetuk menu keluar dari uji di tengah jalan,
+ * jadi menu dan tautan logo tidak ditampilkan di sana.
+ */
+export default function Header({ jejak, tanpaMenu = false }: { jejak?: string; tanpaMenu?: boolean }) {
   const sekarang = usePathname();
+  const merek = (
+    <>
+      <span className="judul block truncate text-base font-semibold sm:text-lg">Cari Rumah Subsidi</span>
+      <span className="block truncate text-xs opacity-75">{jejak ?? "Kabupaten Mojokerto"}</span>
+    </>
+  );
+
+  if (tanpaMenu) {
+    return (
+      <header className="border-b border-garis bg-hutan text-di-atas-hutan">
+        <div className="mx-auto max-w-[1500px] px-4 py-3 sm:px-6">{merek}</div>
+      </header>
+    );
+  }
 
   return (
     <header className="border-b border-garis bg-hutan text-di-atas-hutan">
       <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
         <Link href="/" className="min-w-0">
-          <span className="judul block truncate text-base font-semibold sm:text-lg">
-            Cari Rumah Subsidi
-          </span>
-          <span className="block truncate text-xs opacity-75">
-            {jejak ?? "Kabupaten Mojokerto"}
-          </span>
+          {merek}
         </Link>
 
         <nav aria-label="Menu utama" className="flex shrink-0 items-center gap-1">

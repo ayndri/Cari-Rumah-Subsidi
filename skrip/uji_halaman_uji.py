@@ -121,10 +121,14 @@ def tingkat_dari(r):
 
 
 def nilai_c(pg):
+    # Sesudah tiap jawaban layar bergulir sendiri ke butir berikutnya; tunggu guliran selesai
+    # supaya klik berikutnya tidak meleset (responden sungguhan juga perlu waktu membaca).
     for i in range(1, 11):
         pg.locator(f"input[aria-label='{i}: {random.randint(1, 5)}']").check(force=True)
+        pg.wait_for_timeout(700)
     for i in range(1, 4):
         pg.locator(f"input[aria-label='R{i}: {random.randint(1, 5)}']").check(force=True)
+        pg.wait_for_timeout(700)
     pg.click("button:has-text('Kirim jawaban')")
     pg.wait_for_selector("text=Terima kasih, jawabanmu sudah tersimpan.", timeout=20000)
 
