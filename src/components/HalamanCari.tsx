@@ -828,7 +828,14 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
                 agama={agama}
                 onUbahAgama={(a) => {
                   setAgama(a);
-                  if (!a) setUrut((lama) => lepasKriteria(lama, "ibadah"));
+                  // Begitu agamanya dipilih, kriterianya langsung dipakai, seperti tempat kerja dan tipe.
+                  setUrut((lama) =>
+                    !a
+                      ? lepasKriteria(lama, "ibadah")
+                      : lama.urutan.includes("ibadah")
+                        ? lama
+                        : aturTingkat(lama, "ibadah", "penting"),
+                  );
                 }}
                 catatanTitikAcuan={catatanKerja}
               />
