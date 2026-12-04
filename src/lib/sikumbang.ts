@@ -32,7 +32,7 @@ type TipeMentah = {
   status?: string; nama?: string; harga?: number | string; luasBangunan?: number; luasTanah?: number;
   kamarTidur?: number; fotoTampak?: string; fotoDenah?: string;
 };
-type LokasiMentah = { idLokasi: string; namaPerumahan?: string; nama?: string; jumlahUnit?: number; tipeRumah?: TipeMentah[] };
+export type LokasiMentah = { idLokasi: string; namaPerumahan?: string; nama?: string; jumlahUnit?: number; tipeRumah?: TipeMentah[] };
 
 export class GalatSikumbang extends Error {}
 
@@ -156,6 +156,86 @@ export async function ambilSemuaSikumbang(): Promise<Map<string, DataSikumbang>>
   } catch (e) {
     if (e instanceof GalatSikumbang) throw e;
     throw new GalatSikumbang("SiKumbang tidak bisa dihubungi. Coba lagi beberapa menit lagi.");
+  }
+  return hasil;
+}
+
+/*
+ * Jalur peramban. Penyaring SiKumbang menolak permintaan dari server Vercel (halaman "Request
+ * Rejected"), tetapi menerima permintaan dari peramban admin dan mengizinkan CORS
+ * (Access-Control-Allow-Origin: *) untuk GET biasa tanpa header tambahan. Jadi peramban admin
+ * yang mengambil daftarnya, lalu mengirim isinya ke server untuk diolah dengan aturan yang sama.
+ */
+
+const str = (x: unknown) => (typeof x === "string" ? x : undefined);
+const num = (x: unknown) => (typeof x === "number" ? x : typeof x === "string" ? Number(x) : undefined);
+
+/** Hanya kolom yang dipakai `olah`, dengan tipe yang sudah dipastikan. Membuang sisanya. */
+export function rampingkan(x: unknown): LokasiMentah | null {
+  if (!x || typeof x !== "object") return null;
+  const o = x as Record<string, unknown>;
+  const id = str(o.idLokasi);
+  if (!id) return null;
+  return {
+    idLokasi: id,
+    namaPerumahan: str(o.namaPerumahan),
+    nama: str(o.nama),
+    jumlahUnit: typeof o.jumlahUnit === "number" ? o.jumlahUnit : undefined,
+    tipeRumah: (Array.isArray(o.tipeRumah) ? o.tipeRumah : []).flatMap((t): TipeMentah[] => {
+      if (!t || typeof t !== "object") return [];
+      const r = t as Record<string, unknown>;
+      return [{
+        status: str(r.status), nama: str(r.nama), harga: num(r.harga),
+        luasBangunan: num(r.luasBangunan), luasTanah: num(r.luasTanah),
+        kamarTidur: typeof r.kamarTidur === "number" ? r.kamarTidur : undefined,
+        fotoTampak: str(r.fotoTampak), fotoDenah: str(r.fotoDenah),
+      }];
+    }),
+  };
+}
+
+/** Dipanggil di peramban admin: seluruh daftar Kabupaten Mojokerto, sudah dirampingkan. */
+export async function ambilMentahDariPeramban(): Promise<LokasiMentah[]> {
+  const satu = async (n: number) => {
+    const url = new URL(`${BASE}/ajax/lokasi/search`);
+    url.search = new URLSearchParams({
+      selectedSearch: "wilayah", skalaPerumahan: "semua", kodeWilayah: "3516", sort: "terbaru",
+      searchBy: "nama-perumahan", page: String(n), limit: "18",
+    }).toString();
+    for (let k = 0; ; k++) {
+      try {
+        const res = await fetch(url, { signal: AbortSignal.timeout(20000), cache: "no-store" });
+        if (!res.ok) throw new Error(String(res.status));
+        return ((await res.json()).data ?? []) as unknown[];
+      } catch (e) {
+        if (k >= 2) throw e;
+        await new Promise((r) => setTimeout(r, 800 * (k + 1)));
+      }
+    }
+  };
+  const semua: LokasiMentah[] = [];
+  for (let awal = 1; awal <= MAKS_HALAMAN_SEMUA; awal += 3) {
+    const nomor = [0, 1, 2].map((i) => awal + i).filter((n) => n <= MAKS_HALAMAN_SEMUA);
+    const isi = await Promise.all(nomor.map(satu));
+    for (const x of isi.flat()) {
+      const r = rampingkan(x);
+      if (r) semua.push(r);
+    }
+    if (isi.some((h) => h.length === 0)) return semua;
+  }
+  return semua;
+}
+
+/** Dipanggil di server: daftar kiriman peramban diolah sama persis dengan hasil ambilSemuaSikumbang. */
+export function olahMentah(mentah: unknown): Map<string, DataSikumbang> {
+  if (!Array.isArray(mentah) || mentah.length === 0 || mentah.length > 18 * MAKS_HALAMAN_SEMUA) {
+    throw new GalatSikumbang("Data SiKumbang dari peramban tidak lengkap. Coba lagi.");
+  }
+  const diambil = new Date().toISOString();
+  const hasil = new Map<string, DataSikumbang>();
+  for (const x of mentah) {
+    const r = rampingkan(x);
+    if (r) hasil.set(r.idLokasi, olah(r, diambil));
   }
   return hasil;
 }

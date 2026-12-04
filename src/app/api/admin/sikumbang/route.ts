@@ -3,7 +3,7 @@ import { semuaBaris } from "@/lib/data";
 import { bacaPerubahan, simpanSikumbang } from "@/lib/penyimpanan";
 import { gabungBaris } from "@/lib/perubahan";
 import { adaSesiAdmin } from "@/lib/sesi";
-import { ambilSemuaSikumbang, GalatSikumbang, type DataSikumbang } from "@/lib/sikumbang";
+import { ambilSemuaSikumbang, GalatSikumbang, olahMentah, type DataSikumbang } from "@/lib/sikumbang";
 
 /**
  * Memperbarui tipe subsidi, harga per tipe, dan jumlah unit semua perumahan dari SiKumbang
@@ -11,6 +11,8 @@ import { ambilSemuaSikumbang, GalatSikumbang, type DataSikumbang } from "@/lib/s
  *
  *   POST { coba: true }   hanya menghitung apa yang akan berubah, tidak menyimpan apa pun
  *   POST {}               mengambil lagi dan menyimpan
+ *   mentah: [...]         opsional, daftar yang sudah diambil peramban admin; tanpa ini server
+ *                         mengambil sendiri (berhasil di lokal, ditolak SiKumbang di Vercel)
  *
  * Yang disimpan hanya kolom data SiKumbang. Lima kriteria inti (luas bangunan, luas tanah, waktu
  * ke sekolah, pasar, faskes) tidak tersentuh, jadi peringkat bawaan tetap sama dengan naskah.
@@ -37,15 +39,19 @@ function ringkas(unit: number | null | undefined, tipe: DataSikumbang["tipeSubsi
 export async function POST(request: Request) {
   if (!(await adaSesiAdmin())) return NextResponse.json({ pesan: "Sesi admin tidak ada." }, { status: 401 });
   let coba = false;
+  let mentah: unknown;
   try {
-    coba = Boolean(((await request.json()) as { coba?: unknown }).coba);
+    const isi = (await request.json()) as { coba?: unknown; mentah?: unknown };
+    coba = Boolean(isi.coba);
+    mentah = isi.mentah;
   } catch {
     // Badan kosong berarti simpan.
   }
 
   let sk: Map<string, DataSikumbang>;
   try {
-    sk = await ambilSemuaSikumbang();
+    // Daftar dari peramban admin dipakai kalau ada (server Vercel ditolak penyaring SiKumbang).
+    sk = mentah === undefined ? await ambilSemuaSikumbang() : olahMentah(mentah);
   } catch (e) {
     const pesan = e instanceof GalatSikumbang ? e.message : "Data SiKumbang gagal diambil.";
     return NextResponse.json({ pesan }, { status: 502 });

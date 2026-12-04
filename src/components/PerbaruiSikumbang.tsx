@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { RingkasanSikumbang } from "@/app/api/admin/sikumbang/route";
+import { ambilMentahDariPeramban, type LokasiMentah } from "@/lib/sikumbang";
 
 /**
  * Tombol "Perbarui data dari SiKumbang" di panel admin. Dua langkah: periksa dulu apa yang akan
@@ -13,15 +14,28 @@ export default function PerbaruiSikumbang({ terakhir }: { terakhir: string | nul
   const [sibuk, setSibuk] = useState<null | "periksa" | "simpan">(null);
   const [hasil, setHasil] = useState<RingkasanSikumbang | null>(null);
   const [galat, setGalat] = useState("");
+  const [mentah, setMentah] = useState<LokasiMentah[] | null>(null);
 
   async function jalankan(coba: boolean) {
     setSibuk(coba ? "periksa" : "simpan");
     setGalat("");
+    // Peramban yang mengambil daftar SiKumbang, karena SiKumbang menolak server Vercel. Daftar
+    // yang sama dipakai lagi saat menyimpan, jadi yang disimpan persis yang tadi diperiksa.
+    // Kalau peramban gagal, server mencoba sendiri.
+    let daftar = coba ? null : mentah;
+    if (coba) {
+      try {
+        daftar = await ambilMentahDariPeramban();
+      } catch {
+        daftar = null;
+      }
+      setMentah(daftar);
+    }
     try {
       const res = await fetch("/api/admin/sikumbang", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ coba }),
+        body: JSON.stringify(daftar ? { coba, mentah: daftar } : { coba }),
       });
       const isi = (await res.json().catch(() => ({}))) as RingkasanSikumbang & { pesan?: string };
       if (!res.ok) {
