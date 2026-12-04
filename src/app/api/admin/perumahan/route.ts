@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { semuaBaris } from "@/lib/data";
 import { GalatHitung, hitungWaktuTempuh, waktuIbadah } from "@/lib/hitungWaktu";
 import { indeksBanjir, nilaiSekitar, type NilaiLokasi } from "@/lib/nilaiLokasi";
-import { ambilDataSikumbang, GalatSikumbang, POLA_KODE } from "@/lib/sikumbang";
+import { ambilDataSikumbang, GalatSikumbang, olahSatuMentah, pesanTidakDitemukan, POLA_KODE } from "@/lib/sikumbang";
 import {
   cariPerumahan,
   hapusPerumahan,
@@ -21,7 +21,9 @@ import { adaSesiAdmin } from "@/lib/sesi";
  * `waktu_tempuh` pada Neon (PostgreSQL + PostGIS).
  *
  *   POST   { nama, developer, kecamatan, desa, harga, luasBangunan, luasLahan, latitude, longitude,
- *            kodeSikumbang? }
+ *            kodeSikumbang?, sikumbang? }
+ *          sikumbang: lokasi SiKumbang yang sudah dicari peramban admin (null = tidak ditemukan);
+ *          tanpa ini server mencari sendiri, yang ditolak SiKumbang bila berjalan di Vercel
  *          menambah perumahan; waktu tempuh dan nilai kriteria tambahan dari lokasi (banjir,
  *          jalan raya, fasilitas besar, tempat ibadah) dihitung saat itu juga
  *   PUT    { id, ...isian yang sama }   mengubah; bila lokasi berubah, semuanya dihitung ulang.
@@ -79,12 +81,22 @@ function periksa(isi: Record<string, unknown>): string | Isian {
   return hasil;
 }
 
-/** Melengkapi isian dengan data SiKumbang (bila kodenya ada). Mengembalikan pesan galat atau isian. */
-async function denganSikumbang(isi: Isian): Promise<string | IsianPerumahan> {
+/**
+ * Melengkapi isian dengan data SiKumbang (bila kodenya ada). Mengembalikan pesan galat atau isian.
+ *
+ * `dariPeramban` adalah hasil penelusuran peramban admin, karena SiKumbang menolak server Vercel:
+ * objek lokasi bila ketemu, null bila seluruh daftar sudah ditelusuri dan kodenya tidak ada, dan
+ * undefined bila peramban gagal; dalam hal terakhir server mencoba sendiri.
+ */
+async function denganSikumbang(isi: Isian, dariPeramban?: unknown): Promise<string | IsianPerumahan> {
   const { kodeSikumbang, ...dasar } = isi;
   if (!kodeSikumbang) return { ...dasar, unitDitawarkan: null, jumlahTipe: null, dataSikumbang: null };
+  if (dariPeramban === null) return pesanTidakDitemukan(kodeSikumbang);
   try {
-    const d = await ambilDataSikumbang(kodeSikumbang);
+    const d =
+      dariPeramban === undefined
+        ? await ambilDataSikumbang(kodeSikumbang)
+        : olahSatuMentah(dariPeramban, kodeSikumbang);
     return {
       ...dasar,
       unitDitawarkan: d.unitDitawarkan,
@@ -134,7 +146,10 @@ export async function POST(request: Request) {
   const hasil = periksa(isi);
   if (typeof hasil === "string") return tolak(hasil);
 
-  const [h, lengkap] = await Promise.all([hitung(hasil.latitude, hasil.longitude), denganSikumbang(hasil)]);
+  const [h, lengkap] = await Promise.all([
+    hitung(hasil.latitude, hasil.longitude),
+    denganSikumbang(hasil, isi.sikumbang),
+  ]);
   if (typeof lengkap === "string") return tolak(lengkap);
   if (typeof h === "string") return tolak(h, 502);
 
@@ -168,7 +183,7 @@ export async function PUT(request: Request) {
   if (typeof hasil === "string") return tolak(hasil);
   // Data SiKumbang perumahan penelitian sudah ada di dataset dan tidak diubah lewat formulir.
   if (info.sumber === "penelitian") hasil.kodeSikumbang = null;
-  const lengkap = await denganSikumbang(hasil);
+  const lengkap = await denganSikumbang(hasil, isi.sikumbang);
   if (typeof lengkap === "string") return tolak(lengkap);
 
   const pindah = Math.abs(hasil.latitude - info.lat) > 1e-6 || Math.abs(hasil.longitude - info.lon) > 1e-6;

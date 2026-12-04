@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { BarisAdmin, StatusBaris } from "@/lib/dataAdmin";
+import { cariMentahDariPeramban, type LokasiMentah } from "@/lib/sikumbang";
 import FormPerumahan, { type NilaiForm } from "./FormPerumahan";
 
 const rupiah = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 });
@@ -134,8 +135,21 @@ export default function TabelPerumahanAdmin({ baris }: { baris: BarisAdmin[] }) 
       // kosong berarti tanpa data SiKumbang
       kodeSikumbang: nilai.kodeSikumbang.trim().toUpperCase(),
     };
+    // Lokasi SiKumbang dicari peramban, karena SiKumbang menolak server Vercel. null berarti
+    // kodenya tidak ada; kalau peramban gagal, field ini tidak dikirim dan server mencoba sendiri.
+    // Perumahan penelitian tidak memakai kode dari formulir, jadi tidak perlu dicari.
+    let sikumbang: LokasiMentah | null | undefined;
+    if (isi.kodeSikumbang && (form?.mode !== "edit" || form.baris.status === "tambahan")) {
+      setSibuk(true);
+      try {
+        sikumbang = await cariMentahDariPeramban(isi.kodeSikumbang);
+      } catch {
+        sikumbang = undefined;
+      }
+    }
+    const kiriman = sikumbang === undefined ? isi : { ...isi, sikumbang };
     const ok =
-      form?.mode === "edit" ? await kirim("PUT", { id: form.baris.id, ...isi }) : await kirim("POST", isi);
+      form?.mode === "edit" ? await kirim("PUT", { id: form.baris.id, ...kiriman }) : await kirim("POST", kiriman);
     if (ok) {
       setForm(null);
       return null;

@@ -133,7 +133,7 @@ export async function ambilDataSikumbang(kode: string): Promise<DataSikumbang> {
     throw new GalatSikumbang("SiKumbang tidak bisa dihubungi. Coba simpan lagi nanti, atau kosongkan kodenya.");
   }
   if (!item) {
-    throw new GalatSikumbang(`Kode ${kode} tidak ditemukan di SiKumbang Kabupaten Mojokerto. Periksa lagi kodenya.`);
+    throw new GalatSikumbang(pesanTidakDitemukan(kode));
   }
   return olah(item, new Date().toISOString());
 }
@@ -194,29 +194,59 @@ export function rampingkan(x: unknown): LokasiMentah | null {
   };
 }
 
+/** Satu halaman daftar, diminta dari peramban (GET biasa tanpa header tambahan supaya lolos CORS). */
+async function halamanPeramban(n: number): Promise<unknown[]> {
+  const url = new URL(`${BASE}/ajax/lokasi/search`);
+  url.search = new URLSearchParams({
+    selectedSearch: "wilayah", skalaPerumahan: "semua", kodeWilayah: "3516", sort: "terbaru",
+    searchBy: "nama-perumahan", page: String(n), limit: "18",
+  }).toString();
+  for (let k = 0; ; k++) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(20000), cache: "no-store" });
+      if (!res.ok) throw new Error(String(res.status));
+      return ((await res.json()).data ?? []) as unknown[];
+    } catch (e) {
+      if (k >= 2) throw e;
+      await new Promise((r) => setTimeout(r, 800 * (k + 1)));
+    }
+  }
+}
+
+/**
+ * Dipanggil di peramban admin saat menyimpan perumahan berkode SiKumbang. Mengembalikan lokasinya
+ * (sudah dirampingkan), atau null bila seluruh daftar sudah ditelusuri dan kodenya tidak ada.
+ * Melempar galat bila SiKumbang tidak bisa dihubungi dari peramban.
+ */
+export async function cariMentahDariPeramban(kode: string): Promise<LokasiMentah | null> {
+  for (let awal = 1; awal <= MAKS_HALAMAN_SEMUA; awal += 3) {
+    const nomor = [0, 1, 2].map((i) => awal + i).filter((n) => n <= MAKS_HALAMAN_SEMUA);
+    const isi = await Promise.all(nomor.map(halamanPeramban));
+    for (const x of isi.flat()) {
+      const r = rampingkan(x);
+      if (r?.idLokasi === kode) return r;
+    }
+    if (isi.some((h) => h.length === 0)) return null;
+  }
+  return null;
+}
+
+/** Dipanggil di server: lokasi kiriman peramban diolah sama dengan ambilDataSikumbang. */
+export function olahSatuMentah(mentah: unknown, kode: string): DataSikumbang {
+  const r = rampingkan(mentah);
+  if (!r || r.idLokasi !== kode) throw new GalatSikumbang("Data SiKumbang dari peramban tidak cocok dengan kodenya. Coba lagi.");
+  return olah(r, new Date().toISOString());
+}
+
+export const pesanTidakDitemukan = (kode: string) =>
+  `Kode ${kode} tidak ditemukan di SiKumbang Kabupaten Mojokerto. Periksa lagi kodenya.`;
+
 /** Dipanggil di peramban admin: seluruh daftar Kabupaten Mojokerto, sudah dirampingkan. */
 export async function ambilMentahDariPeramban(): Promise<LokasiMentah[]> {
-  const satu = async (n: number) => {
-    const url = new URL(`${BASE}/ajax/lokasi/search`);
-    url.search = new URLSearchParams({
-      selectedSearch: "wilayah", skalaPerumahan: "semua", kodeWilayah: "3516", sort: "terbaru",
-      searchBy: "nama-perumahan", page: String(n), limit: "18",
-    }).toString();
-    for (let k = 0; ; k++) {
-      try {
-        const res = await fetch(url, { signal: AbortSignal.timeout(20000), cache: "no-store" });
-        if (!res.ok) throw new Error(String(res.status));
-        return ((await res.json()).data ?? []) as unknown[];
-      } catch (e) {
-        if (k >= 2) throw e;
-        await new Promise((r) => setTimeout(r, 800 * (k + 1)));
-      }
-    }
-  };
   const semua: LokasiMentah[] = [];
   for (let awal = 1; awal <= MAKS_HALAMAN_SEMUA; awal += 3) {
     const nomor = [0, 1, 2].map((i) => awal + i).filter((n) => n <= MAKS_HALAMAN_SEMUA);
-    const isi = await Promise.all(nomor.map(satu));
+    const isi = await Promise.all(nomor.map(halamanPeramban));
     for (const x of isi.flat()) {
       const r = rampingkan(x);
       if (r) semua.push(r);
