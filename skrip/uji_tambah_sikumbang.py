@@ -51,7 +51,7 @@ with sync_playwright() as p:
     s = k.get("sikumbang") or {}
     cek("peramban menemukan kode dan ikut mengirim lokasinya", s.get("idLokasi") == KODE,
         f"{len(s.get('tipeRumah') or [])} tipe, {s.get('jumlahUnit')} unit")
-    cek("kiriman hanya kolom yang dipakai", set(s) <= {"idLokasi", "namaPerumahan", "nama", "jumlahUnit", "tipeRumah"}, ",".join(s))
+    cek("kiriman hanya kolom yang dipakai", set(s) <= {"idLokasi", "namaPerumahan", "nama", "jumlahUnit", "tipeRumah", "aktivasi", "koordinatPerumahan", "kecamatan", "kelurahan", "pengembang"}, ",".join(s))
     pg.unroute("**/api/admin/perumahan")
 
     # --- 2. langsung ke server, ditolak sebelum menyimpan

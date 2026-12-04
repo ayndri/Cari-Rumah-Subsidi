@@ -3,7 +3,10 @@ import { semuaBaris } from "@/lib/data";
 import { bacaPerubahan, simpanSikumbang } from "@/lib/penyimpanan";
 import { gabungBaris } from "@/lib/perubahan";
 import { adaSesiAdmin } from "@/lib/sesi";
-import { ambilSemuaSikumbang, GalatSikumbang, olahMentah, type DataSikumbang } from "@/lib/sikumbang";
+import {
+  ambilSemuaMentah, GalatSikumbang, kandidatBaru, olahMentah, rampingkan,
+  type DataSikumbang, type KandidatBaru, type LokasiMentah,
+} from "@/lib/sikumbang";
 
 /**
  * Memperbarui tipe subsidi, harga per tipe, dan jumlah unit semua perumahan dari SiKumbang
@@ -17,6 +20,10 @@ import { ambilSemuaSikumbang, GalatSikumbang, olahMentah, type DataSikumbang } f
  * Yang disimpan hanya kolom data SiKumbang. Lima kriteria inti (luas bangunan, luas tanah, waktu
  * ke sekolah, pasar, faskes) tidak tersentuh, jadi peringkat bawaan tetap sama dengan naskah.
  * Perumahan yang tidak ditemukan lagi di SiKumbang dibiarkan memakai data terakhirnya.
+ *
+ * Hasil periksa juga memuat `baru`: perumahan subsidi aktif di SiKumbang yang belum ada di sistem,
+ * dipilih dengan aturan yang sama dengan 84 perumahan penelitian (lihat kandidatBaru). Menambahkannya
+ * tetap lewat formulir Tambah perumahan, supaya waktu tempuhnya dihitung dan admin memeriksanya dulu.
  */
 export const maxDuration = 60;
 
@@ -27,6 +34,7 @@ export type RingkasanSikumbang = {
   berubah: { nama: string; sebelum: string; sesudah: string }[];
   tidakDitemukan: string[];
   tanpaKode: string[];
+  baru: KandidatBaru[];
 };
 
 const rupiah = (h: number | null) => (h === null ? "harga ?" : `Rp${Math.round(h / 1e6)} jt`);
@@ -49,17 +57,30 @@ export async function POST(request: Request) {
   }
 
   let sk: Map<string, DataSikumbang>;
+  let daftar: LokasiMentah[];
   try {
     // Daftar dari peramban admin dipakai kalau ada (server Vercel ditolak penyaring SiKumbang).
-    sk = mentah === undefined ? await ambilSemuaSikumbang() : olahMentah(mentah);
+    const asal: unknown = mentah === undefined ? await ambilSemuaMentah() : mentah;
+    sk = olahMentah(asal); // sekaligus memeriksa bahwa asal berupa daftar yang wajar
+    daftar = (asal as unknown[]).flatMap((x) => {
+      const r = rampingkan(x);
+      return r ? [r] : [];
+    });
   } catch (e) {
     const pesan = e instanceof GalatSikumbang ? e.message : "Data SiKumbang gagal diambil.";
     return NextResponse.json({ pesan }, { status: 502 });
   }
 
   const pr = await bacaPerubahan();
+  // Kode yang sudah dipakai, termasuk perumahan penelitian yang sedang disembunyikan.
+  const kodeAda = new Set(
+    [...semuaBaris().map((p) => p.kodeSikumbang), ...pr.tambahan.map((p) => p.kodeSikumbang)].filter(
+      (k): k is string => Boolean(k),
+    ),
+  );
   const hasil: RingkasanSikumbang = {
     disimpan: false, diperiksa: 0, ditemukan: 0, berubah: [], tidakDitemukan: [], tanpaKode: [],
+    baru: kandidatBaru(daftar, kodeAda),
   };
   const simpan: { id: string; data: DataSikumbang }[] = [];
   for (const p of gabungBaris(semuaBaris(), pr)) {

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { BarisAdmin, StatusBaris } from "@/lib/dataAdmin";
-import { cariMentahDariPeramban, type LokasiMentah } from "@/lib/sikumbang";
+import { ACARA_DITAMBAH, ACARA_TAMBAH, cariMentahDariPeramban, type IsianDariSikumbang, type LokasiMentah } from "@/lib/sikumbang";
 import FormPerumahan, { type NilaiForm } from "./FormPerumahan";
 
 const rupiah = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 });
@@ -61,7 +61,19 @@ export default function TabelPerumahanAdmin({ baris }: { baris: BarisAdmin[] }) 
   const [pesan, setPesan] = useState<Pesan>(null);
   const [sibuk, setSibuk] = useState(false);
 
-  const [form, setForm] = useState<{ mode: "tambah" } | { mode: "edit"; baris: BarisAdmin } | null>(null);
+  const [form, setForm] = useState<
+    { mode: "tambah"; isi?: NilaiForm; mentah?: LokasiMentah } | { mode: "edit"; baris: BarisAdmin } | null
+  >(null);
+  // Tombol "Tambahkan" pada daftar perumahan baru di SiKumbang membuka formulir yang sudah terisi.
+  useEffect(() => {
+    const buka = (e: Event) => {
+      const d = (e as CustomEvent<IsianDariSikumbang>).detail;
+      setPesan(null);
+      setForm({ mode: "tambah", isi: d.isi, mentah: d.mentah ?? undefined });
+    };
+    window.addEventListener(ACARA_TAMBAH, buka);
+    return () => window.removeEventListener(ACARA_TAMBAH, buka);
+  }, []);
   const [hapus, setHapus] = useState<BarisAdmin | null>(null);
   const dialogHapus = useRef<HTMLDialogElement>(null);
 
@@ -141,16 +153,23 @@ export default function TabelPerumahanAdmin({ baris }: { baris: BarisAdmin[] }) 
     let sikumbang: LokasiMentah | null | undefined;
     if (isi.kodeSikumbang && (form?.mode !== "edit" || form.baris.status === "tambahan")) {
       setSibuk(true);
-      try {
-        sikumbang = await cariMentahDariPeramban(isi.kodeSikumbang);
-      } catch {
-        sikumbang = undefined;
+      if (form?.mode === "tambah" && form.mentah?.idLokasi === isi.kodeSikumbang) {
+        sikumbang = form.mentah; // sudah dibaca peramban saat memeriksa SiKumbang
+      } else {
+        try {
+          sikumbang = await cariMentahDariPeramban(isi.kodeSikumbang);
+        } catch {
+          sikumbang = undefined;
+        }
       }
     }
     const kiriman = sikumbang === undefined ? isi : { ...isi, sikumbang };
     const ok =
       form?.mode === "edit" ? await kirim("PUT", { id: form.baris.id, ...kiriman }) : await kirim("POST", kiriman);
     if (ok) {
+      if (form?.mode !== "edit" && isi.kodeSikumbang) {
+        window.dispatchEvent(new CustomEvent(ACARA_DITAMBAH, { detail: isi.kodeSikumbang }));
+      }
       setForm(null);
       return null;
     }
@@ -372,8 +391,10 @@ export default function TabelPerumahanAdmin({ baris }: { baris: BarisAdmin[] }) 
 
       {form && (
         <FormPerumahan
-          judul={form.mode === "tambah" ? "Tambah perumahan" : `Edit ${form.baris.nama}`}
+          key={form.mode === "edit" ? form.baris.id : (form.isi?.kodeSikumbang ?? "baru")}
+          judul={form.mode === "tambah" ? (form.isi ? `Tambah ${form.isi.nama}` : "Tambah perumahan") : `Edit ${form.baris.nama}`}
           awal={form.mode === "edit" ? form.baris : null}
+          isiAwal={form.mode === "tambah" ? form.isi : undefined}
           sibuk={sibuk}
           galat={pesan?.galat ? pesan.teks : ""}
           onSimpan={simpanForm}

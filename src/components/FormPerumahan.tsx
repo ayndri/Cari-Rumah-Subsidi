@@ -50,6 +50,7 @@ function periksa(v: NilaiForm): Partial<Record<keyof NilaiForm, string>> {
 export default function FormPerumahan({
   judul,
   awal,
+  isiAwal,
   sibuk,
   galat,
   onSimpan,
@@ -58,6 +59,8 @@ export default function FormPerumahan({
 }: {
   judul: string;
   awal: BarisAdmin | null;
+  /** Isian awal untuk perumahan baru, misalnya dari daftar perumahan baru di SiKumbang. */
+  isiAwal?: NilaiForm;
   sibuk: boolean;
   galat: string;
   onSimpan: (v: NilaiForm) => Promise<string | null>;
@@ -65,7 +68,7 @@ export default function FormPerumahan({
   onTutup: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [v, setV] = useState<NilaiForm>({
+  const [v, setV] = useState<NilaiForm>(() => isiAwal ?? {
     nama: awal?.nama ?? "",
     developer: awal && awal.developer !== "Tidak tercatat" ? awal.developer : "",
     kecamatan: awal?.kecamatan ?? "",

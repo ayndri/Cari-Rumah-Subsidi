@@ -1,4 +1,5 @@
 import type { Foto } from "./data";
+import { BATAS, KECAMATAN_MOJOKERTO } from "./perubahan";
 
 /**
  * Data SiKumbang Tapera: tipe subsidi, jumlah unit, dan foto tipe, cukup dari kode lokasinya
@@ -32,7 +33,11 @@ type TipeMentah = {
   status?: string; nama?: string; harga?: number | string; luasBangunan?: number; luasTanah?: number;
   kamarTidur?: number; fotoTampak?: string; fotoDenah?: string;
 };
-export type LokasiMentah = { idLokasi: string; namaPerumahan?: string; nama?: string; jumlahUnit?: number; tipeRumah?: TipeMentah[] };
+export type LokasiMentah = {
+  idLokasi: string; namaPerumahan?: string; nama?: string; jumlahUnit?: number; tipeRumah?: TipeMentah[];
+  /** Untuk mencari perumahan baru: status aktif, titik "lat,lon", wilayah, dan pengembang. */
+  aktivasi?: boolean; koordinatPerumahan?: string; kecamatan?: string; kelurahan?: string; pengembang?: string;
+};
 
 export class GalatSikumbang extends Error {}
 
@@ -143,21 +148,112 @@ export async function ambilDataSikumbang(kode: string): Promise<DataSikumbang> {
  * sekaligus sampai ada halaman kosong. Satu halaman gagal berarti seluruhnya gagal: daftar
  * yang bolong akan membuat perumahan tampak "tidak ditemukan" padahal masih ada.
  */
-export async function ambilSemuaSikumbang(): Promise<Map<string, DataSikumbang>> {
-  const diambil = new Date().toISOString();
-  const hasil = new Map<string, DataSikumbang>();
+export async function ambilSemuaMentah(): Promise<LokasiMentah[]> {
+  const semua: LokasiMentah[] = [];
   try {
     for (let awal = 1; awal <= MAKS_HALAMAN_SEMUA; awal += 3) {
       const nomor = [0, 1, 2].map((i) => awal + i).filter((n) => n <= MAKS_HALAMAN_SEMUA);
       const isi = await Promise.all(nomor.map(halaman));
-      for (const item of isi.flat()) if (item.idLokasi) hasil.set(item.idLokasi, olah(item, diambil));
-      if (isi.some((h) => h.length === 0)) return hasil;
+      for (const item of isi.flat()) {
+        const r = rampingkan(item);
+        if (r) semua.push(r);
+      }
+      if (isi.some((h) => h.length === 0)) return semua;
     }
   } catch (e) {
     if (e instanceof GalatSikumbang) throw e;
     throw new GalatSikumbang("SiKumbang tidak bisa dihubungi. Coba lagi beberapa menit lagi.");
   }
-  return hasil;
+  return semua;
+}
+
+export async function ambilSemuaSikumbang(): Promise<Map<string, DataSikumbang>> {
+  return olahMentah(await ambilSemuaMentah());
+}
+
+/*
+ * Perumahan subsidi baru: lokasi di SiKumbang yang belum ada di sistem. Aturannya sama dengan
+ * skrip pengambilan data penelitian (scrape_sikumbang_api.py, 16 Juni 2026), yang menghasilkan
+ * 84 perumahan: lokasi berstatus aktif, punya sedikitnya satu tipe berstatus subsidi, dan tipe
+ * acuannya tipe subsidi termurah (harga, luas bangunan, luas tanah diambil dari tipe itu).
+ * Koordinat dibulatkan lima desimal. Nama yang ditulis huruf besar semua dirapikan seperti
+ * dataset penelitian.
+ */
+export type KandidatBaru = {
+  kode: string; nama: string; developer: string; kecamatan: string; desa: string;
+  harga: number; luasBangunan: number; luasLahan: number; latitude: number; longitude: number;
+  tipeAcuan: string | null; jumlahTipe: number; unit: number | null;
+  /** Alasan belum bisa ditambahkan lewat formulir (misalnya kecamatan atau titik di luar batas). */
+  masalah: string | null;
+};
+
+/** Peristiwa peramban antara daftar perumahan baru (PerbaruiSikumbang) dan tabel admin. */
+export const ACARA_TAMBAH = "sikumbang:tambah";
+export const ACARA_DITAMBAH = "sikumbang:ditambah";
+export type IsianDariSikumbang = {
+  /** Sama bentuknya dengan NilaiForm pada FormPerumahan. */
+  isi: {
+    nama: string; developer: string; kecamatan: string; desa: string; harga: string;
+    luasBangunan: string; luasLahan: string; latitude: string; longitude: string; kodeSikumbang: string;
+  };
+  /** Lokasinya yang sudah dibaca peramban, supaya tidak perlu dicari lagi saat menyimpan. */
+  mentah: LokasiMentah | null;
+};
+
+export function isianDariKandidat(k: KandidatBaru): IsianDariSikumbang["isi"] {
+  const koma = (n: number) => String(n).replace(".", ",");
+  return {
+    nama: k.nama, developer: k.developer, kecamatan: k.kecamatan, desa: k.desa, harga: String(Math.round(k.harga)),
+    luasBangunan: koma(k.luasBangunan), luasLahan: koma(k.luasLahan),
+    latitude: koma(k.latitude), longitude: koma(k.longitude), kodeSikumbang: k.kode,
+  };
+}
+
+const KATA_TETAP = new Set(["PT", "CV", "UD", "TBK", "II", "III", "IV", "VI", "KPR", "BTN"]);
+function rapikanNama(s: string): string {
+  const t = s.trim().replace(/\s+/g, " ");
+  if (t !== t.toUpperCase()) return t;
+  return t
+    .split(" ")
+    .map((w) => (KATA_TETAP.has(w.replace(/[.,]/g, "")) ? w : w.charAt(0) + w.slice(1).toLowerCase()))
+    .join(" ");
+}
+
+export function kandidatBaru(daftar: LokasiMentah[], kodeAda: Set<string>): KandidatBaru[] {
+  const hasil: KandidatBaru[] = [];
+  for (const x of daftar) {
+    if (kodeAda.has(x.idLokasi) || x.aktivasi !== true) continue;
+    const subsidi = (x.tipeRumah ?? []).filter((t) => t.status === "subsidi");
+    if (subsidi.length === 0) continue;
+    // Harga di bawah Rp1 juta dianggap tidak tercatat (ada yang ditulis "150"), sama dengan olah().
+    const hargaDari = (t: TipeMentah) => (Number(t.harga) >= 1_000_000 ? Number(t.harga) : Infinity);
+    const acuan = [...subsidi].sort((a, b) => hargaDari(a) - hargaDari(b))[0];
+    // toFixed membulatkan nilai biner yang sama dengan round(x, 5) di Python (skrip penelitian).
+    const [la, lo] = (x.koordinatPerumahan ?? "").split(",").map((v) => Number(Number(v).toFixed(5)));
+    const k: KandidatBaru = {
+      kode: x.idLokasi,
+      nama: rapikanNama(x.namaPerumahan ?? x.nama ?? x.idLokasi),
+      developer: rapikanNama(x.pengembang ?? ""),
+      kecamatan: x.kecamatan?.trim() ?? "",
+      desa: rapikanNama(x.kelurahan ?? ""),
+      harga: hargaDari(acuan) === Infinity ? 0 : hargaDari(acuan),
+      luasBangunan: Number(acuan.luasBangunan) || 0,
+      luasLahan: Number(acuan.luasTanah) || 0,
+      latitude: Number.isFinite(la) ? la : 0,
+      longitude: Number.isFinite(lo) ? lo : 0,
+      tipeAcuan: acuan.nama?.trim() || null,
+      jumlahTipe: subsidi.length,
+      unit: typeof x.jumlahUnit === "number" ? x.jumlahUnit : null,
+      masalah: null,
+    };
+    const dalam = (v: number, b: { min: number; maks: number }) => v >= b.min && v <= b.maks;
+    if (!KECAMATAN_MOJOKERTO.includes(k.kecamatan)) k.masalah = `Kecamatan "${k.kecamatan || "kosong"}" tidak dikenal.`;
+    else if (!dalam(k.latitude, BATAS.latitude) || !dalam(k.longitude, BATAS.longitude)) k.masalah = "Titik lokasinya di luar Kabupaten Mojokerto.";
+    else if (!dalam(k.luasBangunan, BATAS.luasBangunan) || !dalam(k.luasLahan, BATAS.luasLahan)) k.masalah = "Luas tipe subsidinya tidak tercatat.";
+    else if (!(k.harga > 0)) k.masalah = "Harga tipe subsidinya tidak tercatat.";
+    hasil.push(k);
+  }
+  return hasil.sort((a, b) => a.kecamatan.localeCompare(b.kecamatan) || a.nama.localeCompare(b.nama));
 }
 
 /*
@@ -176,11 +272,19 @@ export function rampingkan(x: unknown): LokasiMentah | null {
   const o = x as Record<string, unknown>;
   const id = str(o.idLokasi);
   if (!id) return null;
+  const wil = o.wilayah && typeof o.wilayah === "object" ? (o.wilayah as Record<string, unknown>) : {};
+  const peng = o.pengembang && typeof o.pengembang === "object" ? (o.pengembang as Record<string, unknown>) : {};
   return {
     idLokasi: id,
     namaPerumahan: str(o.namaPerumahan),
     nama: str(o.nama),
     jumlahUnit: typeof o.jumlahUnit === "number" ? o.jumlahUnit : undefined,
+    // Sudah dirampingkan (kiriman peramban) atau masih mentah dari SiKumbang: keduanya diterima.
+    aktivasi: typeof o.aktivasi === "boolean" ? o.aktivasi : undefined,
+    koordinatPerumahan: str(o.koordinatPerumahan),
+    kecamatan: str(o.kecamatan) ?? str(wil.kecamatan),
+    kelurahan: str(o.kelurahan) ?? str(wil.kelurahan),
+    pengembang: typeof o.pengembang === "string" ? o.pengembang : str(peng.nama),
     tipeRumah: (Array.isArray(o.tipeRumah) ? o.tipeRumah : []).flatMap((t): TipeMentah[] => {
       if (!t || typeof t !== "object") return [];
       const r = t as Record<string, unknown>;

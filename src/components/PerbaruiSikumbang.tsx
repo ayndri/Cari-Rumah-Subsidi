@@ -1,9 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { RingkasanSikumbang } from "@/app/api/admin/sikumbang/route";
-import { ambilMentahDariPeramban, type LokasiMentah } from "@/lib/sikumbang";
+import {
+  ACARA_DITAMBAH, ACARA_TAMBAH, ambilMentahDariPeramban, isianDariKandidat,
+  type IsianDariSikumbang, type KandidatBaru, type LokasiMentah,
+} from "@/lib/sikumbang";
 
 /**
  * Tombol "Perbarui data dari SiKumbang" di panel admin. Dua langkah: periksa dulu apa yang akan
@@ -15,6 +18,18 @@ export default function PerbaruiSikumbang({ terakhir }: { terakhir: string | nul
   const [hasil, setHasil] = useState<RingkasanSikumbang | null>(null);
   const [galat, setGalat] = useState("");
   const [mentah, setMentah] = useState<LokasiMentah[] | null>(null);
+  // Kode perumahan baru yang sudah berhasil ditambahkan lewat formulir, supaya hilang dari daftar.
+  const [sudah, setSudah] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    const catat = (e: Event) => setSudah((s) => new Set(s).add((e as CustomEvent<string>).detail));
+    window.addEventListener(ACARA_DITAMBAH, catat);
+    return () => window.removeEventListener(ACARA_DITAMBAH, catat);
+  }, []);
+
+  function tambahkan(k: KandidatBaru) {
+    const detail: IsianDariSikumbang = { isi: isianDariKandidat(k), mentah: mentah?.find((m) => m.idLokasi === k.kode) ?? null };
+    window.dispatchEvent(new CustomEvent(ACARA_TAMBAH, { detail }));
+  }
 
   async function jalankan(coba: boolean) {
     setSibuk(coba ? "periksa" : "simpan");
@@ -117,6 +132,43 @@ export default function PerbaruiSikumbang({ terakhir }: { terakhir: string | nul
             <p className="mt-1 text-xs text-teks-redup">
               Belum punya kode SiKumbang: {hasil.tanpaKode.join(", ")}. Isi kodenya lewat tombol Ubah.
             </p>
+          )}
+          {hasil.baru.filter((k) => !sudah.has(k.kode)).length > 0 && (
+            <div className="mt-3 border-t border-garis pt-3">
+              <p className="font-medium">
+                Perumahan subsidi baru di SiKumbang: {hasil.baru.filter((k) => !sudah.has(k.kode)).length}
+              </p>
+              <p className="mt-0.5 text-xs text-teks-redup">
+                Aktif, punya tipe subsidi, dan belum ada di sistem, aturan yang sama dengan 84 perumahan
+                penelitian. Harga dan luas dari tipe subsidi termurah. Tombol Tambahkan membuka formulir yang
+                sudah terisi; periksa dulu, lalu simpan supaya waktu tempuhnya dihitung (sekitar 10 sampai 20 detik).
+              </p>
+              <ul className="mt-2 flex max-h-80 flex-col gap-1.5 overflow-y-auto">
+                {hasil.baru
+                  .filter((k) => !sudah.has(k.kode))
+                  .map((k) => (
+                    <li key={k.kode} className="flex items-center gap-3 border-b border-garis pb-1.5 last:border-0">
+                      <span className="min-w-0 flex-1">
+                        <span className="font-medium">{k.nama}</span>
+                        <span className="block text-xs text-teks-redup">
+                          {k.kecamatan || "kecamatan ?"}
+                          {k.desa ? `, ${k.desa}` : ""} · {k.luasBangunan}/{k.luasLahan} m² · Rp
+                          {Math.round(k.harga / 1e6)} jt · {k.jumlahTipe} tipe subsidi
+                          {k.unit !== null ? ` · ${k.unit} unit` : ""}
+                        </span>
+                        {k.masalah && <span className="block text-xs text-amber">{k.masalah} Lengkapi di formulir.</span>}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => tambahkan(k)}
+                        className="inline-flex min-h-11 shrink-0 items-center rounded-[var(--radius-kecil)] border border-garis-kuat px-3 text-sm font-medium hover:bg-permukaan-2 sm:min-h-8"
+                      >
+                        Tambahkan
+                      </button>
+                    </li>
+                  ))}
+              </ul>
+            </div>
           )}
           {!hasil.disimpan && hasil.ditemukan > 0 && (
             <button
