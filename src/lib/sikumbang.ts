@@ -36,19 +36,54 @@ type LokasiMentah = { idLokasi: string; namaPerumahan?: string; nama?: string; j
 
 export class GalatSikumbang extends Error {}
 
-async function halaman(n: number): Promise<LokasiMentah[]> {
+/** Penyebab kegagalan dalam kata-kata singkat, supaya pesan galat menunjukkan apa yang terjadi. */
+function sebab(e: unknown): string {
+  if (!(e instanceof Error)) return String(e);
+  if (e.name === "TimeoutError" || e.name === "AbortError") return "tidak menjawab dalam 20 detik";
+  const c = (e as { cause?: { code?: string; message?: string } }).cause;
+  return c?.code ?? c?.message ?? e.message;
+}
+
+async function halamanSekali(n: number): Promise<LokasiMentah[]> {
   const url = new URL(`${BASE}/ajax/lokasi/search`);
   url.search = new URLSearchParams({
     selectedSearch: "wilayah", skalaPerumahan: "semua", kodeWilayah: "3516", sort: "terbaru",
     searchBy: "nama-perumahan", page: String(n), limit: "18",
   }).toString();
   const res = await fetch(url, {
-    headers: { "X-Requested-With": "XMLHttpRequest", Referer: `${BASE}/`, "User-Agent": "Mozilla/5.0" },
+    headers: {
+      "X-Requested-With": "XMLHttpRequest",
+      Referer: `${BASE}/`,
+      Accept: "application/json, text/javascript, */*; q=0.01",
+      "Accept-Language": "id-ID,id;q=0.9,en;q=0.8",
+      "User-Agent":
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    },
     signal: AbortSignal.timeout(20000),
     cache: "no-store",
   });
-  if (!res.ok) throw new GalatSikumbang(`SiKumbang menjawab ${res.status}.`);
-  return ((await res.json()).data ?? []) as LokasiMentah[];
+  const teks = await res.text();
+  if (!res.ok) throw new Error(`SiKumbang menjawab ${res.status}`);
+  try {
+    return (JSON.parse(teks).data ?? []) as LokasiMentah[];
+  } catch {
+    throw new Error(`jawaban bukan data (${teks.slice(0, 60).replace(/\s+/g, " ")})`);
+  }
+}
+
+/** Satu halaman, dicoba sampai tiga kali: SiKumbang kadang memutus sambungan sesaat. */
+async function halaman(n: number): Promise<LokasiMentah[]> {
+  let terakhir: unknown;
+  for (let k = 0; k < 3; k++) {
+    try {
+      return await halamanSekali(n);
+    } catch (e) {
+      terakhir = e;
+      if (e instanceof Error && e.name === "TimeoutError") break;
+      await new Promise((r) => setTimeout(r, 800 * (k + 1)));
+    }
+  }
+  throw new GalatSikumbang(`SiKumbang tidak bisa dihubungi (${sebab(terakhir)}). Coba lagi beberapa menit lagi.`);
 }
 
 function olah(item: LokasiMentah, diambil: string): DataSikumbang {
@@ -104,7 +139,7 @@ export async function ambilDataSikumbang(kode: string): Promise<DataSikumbang> {
 }
 
 /**
- * Seluruh lokasi Kabupaten Mojokerto di SiKumbang, per kode. Halaman diambil lima-lima
+ * Seluruh lokasi Kabupaten Mojokerto di SiKumbang, per kode. Halaman diambil tiga-tiga
  * sekaligus sampai ada halaman kosong. Satu halaman gagal berarti seluruhnya gagal: daftar
  * yang bolong akan membuat perumahan tampak "tidak ditemukan" padahal masih ada.
  */
@@ -112,8 +147,8 @@ export async function ambilSemuaSikumbang(): Promise<Map<string, DataSikumbang>>
   const diambil = new Date().toISOString();
   const hasil = new Map<string, DataSikumbang>();
   try {
-    for (let awal = 1; awal <= MAKS_HALAMAN_SEMUA; awal += 5) {
-      const nomor = [0, 1, 2, 3, 4].map((i) => awal + i).filter((n) => n <= MAKS_HALAMAN_SEMUA);
+    for (let awal = 1; awal <= MAKS_HALAMAN_SEMUA; awal += 3) {
+      const nomor = [0, 1, 2].map((i) => awal + i).filter((n) => n <= MAKS_HALAMAN_SEMUA);
       const isi = await Promise.all(nomor.map(halaman));
       for (const item of isi.flat()) if (item.idLokasi) hasil.set(item.idLokasi, olah(item, diambil));
       if (isi.some((h) => h.length === 0)) return hasil;
