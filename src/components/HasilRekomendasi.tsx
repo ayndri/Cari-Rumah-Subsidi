@@ -402,6 +402,11 @@ function KartuTeratas({
             >
               {p.nama}
             </button>
+            {p.nilai.unitDitawarkan === 0 && (
+              <span className="ml-2 inline-block rounded-full bg-permukaan-2 px-2 py-0.5 align-middle text-xs font-medium text-teks-redup">
+                Unit habis
+              </span>
+            )}
           </h3>
           <p className="mt-0.5 text-sm text-teks-redup">
             Kec. {p.kecamatan} · {p.developer}
@@ -480,6 +485,11 @@ function KartuBiasa({
               >
                 {p.nama}
               </button>
+              {p.nilai.unitDitawarkan === 0 && (
+                <span className="ml-2 inline-block rounded-full bg-permukaan-2 px-2 py-0.5 align-middle text-xs font-medium text-teks-redup">
+                  Unit habis
+                </span>
+              )}
             </h3>
             <span className="shrink-0 text-sm font-semibold tabular-nums">
               {Math.round(baris.skor * 100)}%
@@ -575,6 +585,11 @@ export function TabelUrutan({
                     >
                       {p.nama}
                     </button>
+                    {p.nilai.unitDitawarkan === 0 && (
+                      <span className="ml-2 inline-block rounded-full bg-permukaan-2 px-2 py-0.5 align-middle text-xs font-medium text-teks-redup">
+                        Unit habis
+                      </span>
+                    )}
                     <span className="block text-xs text-teks-redup">
                       {p.kecamatan} ·{" "}
                       <Link href={`/perumahan/${p.id}`} className="text-daun underline underline-offset-2">

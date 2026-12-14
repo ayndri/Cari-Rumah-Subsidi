@@ -59,7 +59,7 @@ function frasaUnggul(kunci: KunciKriteria, detikAtauNilai: number, paling: boole
     case "ibadah":
       return `${nilai} menit ke tempat ibadah`;
     case "tempatKerja":
-      return `${nilai} menit ke tempat kerjamu`;
+      return `${nilai} menit ke tujuanmu`;
     case "banjir":
       return nilai === 0 ? "di luar zona bahaya banjir" : "bahaya banjirnya termasuk rendah";
     case "jalanUtama":
@@ -103,7 +103,7 @@ function frasaLemah(kunci: KunciKriteria, detikAtauNilai: number): string {
     case "ibadah":
       return `tempat ibadah agak jauh, ${nilai} menit`;
     case "tempatKerja":
-      return `tempat kerjamu agak jauh, ${nilai} menit`;
+      return `tujuanmu agak jauh, ${nilai} menit`;
     case "banjir":
       return `bahaya banjirnya termasuk tinggi, indeks ${nilai.toLocaleString("id-ID", { maximumFractionDigits: 2 })}`;
     case "jalanUtama":

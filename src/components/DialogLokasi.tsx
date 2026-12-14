@@ -40,6 +40,8 @@ export default function DialogLokasi({
   const [calon, setCalon] = useState<TempatKerja | null>(awal);
   const [digeser, setDigeser] = useState(false);
   const [mencariAlamat, setMencariAlamat] = useState(false);
+  const [gps, setGps] = useState<"diam" | "mencari" | "galat">("diam");
+  const [pesanGps, setPesanGps] = useState("");
   const permintaan = useRef(0);
 
   useEffect(() => {
@@ -48,6 +50,7 @@ export default function DialogLokasi({
     if (terbuka && !d.open) {
       setCalon(awal);
       setDigeser(false);
+      setGps("diam");
       d.showModal();
     } else if (!terbuka && d.open) {
       d.close();
@@ -70,6 +73,37 @@ export default function DialogLokasi({
     } finally {
       if (nomor === permintaan.current) setMencariAlamat(false);
     }
+  }
+
+  /**
+   * Revisi sidang 4 Desember 2026: posisi pengguna saat ini (GPS ponsel atau lokasi peramban)
+   * bisa langsung dijadikan titik acuan. Titiknya tetap bisa digeser sebelum dipakai.
+   */
+  function pakaiLokasiku() {
+    if (!("geolocation" in navigator)) {
+      setGps("galat");
+      setPesanGps("Peramban ini tidak bisa membaca lokasi. Cari namanya atau ketuk peta saja.");
+      return;
+    }
+    setGps("mencari");
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        setGps("diam");
+        const lat = Number(pos.coords.latitude.toFixed(6));
+        const lon = Number(pos.coords.longitude.toFixed(6));
+        await geser(lat, lon);
+        setCalon((c) => (c && c.lat === lat && c.lon === lon ? { ...c, nama: `Lokasimu sekarang · ${c.nama}` } : c));
+      },
+      (e) => {
+        setGps("galat");
+        setPesanGps(
+          e.code === e.PERMISSION_DENIED
+            ? "Izin lokasi ditolak. Izinkan lokasi di pengaturan peramban, atau cari namanya saja."
+            : "Lokasimu belum terbaca. Coba lagi, atau ketuk titiknya di peta.",
+        );
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
+    );
   }
 
   return (
@@ -114,6 +148,22 @@ export default function DialogLokasi({
                 riwayat={riwayat}
                 placeholder="Nama kantor, pabrik, hotel, atau alamat"
               />
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <button
+                type="button"
+                onClick={pakaiLokasiku}
+                disabled={gps === "mencari"}
+                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-kecil)] border border-garis-kuat px-3 text-sm hover:bg-permukaan-2 disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-9"
+              >
+                <span aria-hidden="true">◎</span>
+                {gps === "mencari" ? "Membaca lokasimu…" : "Pakai lokasiku sekarang"}
+              </button>
+              {gps === "galat" && (
+                <p role="alert" className="text-xs text-teks-redup">
+                  {pesanGps}
+                </p>
+              )}
             </div>
           </div>
 

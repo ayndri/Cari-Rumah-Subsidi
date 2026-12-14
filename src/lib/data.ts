@@ -150,14 +150,14 @@ export const KRITERIA: Kriteria[] = [
   },
   {
     kunci: "tempatKerja",
-    nama: "Dekat tempat kerja",
+    nama: "Dekat tempat kerja atau tujuan",
     satuan: "menit",
     benefit: false,
     bobotDasar: 0.12,
     inti: false,
     butuhTitikAcuan: true,
     kelompok: "akses",
-    keterangan: "Waktu tempuh ke lokasi tempat kerja yang kamu pilih",
+    keterangan: "Waktu tempuh ke tempat kerja, rumah keluarga, atau lokasimu sekarang",
   },
   // Dua kriteria berikut berasal dari pertimbangan lain responden kuesioner (Tabel 4.14 naskah):
   // masing-masing dipilih 8 dari 11 responden, dan baru bisa dipakai setelah datanya ditemukan.

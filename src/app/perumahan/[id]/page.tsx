@@ -24,6 +24,7 @@ import { jarakDibaca } from "@/lib/alasan";
 import GaleriFoto from "@/components/GaleriFoto";
 import PetaSatuTitikKlien from "@/components/PetaSatuTitikKlien";
 import TempatkuDariSini from "@/components/TempatkuDariSini";
+import IbadahMenurutAgama from "@/components/IbadahMenurutAgama";
 
 /** Dirender tiap permintaan supaya perubahan dari panel admin langsung terlihat. */
 export const dynamic = "force-dynamic";
@@ -172,7 +173,7 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
             <dl className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
               {[
                 { k: "Kamar", v: p.kamarTidur ? `${p.kamarTidur} kamar tidur, ${p.kamarMandi ?? 1} kamar mandi` : null },
-                { k: "Unit subsidi ditawarkan", v: typeof p.unitDitawarkan === "number" ? `${p.unitDitawarkan} unit` : null },
+                { k: "Unit subsidi ditawarkan", v: typeof p.unitDitawarkan === "number" ? (p.unitDitawarkan === 0 ? "habis (0 unit di SiKumbang)" : `${p.unitDitawarkan} unit`) : null },
                 // Perumahan tambahan admin belum punya daftar tipe, hanya jumlahnya.
                 { k: "Pilihan tipe subsidi", v: !p.tipeSubsidi?.length && p.jumlahTipe ? `${p.jumlahTipe} tipe` : null },
                 { k: "Atap", v: p.spesifikasi?.atap },
@@ -374,24 +375,14 @@ export default async function DetailPerumahan({ params }: { params: Promise<{ id
 
               {p.waktu.motor.ibadah && (
                 <>
-                  <h3 className="mt-5 text-sm font-semibold">Tempat ibadah terdekat menurut agama</h3>
-                  <ul className="mt-2 flex flex-col divide-y divide-garis border-y border-garis text-sm">
-                    {AGAMA.map((a) => {
+                  <IbadahMenurutAgama
+                    baris={AGAMA.flatMap((a) => {
                       const d = p.waktu.motor.ibadah?.[a.nilai];
-                      if (typeof d !== "number") return null;
-                      return (
-                        <li key={a.nilai} className="flex items-baseline justify-between gap-3 py-2">
-                          <span className="min-w-0">
-                            {a.label}
-                            <span className="block text-xs break-words text-teks-redup">
-                              {ibadahTujuan(p, a.nilai) ?? a.tempat}
-                            </span>
-                          </span>
-                          <span className="shrink-0 font-medium tabular-nums">{keMenit(d)} menit</span>
-                        </li>
-                      );
+                      return typeof d === "number"
+                        ? [{ agama: a.nilai, label: a.label, tujuan: ibadahTujuan(p, a.nilai) ?? a.tempat, menit: keMenit(d) }]
+                        : [];
                     })}
-                  </ul>
+                  />
                   <p className="mt-2 text-xs leading-relaxed text-teks-redup">
                     Sepeda motor, rute TomTom pada pola lalu lintas Senin pukul 07.00. Data tempat
                     ibadah dari OpenStreetMap; gereja yang tidak mencantumkan denominasi dianggap

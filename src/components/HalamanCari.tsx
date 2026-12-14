@@ -166,6 +166,8 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
   const [tempatKerja, setTempatKerja] = useState<TempatKerja | null>(null);
   const [waktuKerja, setWaktuKerja] = useState<WaktuKerja | null>(null);
   const [agama, setAgama] = useState<Agama | null>(null);
+  /** Perumahan yang unit subsidinya habis menurut SiKumbang disembunyikan, kecuali diminta. */
+  const [sertakanHabis, setSertakanHabis] = useState(false);
   const [tipeCari, setTipeCari] = useState<number | null>(null);
   const [menghitungKerja, setMenghitungKerja] = useState(false);
   const [galatKerja, setGalatKerja] = useState("");
@@ -360,13 +362,22 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
     return [SEMUA_KECAMATAN, ...Array.from(new Set([...KECAMATAN.slice(1), ...lain])).sort((a, b) => a.localeCompare(b, "id"))];
   }, [semuaPerumahan]);
 
+  /**
+   * Revisi sidang 4 Desember 2026: perumahan yang unit subsidinya habis (0 unit di SiKumbang) tidak
+   * ikut direkomendasikan, karena rumahnya sudah tidak bisa dibeli. Unit yang belum tercatat (null)
+   * tetap ikut. Mode uji tidak disaring supaya jawaban responden UAT tetap sebanding.
+   */
+  const sekecamatan = useMemo(
+    () => (kecamatan === SEMUA_KECAMATAN ? semuaPerumahan : semuaPerumahan.filter((p) => p.kecamatan === kecamatan)),
+    [kecamatan, semuaPerumahan],
+  );
+  const jumlahHabis = useMemo(() => sekecamatan.filter((p) => p.nilai.unitDitawarkan === 0).length, [sekecamatan]);
+  const saringHabis = !modeUji && !sertakanHabis;
+
   const peringkat = useMemo(() => {
-    const kandidat =
-      kecamatan === SEMUA_KECAMATAN
-        ? semuaPerumahan
-        : semuaPerumahan.filter((p) => p.kecamatan === kecamatan);
+    const kandidat = saringHabis ? sekecamatan.filter((p) => p.nilai.unitDitawarkan !== 0) : sekecamatan;
     return hitungPeringkat(kandidat, kriteriaAktif, bobot);
-  }, [kecamatan, kriteriaAktif, bobot, semuaPerumahan]);
+  }, [sekecamatan, saringHabis, kriteriaAktif, bobot]);
 
   function ubahTingkat(kunci: KunciKriteria, nilai: TingkatPenting) {
     setTingkat((lama) => {
@@ -546,7 +557,7 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
           onClick={() => setDialogKerja(true)}
           className="inline-flex min-h-11 items-center font-semibold text-daun underline underline-offset-2 sm:min-h-8"
         >
-          Pilih lokasi tempat kerjamu →
+          Pilih lokasi tujuanmu →
         </button>
       )}
       {keteranganKerja && (
@@ -557,8 +568,8 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
       {!modeUji && (
         <DialogLokasi
           terbuka={dialogKerja}
-          judul="Lokasi tempat kerjamu"
-          petunjuk="Waktu tempuh dari ke-84 perumahan dihitung ke titik ini."
+          judul="Lokasi tujuanmu"
+          petunjuk="Tempat kerja, rumah keluarga, atau lokasimu sekarang. Waktu tempuh dari ke-84 perumahan dihitung ke titik ini."
           awal={tempatKerja}
           riwayat={riwayat}
           onTutup={() => setDialogKerja(false)}
@@ -657,6 +668,19 @@ export default function HalamanCari({ cara }: { cara: "urutan" | "banding" }) {
                 </option>
               ))}
             </select>
+            {!modeUji && jumlahHabis > 0 && (
+              <label className="mt-2 flex cursor-pointer items-start gap-2 text-xs leading-snug text-teks-redup">
+                <input
+                  type="checkbox"
+                  checked={sertakanHabis}
+                  onChange={(e) => setSertakanHabis(e.target.checked)}
+                  className="mt-0.5 cursor-pointer"
+                />
+                <span>
+                  Tampilkan juga {jumlahHabis} perumahan yang unit subsidinya sudah habis menurut SiKumbang
+                </span>
+              </label>
+            )}
           </div>
 
           <fieldset>
